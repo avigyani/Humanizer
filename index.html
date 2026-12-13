@@ -19,8 +19,8 @@
 {"@type":"Question","name":"What is this Free AI Humanizer Tool?","acceptedAnswer":{"@type":"Answer","text":"It rewrites stiff AI-style sentences into natural writing: it removes common AI phrases, varies sentence length, fixes paragraph flow and applies the tone you choose."}},
 {"@type":"Question","name":"Which languages are supported?","acceptedAnswer":{"@type":"Answer","text":"Hindi, Kannada, Tamil, Telugu, Malayalam, Marathi, Bengali, Gujarati, Punjabi, Odia, Assamese, Urdu, Sanskrit and Indian English."}},
 {"@type":"Question","name":"Will this bypass AI detectors?","acceptedAnswer":{"@type":"Answer","text":"No tool can honestly guarantee that. This tool improves natural flow and readability. Always review the output and add your own experience and voice."}},
-{"@type":"Question","name":"What is Tone Clone?","acceptedAnswer":{"@type":"Answer","text":"Paste your own writing sample and the tool learns your sentence length, punctuation, common words and formality, then applies that style to the output. The sample stays in your browser."}},
-{"@type":"Question","name":"Is my text uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The humanizer runs fully in your browser. Your article is never sent to a server."}},
+{"@type":"Question","name":"What is Tone Clone?","acceptedAnswer":{"@type":"Answer","text":"Paste your own writing sample and the tool learns your sentence length, punctuation, common words and formality, then applies that style to the output. Your tone profile is stored only in your browser; if Apply my tone is on, part of the sample is sent with your text to the AI rewriting service."}},
+{"@type":"Question","name":"Is my text uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"Your text is sent to an AI rewriting service to humanize it, and is not stored. Uploaded files are extracted in your browser first, then the extracted text is sent for rewriting."}},
 {"@type":"Question","name":"Is the humanizer free?","acceptedAnswer":{"@type":"Answer","text":"Yes, it is completely free — no login, no sign-up, no limit."}}
 ]}]}
 </script>
@@ -159,12 +159,12 @@ footer a{margin:0 8px}
 <div class="upload" id="dropZone">
 <button class="btn ghost" id="uploadBtn" type="button">📁 Upload file</button>
 <input type="file" id="fileInput" accept=".pdf,.txt,.doc,.docx,.xls,.xlsx,.csv" hidden>
-<p>PDF, TXT, DOC, DOCX, Excel (XLS/XLSX), CSV — or drag &amp; drop here. File stays in your browser, never uploaded.</p>
+<p>PDF, TXT, DOC, DOCX, Excel (XLS/XLSX), CSV — or drag &amp; drop here. File is extracted in your browser; the extracted text is then sent for rewriting.</p>
 <div class="fileName" id="fileName"></div>
 </div>
 <details class="clone" id="toneCloneBox">
 <summary>🎙️ Tone Clone — write like me (optional)</summary>
-<p style="color:var(--muted);font-size:14px;margin-top:8px">Paste 150+ words of your own writing. The tool learns your sentence length, punctuation, common words and formality, then applies that style. Sample stays in your browser.</p>
+<p style="color:var(--muted);font-size:14px;margin-top:8px">Paste 150+ words of your own writing. The tool learns your sentence length, punctuation, common words and formality, then applies that style. Tone profile stays in your browser; if Apply my tone is on, part of the sample is sent with your text.</p>
 <textarea id="toneSample" placeholder="Paste your own writing sample here..."></textarea>
 <div class="row">
 <button class="btn ghost" id="learnToneBtn" type="button">Learn my tone</button>
@@ -253,8 +253,8 @@ footer a{margin:0 8px}
 <details><summary>What is this Free AI Humanizer Tool?</summary><p>It rewrites stiff AI-style sentences into natural writing: it removes common AI phrases, varies sentence length, fixes paragraph flow and applies the tone you choose.</p></details>
 <details><summary>Which languages are supported?</summary><p>Hindi, Kannada, Tamil, Telugu, Malayalam, Marathi, Bengali, Gujarati, Punjabi, Odia, Assamese, Urdu, Sanskrit and Indian English.</p></details>
 <details><summary>Will this bypass AI detectors?</summary><p>No tool can honestly guarantee that. This tool improves natural flow and readability. Always review the output and add your own experience and voice.</p></details>
-<details><summary>What is Tone Clone?</summary><p>Paste your own writing sample and the tool learns your sentence length, punctuation, common words and formality, then applies that style to the output. The sample stays in your browser.</p></details>
-<details><summary>Is my text uploaded anywhere?</summary><p>No. The humanizer runs fully in your browser. Your article is never sent to a server.</p></details>
+<details><summary>What is Tone Clone?</summary><p>Paste your own writing sample and the tool learns your sentence length, punctuation, common words and formality, then applies that style to the output. Your tone profile is stored only in your browser; if Apply my tone is on, part of the sample is sent with your text to the AI rewriting service.</p></details>
+<details><summary>Is my text uploaded anywhere?</summary><p>Your text is sent to an AI rewriting service to humanize it, and is not stored. Uploaded files are extracted in your browser first, then the extracted text is sent for rewriting.</p></details>
 <details><summary>Can I upload a file?</summary><p>Yes. Upload PDF, TXT, DOC, DOCX, Excel (XLS/XLSX) or CSV and the text is extracted in your browser, then humanized. Download the result as TXT or DOC.</p></details>
 <details><summary>Is the humanizer free?</summary><p>Yes, it is completely free — no login, no sign-up, no limit.</p></details>
 <details><summary>How do I compress a video for Instagram or YouTube?</summary><p>Open the Video Compressor, pick your video, choose the Instagram, YouTube or Facebook preset (or 4K to 2K, 1080p to 720p, HEVC to MP4), and download the smaller MP4. It runs in your browser — the video is not uploaded.</p></details>
