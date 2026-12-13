@@ -50,7 +50,10 @@ async function getFF(){
  ff=new F();
  ff.on('progress',function(e){var p=Math.max(0,Math.min(100,Math.round((e.progress||0)*100)));bar.style.width=p+'%';o.textContent='Compressing… '+p+'%'});
  var base='https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd';
- await ff.load({coreURL:await tb(base+'/ffmpeg-core.js','text/javascript'),wasmURL:await tb(base+'/ffmpeg-core.wasm','application/wasm')});
+ var workerBlob=await tb('https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/umd/814.ffmpeg.js','text/javascript');
+ var OrigWorker=window.Worker;
+ window.Worker=function(url,opts){if(String(url).indexOf('814.ffmpeg.js')>-1)url=workerBlob;return new OrigWorker(url,opts)};
+ try{await ff.load({coreURL:await tb(base+'/ffmpeg-core.js','text/javascript'),wasmURL:await tb(base+'/ffmpeg-core.wasm','application/wasm')})}finally{window.Worker=OrigWorker}
  return ff;
 }
 function duration(file){return new Promise(function(res){var v=document.createElement('video');v.preload='metadata';v.onloadedmetadata=function(){res(v.duration||0)};v.onerror=function(){res(0)};v.src=URL.createObjectURL(file)})}
