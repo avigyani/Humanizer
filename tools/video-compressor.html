@@ -46,7 +46,7 @@ async function fetchBlob(url,mime,label,weight,state,est){
  var r=await fetch(url);if(!r.ok)throw new Error('Engine download failed');
  var total=+r.headers.get('content-length')||est||0,reader=r.body.getReader(),chunks=[],got=0;
  while(true){var x=await reader.read();if(x.done)break;chunks.push(x.value);got+=x.value.length;
-  if(total){state.done=state.base+weight*got/total;var pc=Math.min(99,Math.round(state.done));bar.style.width=pc+'%';o.textContent='Loading engine '+pc+'% (first time only, then cached)…'}}
+  if(total){state.done=state.base+weight*got/total;var pc=Math.min(99,Math.round(state.done));bar.style.width=pc+'%';document.getElementById('o').textContent='Loading engine '+pc+'% (first time only, then cached)…'}}
  state.base+=weight;state.done=state.base;
  return URL.createObjectURL(new Blob(chunks,{type:mime}));
 }
@@ -54,11 +54,11 @@ function getFF(){
  if(ffPromise)return ffPromise;
  ffPromise=(async function(){
   pwrap.style.display='block';bar.style.width='0';
-  o.textContent='Loading engine 0% (first time only, then cached)…';
+  document.getElementById('o').textContent='Loading engine 0% (first time only, then cached)…';
   await loadScript('https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js');
   var F=window.FFmpegWASM.FFmpeg;
   ff=new F();
-  ff.on('progress',function(e){var pc=Math.max(0,Math.min(100,Math.round((e.progress||0)*100)));bar.style.width=pc+'%';o.textContent='Compressing… '+pc+'%'});
+  ff.on('progress',function(e){var pc=Math.max(0,Math.min(100,Math.round((e.progress||0)*100)));bar.style.width=pc+'%';document.getElementById('o').textContent='Compressing… '+pc+'%'});
   var base='https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd',state={base:0,done:0};
   var workerBlob=await fetchBlob('https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/umd/814.ffmpeg.js','text/javascript','worker',2,state,800000);
   var coreURL=await fetchBlob(base+'/ffmpeg-core.js','text/javascript','core',3,state,120000);
@@ -67,10 +67,10 @@ function getFF(){
   window.Worker=function(url,opts){if(String(url).indexOf('814.ffmpeg.js')>-1)url=workerBlob;return new OrigWorker(url,opts)};
   try{await ff.load({coreURL:coreURL,wasmURL:wasmURL})}finally{window.Worker=OrigWorker}
   engineReady=true;bar.style.width='100%';
-  o.textContent='Engine ready ✓ Pick a video and press Compress.';
+  document.getElementById('o').textContent='Engine ready ✓ Pick a video and press Compress.';
   setTimeout(function(){if(!document.getElementById('go').disabled)pwrap.style.display='none'},1200);
   return ff;
- })().catch(function(e){ffPromise=null;o.textContent='Engine load failed — check internet and press Compress to retry.';throw e});
+ })().catch(function(e){ffPromise=null;document.getElementById('o').textContent='Engine load failed — check internet and press Compress to retry.';throw e});
  return ffPromise;
 }
 // Preload engine as soon as page opens, so Compress starts instantly
@@ -79,7 +79,7 @@ else setTimeout(function(){getFF().catch(function(){})},300);
 function duration(file){return new Promise(function(res){var v=document.createElement('video');v.preload='metadata';v.onloadedmetadata=function(){res(v.duration||0)};v.onerror=function(){res(0)};v.src=URL.createObjectURL(file)})}
 document.getElementById('go').onclick=async function(){
  var file=document.getElementById('f').files[0];
- if(!file){o.textContent='First pick a video file.';return} if(file.size>1073741824){o.textContent='File is over 1 GB. Browser cannot handle it — trim the video first or use a computer.';return} if(file.size>104857600&&!confirm('Large file ('+Math.round(file.size/1048576)+' MB). Phone memory/time: compression can take long and browser may close. Continue?'))return;
+ if(!file){document.getElementById('o').textContent='First pick a video file.';return} if(file.size>1073741824){document.getElementById('o').textContent='File is over 1 GB. Browser cannot handle it — trim the video first or use a computer.';return} if(file.size>104857600&&!confirm('Large file ('+Math.round(file.size/1048576)+' MB). Phone memory/time: compression can take long and browser may close. Continue?'))return;
  var btn=this;btn.disabled=true;pwrap.style.display='block';bar.style.width='0';
  try{
   var ffmpeg=await getFF();
@@ -105,18 +105,18 @@ document.getElementById('go').onclick=async function(){
   if(p==='h265h264'||p==='hevcmp4'){
    var log='';var h=function(e){log+=e.message+'\n'};ffmpeg.on('log',h);
    await ffmpeg.exec(['-i',inp]).catch(function(){});ffmpeg.off('log',h);
-   if(/Video: h264/.test(log)){args=['-i',inp,'-c','copy','-movflags','+faststart','out.mp4'];o.textContent='Already H.264 — copying without re-encode (instant)…';}
+   if(/Video: h264/.test(log)){args=['-i',inp,'-c','copy','-movflags','+faststart','out.mp4'];document.getElementById('o').textContent='Already H.264 — copying without re-encode (instant)…';}
   }
-  if(o.textContent.indexOf('Already')!==0)o.textContent='Compressing… 0%';
+  if(document.getElementById('o').textContent.indexOf('Already')!==0)document.getElementById('o').textContent='Compressing… 0%';
   var code=await ffmpeg.exec(args);
   if(code!==0)throw new Error('Compression failed for this file. Try MP4/MOV.');
   var data=await ffmpeg.readFile('out.mp4');
   var blob=new Blob([data.buffer],{type:'video/mp4'});
   var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='compressed-'+p+'.mp4';a.click();
   bar.style.width='100%';
-  o.textContent='Done ✓ Before '+(file.size/1048576).toFixed(1)+' MB → After '+(blob.size/1048576).toFixed(1)+' MB. Download started.';
+  document.getElementById('o').textContent='Done ✓ Before '+(file.size/1048576).toFixed(1)+' MB → After '+(blob.size/1048576).toFixed(1)+' MB. Download started.';
   await ffmpeg.deleteFile(inp).catch(function(){});await ffmpeg.deleteFile('out.mp4').catch(function(){});
- }catch(e){o.textContent='Error: '+(e.message||e)+' — try a shorter MP4/MOV clip.'}
+ }catch(e){document.getElementById('o').textContent='Error: '+(e.message||e)+' — try a shorter MP4/MOV clip.'}
  btn.disabled=false;
 };
 </script></body></html>
