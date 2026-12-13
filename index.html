@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Article Humanizer - Make AI Text Sound Natural | Avigyani</title>
+<meta name="description" content="Free AI article humanizer for Hindi, Kannada, Tamil, Telugu, Malayalam, Marathi, Bengali, Gujarati, Punjabi, Odia, Assamese, Urdu, Sanskrit and Indian English. Paste AI text, choose tone, get natural human-like writing.">
+<link rel="canonical" href="https://avigyani.com/humanizer/">
+<meta property="og:title" content="AI Article Humanizer - Make AI Text Sound Natural">
+<meta property="og:description" content="Humanize AI articles in every major Indian language. Free, no sign-up, works in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://avigyani.com/humanizer/">
+<meta name="robots" content="index,follow">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2089759388986732" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"AI Article Humanizer","url":"https://avigyani.com/humanizer/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Humanize AI-generated articles in Indian languages with natural sentence flow and tone control."},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What does this AI humanizer do?","acceptedAnswer":{"@type":"Answer","text":"It rewrites stiff AI-style sentences into natural writing: it removes common AI phrases, varies sentence length, fixes paragraph flow and applies the tone you choose."}},
+{"@type":"Question","name":"Which languages are supported?","acceptedAnswer":{"@type":"Answer","text":"Hindi, Kannada, Tamil, Telugu, Malayalam, Marathi, Bengali, Gujarati, Punjabi, Odia, Assamese, Urdu, Sanskrit and Indian English."}},
+{"@type":"Question","name":"Will this bypass AI detectors?","acceptedAnswer":{"@type":"Answer","text":"No tool can honestly guarantee that. This tool improves natural flow and readability. Always review the output and add your own experience and voice."}},
+{"@type":"Question","name":"What is Tone Clone?","acceptedAnswer":{"@type":"Answer","text":"Paste your own writing sample and the tool learns your sentence length, punctuation, common words and formality, then applies that style to the output. The sample stays in your browser."}},
+{"@type":"Question","name":"Is my text uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The humanizer runs fully in your browser. Your article is never sent to a server."}},
+{"@type":"Question","name":"Is the humanizer free?","acceptedAnswer":{"@type":"Answer","text":"Yes, it is completely free with no sign-up and no word limit."}}
+]}]}
+</script>
+<style>
+:root{--bg:#ffffff;--card:#ffffff;--ink:#111111;--muted:#6b7280;--accent:#4f46e5;--accent2:#4f46e5;--border:#e5e7eb;--soft:#f3f4f6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:var(--accent)}
+header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;padding:12px 18px}
+#menuBtn{background:none;border:1px solid var(--border);border-radius:10px;width:42px;height:42px;font-size:20px;cursor:pointer;color:var(--ink)}
+.logo{font-weight:800;font-size:19px}.logo span{color:var(--accent)}
+header .tag{margin-left:auto;font-size:13px;color:var(--muted)}
+#sidebar{position:fixed;top:0;left:-280px;width:260px;height:100%;background:var(--card);border-right:1px solid var(--border);z-index:60;transition:left .25s;padding:20px;box-shadow:4px 0 24px rgba(0,0,0,.08)}
+#sidebar.open{left:0}
+#sidebar h2{font-size:17px;margin-bottom:14px}
+#sidebar a{display:block;padding:11px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600}
+#sidebar a:hover{background:var(--soft)}
+#overlay{position:fixed;inset:0;background:rgba(17,17,17,.35);z-index:50;display:none}
+#overlay.show{display:block}
+main{max-width:1080px;margin:0 auto;padding:48px 20px 80px}
+.hero{text-align:center;padding:40px 0 16px}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.15}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--muted);max-width:680px;margin:12px auto 0}
+.langs{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:18px 0 4px}
+.langs span{background:var(--soft);border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.tool{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px;margin-top:28px;box-shadow:0 10px 30px rgba(17,17,17,.06)}
+.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-bottom:16px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+select{padding:11px 12px;border:1px solid var(--border);border-radius:10px;background:#fff;font-size:15px;color:var(--ink)}
+input[type=range]{accent-color:var(--accent);width:150px}
+.strengthVal{font-size:13px;color:var(--muted)}
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.panes{grid-template-columns:1fr}}
+.pane label{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;margin-bottom:6px}
+.pane .count{font-weight:600;text-transform:none;letter-spacing:0}
+textarea{width:100%;min-height:300px;border:1px solid var(--border);border-radius:14px;padding:15px;font-size:16px;line-height:1.7;font-family:inherit;background:#fff;color:var(--ink);resize:vertical}
+.upload{border:1.5px dashed var(--border);border-radius:14px;padding:14px;text-align:center;margin-bottom:14px;background:#fafafa}.upload.drag{border-color:var(--accent);background:#f0f7ff}.upload p{margin:6px 0;color:var(--muted,#666);font-size:14px}.fileName{font-weight:700;font-size:14px;word-break:break-all}textarea:focus{outline:2px solid var(--accent2);border-color:transparent}
+#output{background:#f9fafb}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+button.btn{border:none;border-radius:12px;padding:13px 24px;font-size:16px;font-weight:700;cursor:pointer}
+#humanizeBtn{background:var(--accent);color:#fff;flex:1;min-width:200px}
+#humanizeBtn:hover{background:#4338ca}
+.btn.ghost{background:var(--soft);color:var(--ink);border:1px solid var(--border)}
+.note{margin-top:14px;background:#eef2ff;border:1px solid #e0e7ff;border-radius:12px;padding:12px 15px;font-size:14px;color:#3730a3}
+section{margin-top:64px}
+section h2{font-size:26px;margin-bottom:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.step{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}
+.step b{color:var(--accent)}
+.faq details{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{color:var(--muted);margin-top:8px}
+footer{border-top:1px solid var(--border);padding:24px 18px;text-align:center;color:var(--muted);font-size:14px}
+footer a{margin:0 8px}
+.clone{border:1px solid var(--border);border-radius:14px;padding:16px;margin:14px 0;background:#fafafa}
+.clone summary{font-weight:800;cursor:pointer}
+.clone textarea{min-height:110px;margin-top:10px}
+.clone .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+#toneProfile{font-size:14px;color:var(--muted)}
+.metrics{display:none;margin-top:16px;border:1px solid var(--border);border-radius:14px;padding:16px;background:#fafafa;overflow-x:auto}
+.metrics.show{display:block}
+.metrics table{width:100%;border-collapse:collapse;font-size:14px}
+.metrics th,.metrics td{padding:7px 10px;border-bottom:1px solid var(--border);text-align:left}
+.metrics th{color:var(--muted)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:11px 22px;border-radius:999px;font-weight:600;transition:transform .3s;z-index:70}
+.toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div id="overlay"></div>
+<nav id="sidebar" aria-label="Menu">
+<h2>Menu</h2>
+<a href="index.html">Home</a>
+<a href="faq.html">FAQ</a>
+<a href="contact.html">Contact</a>
+<a href="about.html">About</a>
+<a href="privacy.html">Privacy</a>
+</nav>
+<header id="top">
+<button id="menuBtn" aria-label="Open menu">☰</button>
+<div class="logo">AI <span>Humanizer</span></div>
+<div class="tag">by avigyani</div>
+</header>
+<main>
+<div class="hero">
+<h1>Make AI Articles Sound <span>Human</span></h1>
+<p>Paste your AI-generated article, pick your language and tone, and get natural, flowing writing — free, in your browser, no sign-up.</p>
+<div class="langs">
+<span>हिन्दी</span><span>ಕನ್ನಡ</span><span>தமிழ்</span><span>తెలుగు</span><span>മലയാളം</span><span>मराठी</span><span>বাংলা</span><span>ગુજરાતી</span><span>ਪੰਜਾਬੀ</span><span>ଓଡ଼ିଆ</span><span>অসমীয়া</span><span>اردو</span><span>संस्कृतम्</span><span>Indian English</span>
+</div>
+</div>
+
+<div class="tool">
+<div class="controls">
+<div class="field"><label for="lang">Language</label>
+<select id="lang">
+<option value="en">English (Indian)</option>
+<option value="hi">Hindi — हिन्दी</option>
+<option value="kn">Kannada — ಕನ್ನಡ</option>
+<option value="ta">Tamil — தமிழ்</option>
+<option value="te">Telugu — తెలుగు</option>
+<option value="ml">Malayalam — മലയാളം</option>
+<option value="mr">Marathi — मराठी</option>
+<option value="bn">Bengali — বাংলা</option>
+<option value="gu">Gujarati — ગુજરાતી</option>
+<option value="pa">Punjabi — ਪੰਜਾਬੀ</option>
+<option value="or">Odia — ଓଡ଼ିଆ</option>
+<option value="as">Assamese — অসমীয়া</option>
+<option value="ur">Urdu — اردو</option>
+<option value="sa">Sanskrit — संस्कृतम्</option>
+</select></div>
+<div class="field"><label for="tone">Tone</label>
+<select id="tone">
+<option value="natural">Natural</option>
+<option value="friendly">Friendly</option>
+<option value="formal">Formal</option>
+<option value="simple">Simple &amp; Easy</option>
+<option value="story">Storytelling</option>
+</select></div>
+<div class="field"><label for="strength">Humanize strength <span class="strengthVal" id="strengthVal">Balanced</span></label>
+<input type="range" id="strength" min="1" max="3" step="1" value="2"></div>
+<button class="btn ghost" id="sampleBtn" type="button">Try sample</button>
+</div>
+
+<div class="upload" id="dropZone">
+<button class="btn ghost" id="uploadBtn" type="button">📁 Upload file</button>
+<input type="file" id="fileInput" accept=".pdf,.txt,.doc,.docx,.xls,.xlsx,.csv" hidden>
+<p>PDF, TXT, DOC, DOCX, Excel (XLS/XLSX), CSV — or drag &amp; drop here. File stays in your browser, never uploaded.</p>
+<div class="fileName" id="fileName"></div>
+</div>
+<details class="clone" id="toneCloneBox">
+<summary>🎙️ Tone Clone — write like me (optional)</summary>
+<p style="color:var(--muted);font-size:14px;margin-top:8px">Paste 150+ words of your own writing. The tool learns your sentence length, punctuation, common words and formality, then applies that style. Sample stays in your browser.</p>
+<textarea id="toneSample" placeholder="Paste your own writing sample here..."></textarea>
+<div class="row">
+<button class="btn ghost" id="learnToneBtn" type="button">Learn my tone</button>
+<label style="font-size:14px"><input type="checkbox" id="useToneClone"> Apply my tone</label>
+<button class="btn ghost" id="forgetToneBtn" type="button">Forget</button>
+<span id="toneProfile">No tone learned yet.</span>
+</div>
+</details>
+<div class="panes">
+<div class="pane">
+<label for="input">Your AI article <span class="count" id="inCount">0 words</span></label>
+<textarea id="input" placeholder="Paste your AI-generated article here..."></textarea>
+</div>
+<div class="pane">
+<label for="output">Humanized output <span class="count" id="outCount">0 words</span></label>
+<textarea id="output" placeholder="Your natural, human-sounding text will appear here..." readonly></textarea>
+</div>
+</div>
+
+<div class="actions">
+<button class="btn" id="humanizeBtn" type="button">✍️ Humanize Article</button>
+<button class="btn ghost" id="copyBtn" type="button">Copy</button>
+<button class="btn ghost" id="downloadBtn" type="button">Download .txt</button>
+<button class="btn ghost" id="downloadDocBtn" type="button">Download .doc</button>
+<button class="btn ghost" id="clearBtn" type="button">Clear</button>
+</div>
+<div class="metrics" id="metricsBox"><strong>Before → After</strong><table>
+<tr><th>Measure</th><th>Before</th><th>After</th></tr>
+<tr><td>Sentences</td><td id="mSentB">–</td><td id="mSentA">–</td></tr>
+<tr><td>Avg words / sentence</td><td id="mAvgB">–</td><td id="mAvgA">–</td></tr>
+<tr><td>Sentence variation (std dev)</td><td id="mVarB">–</td><td id="mVarA">–</td></tr>
+<tr><td>Shortest – longest sentence</td><td id="mRangeB">–</td><td id="mRangeA">–</td></tr>
+<tr><td>AI cliché phrases</td><td id="mAiB">–</td><td id="mAiA">–</td></tr>
+<tr><td>Repeated sentence starters</td><td id="mRepB">–</td><td id="mRepA">–</td></tr>
+</table><p style="font-size:13px;color:var(--muted);margin-top:8px">Higher variation = more human rhythm. This is not an AI-detector score.</p></div>
+<div class="note"><strong>Honest note:</strong> This tool improves natural flow, sentence rhythm and readability. No tool can honestly guarantee passing AI detectors — always read the output, fix facts, and add your own experience and voice before publishing.</div>
+</div>
+
+<section>
+<h2>How it works</h2>
+<div class="steps">
+<div class="step"><b>1. Paste</b><p>Drop your AI article in any supported Indian language.</p></div>
+<div class="step"><b>2. Choose</b><p>Pick the language, a tone, and how strongly to humanize.</p></div>
+<div class="step"><b>3. Humanize</b><p>AI phrases are removed, long sentences are broken up, and paragraphs breathe.</p></div>
+<div class="step"><b>4. Publish</b><p>Copy or download, add your own touch, and publish.</p></div>
+</div>
+</section>
+
+<section>
+<h2>What gets fixed?</h2>
+<div class="steps">
+<div class="step"><b>AI phrases</b><p>“In today's fast-paced world”, “delve into”, “furthermore” and their cousins in Indian languages are replaced with everyday words.</p></div>
+<div class="step"><b>Sentence rhythm</b><p>Humans mix short and long sentences. Very long sentences are split so the text reads naturally.</p></div>
+<div class="step"><b>Paragraph flow</b><p>Wall-of-text paragraphs are broken into readable chunks.</p></div>
+<div class="step"><b>Tone</b><p>Friendly adds warmth and contractions, Formal keeps it professional, Simple uses easy words, Storytelling adds flow between paragraphs.</p></div>
+</div>
+</section>
+
+<section class="faq" id="faq">
+<h2>Frequently Asked Questions</h2>
+<details><summary>What does this AI humanizer do?</summary><p>It rewrites stiff AI-style sentences into natural writing: it removes common AI phrases, varies sentence length, fixes paragraph flow and applies the tone you choose.</p></details>
+<details><summary>Which languages are supported?</summary><p>Hindi, Kannada, Tamil, Telugu, Malayalam, Marathi, Bengali, Gujarati, Punjabi, Odia, Assamese, Urdu, Sanskrit and Indian English.</p></details>
+<details><summary>Will this bypass AI detectors?</summary><p>No tool can honestly guarantee that. This tool improves natural flow and readability. Always review the output and add your own experience and voice.</p></details>
+<details><summary>What is Tone Clone?</summary><p>Paste your own writing sample and the tool learns your sentence length, punctuation, common words and formality, then applies that style to the output. The sample stays in your browser.</p></details>
+<details><summary>Is my text uploaded anywhere?</summary><p>No. The humanizer runs fully in your browser. Your article is never sent to a server.</p></details>
+<details><summary>Can I upload a file?</summary><p>Yes. Upload PDF, TXT, DOC, DOCX, Excel (XLS/XLSX) or CSV and the text is extracted in your browser, then humanized. Download the result as TXT or DOC.</p></details>
+<details><summary>Is the humanizer free?</summary><p>Yes, it is completely free with no sign-up and no word limit.</p></details>
+</section>
+
+<section id="about"><h2>About</h2><p>AI Humanizer is a free tool by <a href="https://avigyani.com/">avigyani</a> for Indian writers, bloggers and students who draft with AI but want their final article to sound like a person wrote it — in their own language.</p></section>
+<section id="contact"><h2>Contact</h2><p>Questions or a language phrase we should add? Reach us through <a href="https://avigyani.com/">avigyani.com</a>.</p></section>
+<section id="privacy"><h2>Privacy</h2><p>Your text stays in your browser and is never uploaded. This site may use cookies for ads (Google AdSense) and anonymous analytics. See the full <a href="privacy.html">Privacy Policy</a>.</p></section>
+</main>
+<footer>
+<a href="index.html">Home</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="refund.html">Refund</a>
+<div style="margin-top:10px">© 2026 avigyani · AI Article Humanizer</div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+var LANGS = {
+en:{dir:"ltr",story:["Then, ","After that, ","And here's where it gets interesting. "],phrases:[
+["in today's fast-paced world","these days"],["in the ever-evolving landscape of","in"],
+["it is important to note that",""],["it is worth noting that",""],["plays a crucial role in","matters a lot for"],
+["plays a vital role in","matters a lot for"],["a wide range of","many"],["a variety of","many"],
+["delve into","look at"],["delving into","looking at"],["furthermore,","also,"],
+["moreover,","and"],["in conclusion,","so,"],["in summary,","in short,"],
+["when it comes to","for"],["in the realm of","in"],["due to the fact that","because"],
+["in order to","to"],["utilize","use"],["utilise","use"],["leverage","use"],
+["at the end of the day","in the end"],["cutting-edge","new"],["ever-evolving","changing"],
+["in today's digital age","today"],["needless to say,",""],["as a result,","so"],
+["on the other hand,","but"],["first and foremost,","first,"],["last but not least,","finally,"],
+["a testament to","proof of"],["pivotal role","big part"],["crucial role","big part"],
+["enhance","improve"],["facilitate","lead to"],["approximately","about"],["numerous","many"],
+["individuals","people"],["commence","start"],["terminate","end"],["sufficient","enough"],
+["demonstrate","show"],["indicate","show"],["obtain","get"],["require","need"]],
+contractions:[["do not","don't"],["does not","doesn't"],["did not","didn't"],["cannot","can't"],
+["could not","couldn't"],["should not","shouldn't"],["would not","wouldn't"],["it is","it's"],
+["that is","that's"],["there is","there's"],["you are","you're"],["we are","we're"],
+["they are","they're"],["I am","I'm"],["will not","won't"],["is not","isn't"],["are not","aren't"]],
+simple:[["approximately","about"],["sufficient","enough"],["numerous","many"],["purchase","buy"],
+["assistance","help"],["therefore","so"],["however","but"],["additionally","also"]]},
+hi:{dir:"ltr",story:["फिर, ","उसके बाद, ","और यहीं बात दिलचस्प हो जाती है। "],phrases:[
+["आज के तेज़-तर्रार दौर में","आजकल"],["आज के समय में","आजकल"],["महत्वपूर्ण भूमिका निभाता है","बहुत काम आता है"],
+["महत्वपूर्ण भूमिका निभाती है","बहुत काम आती है"],["ध्यान देने योग्य बात यह है कि",""],
+["यह ध्यान रखना महत्वपूर्ण है कि",""],["इसके अलावा","साथ ही"],["अंत में,","आखिर में,"],
+["निष्कर्ष के रूप में","कुल मिलाकर"],["विभिन्न प्रकार के","कई तरह के"],["उपयोग करना","इस्तेमाल करना"],
+["प्रदान करता है","देता है"],["प्रदान करती है","देती है"],["अत्यंत महत्वपूर्ण","बहुत ज़रूरी"],
+["के क्षेत्र में","में"],["के माध्यम से","से"],["के द्वारा","से"],["इस प्रकार","इस तरह"],
+["हालांकि","लेकिन"],["परिणामस्वरूप","इसलिए"]],contractions:[],simple:[["अत्यंत","बहुत"],["विभिन्न","कई"]]},
+kn:{dir:"ltr",story:["ಆಮೇಲೆ, ","ಅದರ ನಂತರ, ","ಇಲ್ಲೇ ವಿಷಯ ಕುತೂಹಲವಾಗುತ್ತದೆ. "],phrases:[
+["ಇಂದಿನ ವೇಗದ ಜಗತ್ತಿನಲ್ಲಿ","ಈಗಿನ ದಿನಗಳಲ್ಲಿ"],["ಪ್ರಮುಖ ಪಾತ್ರ ವಹಿಸುತ್ತದೆ","ತುಂಬಾ ಮುಖ್ಯವಾಗುತ್ತದೆ"],
+["ಗಮನಿಸಬೇಕಾದ ಅಂಶವೆಂದರೆ",""],["ಇದಲ್ಲದೆ","ಜೊತೆಗೆ"],["ಕೊನೆಯಲ್ಲಿ,","ಕೊನೆಗೆ,"],
+["ವಿವಿಧ ರೀತಿಯ","ಹಲವು ರೀತಿಯ"],["ಬಳಸಿಕೊಳ್ಳುವುದು","ಬಳಸುವುದು"],["ಒದಗಿಸುತ್ತದೆ","ಕೊಡುತ್ತದೆ"],
+["ಅತ್ಯಂತ ಮುಖ್ಯ","ತುಂಬಾ ಮುಖ್ಯ"],["ಕ್ಷೇತ್ರದಲ್ಲಿ","ರಲ್ಲಿ"],["ಮೂಲಕ","ಇಂದ"],
+["ಈ ರೀತಿಯಾಗಿ","ಹೀಗೆ"],["ಆದಾಗ್ಯೂ","ಆದರೆ"],["ಪರಿಣಾಮವಾಗಿ","ಹಾಗಾಗಿ"]],contractions:[],simple:[["ಅತ್ಯಂತ","ತುಂಬಾ"],["ವಿವಿಧ","ಹಲವು"]]},
+ta:{dir:"ltr",story:["பிறகு, ","அதன் பிறகு, ","இங்குதான் விஷயம் சுவாரஸ்யமாகிறது. "],phrases:[
+["இன்றைய வேகமான உலகில்","இன்றைய நாட்களில்"],["முக்கிய பங்கு வகிக்கிறது","மிகவும் முக்கியமானது"],
+["கவனிக்க வேண்டியது என்னவென்றால்",""],["மேலும்,","அதோடு,"],["முடிவில்,","கடைசியில்,"],
+["பல்வேறு வகையான","பல வகையான"],["வழங்குகிறது","தருகிறது"],
+["மிகவும் முக்கியமான","ரொம்ப முக்கியமான"],["துறையில்","இல்"],["மூலம்","வழியாக"],
+["இவ்வாறு","இப்படி"],["எனினும்","ஆனால்"],["இதன் விளைவாக","அதனால்"]],contractions:[],simple:[["மிகவும்","ரொம்ப"]]},
+te:{dir:"ltr",story:["తర్వాత, ","ఆ తర్వాత, ","ఇక్కడే విషయం ఆసక్తికరంగా మారుతుంది. "],phrases:[
+["నేటి వేగవంతమైన ప్రపంచంలో","ఈ రోజుల్లో"],["ముఖ్యమైన పాత్ర పోషిస్తుంది","చాలా ముఖ్యం"],
+["గమనించాల్సిన విషయం ఏమిటంటే",""],["అంతేకాకుండా","దాంతో పాటు"],["చివరగా,","చివరికి,"],
+["వివిధ రకాల","అనేక రకాల"],["ఉపయోగించడం","వాడటం"],["అందిస్తుంది","ఇస్తుంది"],
+["అత్యంత ముఖ్యమైన","చాలా ముఖ్యమైన"],["రంగంలో","లో"],["ద్వారా","తో"],
+["ఈ విధంగా","ఇలా"],["అయినప్పటికీ","కానీ"],["ఫలితంగా","అందుకే"]],contractions:[],simple:[["అత్యంత","చాలా"]]},
+ml:{dir:"ltr",story:["പിന്നെ, ","അതിനു ശേഷം, ","ഇവിടെയാണ് കാര്യം രസകരമാകുന്നത്. "],phrases:[
+["ഇന്നത്തെ വേഗതയേറിയ ലോകത്ത്","ഇന്നത്തെ കാലത്ത്"],["പ്രധാന പങ്ക് വഹിക്കുന്നു","വളരെ പ്രധാനമാണ്"],
+["ശ്രദ്ധിക്കേണ്ട കാര്യം എന്തെന്നാൽ",""],["കൂടാതെ,","അതോടൊപ്പം,"],["അവസാനമായി,","ഒടുവിൽ,"],
+["വിവിധ തരത്തിലുള്ള","പല തരത്തിലുള്ള"],["നൽകുന്നു","തരുന്നു"],
+["അത്യന്തം പ്രധാനപ്പെട്ട","വളരെ പ്രധാനപ്പെട്ട"],["മേഖലയിൽ","ഇൽ"],["മുഖേന","വഴി"],
+["ഇപ്രകാരം","ഇങ്ങനെ"],["എങ്കിലും","പക്ഷേ"],["ഫലമായി","അതുകൊണ്ട്"]],contractions:[],simple:[["അത്യന്തം","വളരെ"]]},
+mr:{dir:"ltr",story:["मग, ","त्यानंतर, ","आणि इथेच गोष्ट रंजक होते. "],phrases:[
+["आजच्या धावपळीच्या जगात","आजकाल"],["महत्त्वाची भूमिका बजावते","खूप महत्त्वाचं आहे"],
+["लक्षात घेण्यासारखी गोष्ट म्हणजे",""],["याशिवाय","त्यासोबत"],
+["विविध प्रकारचे","अनेक प्रकारचे"],["प्रदान करते","देते"],
+["अत्यंत महत्त्वाचे","खूप महत्त्वाचे"],["क्षेत्रात","मध्ये"],["द्वारे","ने"],
+["अशा प्रकारे","असं"],["तथापि","पण"],["परिणामी","त्यामुळे"]],contractions:[],simple:[["अत्यंत","खूप"]]},
+bn:{dir:"ltr",story:["তারপর, ","এরপর, ","আর এখানেই বিষয়টা মজার হয়ে ওঠে। "],phrases:[
+["আজকের দ্রুতগতির বিশ্বে","আজকাল"],["গুরুত্বপূর্ণ ভূমিকা পালন করে","খুবই জরুরি"],
+["লক্ষণীয় বিষয় হলো যে",""],["এছাড়াও,","এর পাশাপাশি,"],["পরিশেষে,","শেষে,"],
+["বিভিন্ন ধরনের","নানা ধরনের"],["প্রদান করে","দেয়"],
+["অত্যন্ত গুরুত্বপূর্ণ","খুব গুরুত্বপূর্ণ"],["ক্ষেত্রে","তে"],["মাধ্যমে","দিয়ে"],
+["এইভাবে","এভাবে"],["তবে,","কিন্তু,"],["ফলস্বরূপ","তাই"]],contractions:[],simple:[["অত্যন্ত","খুব"]]},
+gu:{dir:"ltr",story:["પછી, ","ત્યારબાદ, ","અને અહીં જ વાત રસપ્રદ બને છે. "],phrases:[
+["આજના ઝડપી વિશ્વમાં","આજકાલ"],["મહત્વની ભૂમિકા ભજવે છે","ખૂબ જરૂરી છે"],
+["નોંધનીય બાબત એ છે કે",""],["આ ઉપરાંત","સાથે જ"],["અંતમાં,","છેલ્લે,"],
+["વિવિધ પ્રકારના","ઘણા પ્રકારના"],["ઉપયોગ કરવો","વાપરવો"],["પ્રદાન કરે છે","આપે છે"],
+["અત્યંત મહત્વપૂર્ણ","ખૂબ મહત્વનું"],["ક્ષેત્રમાં","માં"],["દ્વારા","થી"],
+["આ રીતે","આમ"],["જો કે","પણ"],["પરિણામે","એટલે"]],contractions:[],simple:[["અત્યંત","ખૂબ"]]},
+pa:{dir:"ltr",story:["ਫਿਰ, ","ਉਸ ਤੋਂ ਬਾਅਦ, ","ਅਤੇ ਇੱਥੇ ਹੀ ਗੱਲ ਦਿਲਚਸਪ ਹੋ ਜਾਂਦੀ ਹੈ। "],phrases:[
+["ਅੱਜ ਦੇ ਤੇਜ਼ ਰਫ਼ਤਾਰ ਸੰਸਾਰ ਵਿੱਚ","ਅੱਜਕੱਲ੍ਹ"],["ਮਹੱਤਵਪੂਰਨ ਭੂਮਿਕਾ ਨਿਭਾਉਂਦਾ ਹੈ","ਬਹੁਤ ਜ਼ਰੂਰੀ ਹੈ"],
+["ਧਿਆਨ ਦੇਣ ਵਾਲੀ ਗੱਲ ਇਹ ਹੈ ਕਿ",""],["ਇਸ ਤੋਂ ਇਲਾਵਾ","ਨਾਲ ਹੀ"],["ਅੰਤ ਵਿੱਚ,","ਆਖ਼ਰ ਵਿੱਚ,"],
+["ਵੱਖ-ਵੱਖ ਕਿਸਮਾਂ ਦੇ","ਕਈ ਤਰ੍ਹਾਂ ਦੇ"],["ਵਰਤੋਂ ਕਰਨਾ","ਵਰਤਣਾ"],["ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ","ਦਿੰਦਾ ਹੈ"],
+["ਅਤਿਅੰਤ ਮਹੱਤਵਪੂਰਨ","ਬਹੁਤ ਮਹੱਤਵਪੂਰਨ"],["ਖੇਤਰ ਵਿੱਚ","ਵਿੱਚ"],["ਦੁਆਰਾ","ਨਾਲ"],
+["ਇਸ ਤਰ੍ਹਾਂ","ਇੰਝ"],["ਹਾਲਾਂਕਿ","ਪਰ"],["ਨਤੀਜੇ ਵਜੋਂ","ਇਸ ਲਈ"]],contractions:[],simple:[["ਅਤਿਅੰਤ","ਬਹੁਤ"]]},
+or:{dir:"ltr",story:["ତା'ପରେ, ","ତା ପରେ, ","ଆଉ ଏଇଠି କଥାଟା ମଜାଦାର ହୋଇଯାଏ। "],phrases:[
+["ଆଜିର ଦ୍ରୁତଗତି ବିଶ୍ୱରେ","ଆଜିକାଲି"],["ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ ଭୂମିକା ପାଳନ କରେ","ବହୁତ ଜରୁରୀ"],
+["ଲକ୍ଷ୍ୟ କରିବା କଥା ହେଉଛି",""],["ଏହା ବ୍ୟତୀତ","ସହିତ"],["ଶେଷରେ,","ଶେଷକୁ,"],
+["ବିଭିନ୍ନ ପ୍ରକାରର","ଅନେକ ପ୍ରକାରର"],["ପ୍ରଦାନ କରେ","ଦିଏ"],
+["ଅତ୍ୟନ୍ତ ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ","ବହୁତ ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ"],["କ୍ଷେତ୍ରରେ","ରେ"],["ମାଧ୍ୟମରେ","ଦ୍ୱାରା"],
+["ଏହିପରି","ଏମିତି"],["ତଥାପି","କିନ୍ତୁ"],["ଫଳସ୍ୱରୂପ","ତେଣୁ"]],contractions:[],simple:[["ଅତ୍ୟନ୍ତ","ବହୁତ"]]},
+as:{dir:"ltr",story:["তাৰ পিছত, ","তাৰ পাছত, ","আৰু ইয়াতেই কথাটো আমোদজনক হৈ পৰে। "],phrases:[
+["আজিৰ দ্ৰুতগতিসম্পন্ন বিশ্বত","আজিকালি"],["গুৰুত্বপূৰ্ণ ভূমিকা পালন কৰে","বহুত জৰুৰী"],
+["মন কৰিবলগীয়া কথা হ'ল",""],["ইয়াৰ উপৰিও","লগতে"],
+["বিভিন্ন ধৰণৰ","বহু ধৰণৰ"],["প্ৰদান কৰে","দিয়ে"],
+["অত্যন্ত গুৰুত্বপূৰ্ণ","বহুত গুৰুত্বপূৰ্ণ"],["ক্ষেত্ৰত","ত"],["মাধ্যমে","দ্বাৰা"],
+["এইদৰে","এনেকৈ"],["তথাপি","কিন্তু"],["ফলস্বৰূপে","সেয়েহে"]],contractions:[],simple:[["অত্যন্ত","বহুত"]]},
+ur:{dir:"rtl",story:["پھر، ","اس کے بعد، ","اور یہیں بات دلچسپ ہو جاتی ہے۔ "],phrases:[
+["آج کی تیز رفتار دنیا میں","آج کل"],["اہم کردار ادا کرتا ہے","بہت ضروری ہے"],
+["قابل ذکر بات یہ ہے کہ",""],["اس کے علاوہ","ساتھ ہی"],["آخر میں،","آخر کار،"],
+["مختلف اقسام کے","کئی طرح کے"],["فراہم کرتا ہے","دیتا ہے"],
+["انتہائی اہم","بہت اہم"],["کے شعبے میں","میں"],["کے ذریعے","سے"],
+["اس طرح","یوں"],["تاہم","لیکن"],["نتیجتاً","اس لیے"]],contractions:[],simple:[["انتہائی","بہت"]]},
+sa:{dir:"ltr",story:["ततः, ","तदनन्तरम्, ","अत्रैव विषयः रोचकः भवति। "],phrases:[
+["अद्यतने वेगवति जगति","अद्यत्वे"],["महत्त्वपूर्णां भूमिकां निर्वहति","अतीव आवश्यकम्"],
+["अवधेयं यत्",""],["अपि च","सहैव"],["अन्ते,","अन्ततः,"],
+["विविधप्रकाराणाम्","अनेकप्रकाराणाम्"],["उपयोगः करणीयः","उपयोक्तव्यम्"],["प्रददाति","ददाति"],
+["अत्यन्तं महत्त्वपूर्णम्","बहु महत्त्वपूर्णम्"],["क्षेत्रे","मध्ये"],["माध्यमेन","द्वारा"],
+["एवं प्रकारेण","एवम्"],["तथापि","किन्तु"],["फलतः","अतः"]],contractions:[],simple:[["अत्यन्तम्","बहु"]]}
+};
+
+function escapeRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
+function applyPairs(text,pairs,ci){
+  pairs.forEach(function(p){
+    if(!p[0]||p[0]===p[1])return;
+    var re=new RegExp(escapeRe(p[0]),ci?"gi":"g");
+    text=text.replace(re,function(m){
+      var r=p[1];
+      if(r&&m.charAt(0)===m.charAt(0).toUpperCase()&&m.charAt(0)!==m.charAt(0).toLowerCase())
+        r=r.charAt(0).toUpperCase()+r.slice(1);
+      return r;
+    });
+  });
+  return text;
+}
+function splitSentences(para){
+  var m=para.match(/[^.!?।؟\n]+[.!?।؟]+["')\]]*\s*|[^.!?।؟\n]+$/g);
+  return (m||[para]).map(function(s){return s.trim();}).filter(Boolean);
+}
+function words(s){return s.trim()?s.trim().split(/\s+/).length:0;}
+function capitalise(s){return s?s.charAt(0).toUpperCase()+s.slice(1):s;}
+
+function varySentences(sentences,strength){
+  var out=[];
+  sentences.forEach(function(s){
+    if(strength>=2&&words(s)>30){
+      var parts=s.split(/,\s+/);
+      if(parts.length>2){
+        var mid=Math.floor(parts.length/2);
+        var a=parts.slice(0,mid).join(", "),b=parts.slice(mid).join(", ");
+        if(words(a)>=6&&words(b)>=6){
+          out.push(a.replace(/[.!?।؟]*$/,"")+".");
+          out.push(capitalise(b));
+          return;
+        }
+      }
+    }
+    out.push(s);
+  });
+  if(strength>=3){
+    var merged=[];
+    for(var i=0;i<out.length;i++){
+      if(i+1<out.length&&words(out[i])<=5&&words(out[i+1])<=7&&/[.]$/.test(out[i])){
+        merged.push(out[i].replace(/\.$/,"")+", "+out[i+1].charAt(0).toLowerCase()+out[i+1].slice(1));
+        i++;
+      }else merged.push(out[i]);
+    }
+    out=merged;
+  }
+  return out;
+}
+
+function humanize(text,lang,tone,strength,profile){
+  var cfg=LANGS[lang]||LANGS.en;
+  var ci=(lang==="en");
+  text=text.replace(/\r\n/g,"\n").trim();
+  if(!text)return "";
+  text=applyPairs(text,cfg.phrases,ci);
+  text=applyPairs(text,EXTRA_CLICHES[lang]||[],ci);
+  text=synonymSwap(text,lang,strength);
+  if(tone==="friendly"&&cfg.contractions.length)text=applyPairs(text,cfg.contractions,ci);
+  if(tone==="simple"&&cfg.simple.length)text=applyPairs(text,cfg.simple,ci);
+  if(tone==="formal"&&lang==="en"){
+    var expand=cfg.contractions.map(function(p){return [p[1],p[0]];});
+    text=applyPairs(text,expand,true);
+  }
+  var paras=text.split(/\n\s*\n|\n/).map(function(p){return p.trim();}).filter(Boolean);
+  var outParas=[];
+  paras.forEach(function(para,pi){
+    var sents=burstify(varySentences(splitSentences(para),strength),lang,strength);
+    if(tone==="story"&&pi>0&&strength>=2&&sents.length){
+      var marker=cfg.story[pi%cfg.story.length];
+      sents[0]=marker+sents[0].charAt(0).toLowerCase()+sents[0].slice(1);
+    }
+    for(var i=0;i<sents.length;i+=4){
+      outParas.push(sents.slice(i,i+4).join(" "));
+    }
+  });
+  var result=outParas.join("\n\n");
+  result=result.replace(/[ \t]{2,}/g," ").replace(/\s+([,.!?।؟])/g,"$1").replace(/,\s*,/g,",");
+  result=result.replace(/(^|\n\n)([a-z])/g,function(m,a,b){return a+b.toUpperCase();});
+  if(profile)result=applyToneProfile(result,profile,lang);
+  return result.trim();
+}
+
+
+// ---- Deeper humanizing: synonyms, restructuring, tone clone, metrics ----
+var SYNONYMS={
+en:[["important","key"],["big","large"],["show","point to"],["help","support"],["make","create"],["get","receive"],["many","plenty of"],["often","again and again"],["quickly","fast"],["really","truly"],["very","quite"],["good","solid"],["bad","poor"],["new","fresh"],["use","work with"],["start","begin"],["end","finish"],["think","feel"],["say","note"],["need","want"],["buy","pick up"],["biggest","largest"],["main","chief"],["part","piece"],["way","route"],["thing","bit"]],
+hi:[["बहुत","काफ़ी"],["महत्वपूर्ण","खास"],["बड़ा","विशाल"],["अच्छा","बढ़िया"],["नया","ताज़ा"],["शुरू","आरंभ"],["मदद","सहायता"],["लोग","जन"]],
+kn:[["ತುಂಬಾ","ಬಹಳ"],["ಮುಖ್ಯ","ಪ್ರಮುಖ"],["ದೊಡ್ಡ","ವಿಶಾಲ"],["ಒಳ್ಳೆಯ","ಚೆನ್ನಾದ"],["ಹೊಸ","ನವೀನ"],["ಶುರು","ಆರಂಭ"],["ಜನರು","ಮಂದಿ"],["ಸಹಾಯ","ನೆರವು"]],
+ta:[["மிகவும்","ரொம்ப"],["முக்கியமான","சிறப்பான"],["பெரிய","பெரும்"],["புதிய","புது"]],
+te:[["చాలా","ఎంతో"],["ముఖ్యమైన","ప్రధానమైన"],["పెద్ద","విశాలమైన"],["కొత్త","నూతన"]],
+ml:[["വളരെ","ഏറെ"],["പ്രധാനപ്പെട്ട","മുഖ്യമായ"],["വലിയ","വിശാലമായ"],["പുതിയ","പുത്തൻ"]],
+mr:[["खूप","फार"],["महत्त्वाचे","खास"],["मोठे","विशाल"],["नवीन","नवे"]],
+bn:[["খুব","বেশ"],["গুরুত্বপূর্ণ","বিশেষ"],["বড়","বিশাল"],["নতুন","নবীন"]],
+gu:[["ખૂબ","ઘણું"],["મહત્વનું","ખાસ"],["મોટું","વિશાળ"],["નવું","નવીન"]],
+pa:[["ਬਹੁਤ","ਕਾਫ਼ੀ"],["ਮਹੱਤਵਪੂਰਨ","ਖਾਸ"],["ਵੱਡਾ","ਵਿਸ਼ਾਲ"],["ਨਵਾਂ","ਤਾਜ਼ਾ"]],
+or:[["ବହୁତ","ଅନେକ"],["ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ","ବିଶେଷ"],["ବଡ଼","ବିଶାଳ"],["ନୂଆ","ନବୀନ"]],
+as:[["বহুত","বহু"],["গুৰুত্বপূৰ্ণ","বিশেষ"],["ডাঙৰ","বিশাল"],["নতুন","নৱীন"]],
+ur:[["بہت","کافی"],["اہم","خاص"],["بڑا","وسیع"],["نیا","تازہ"]],
+sa:[["बहु","अतीव"],["महत्त्वपूर्णम्","विशिष्टम्"],["विशालम्","महत्तमम्"],["नूतनम्","नवीनम्"]]
+};
+var EXTRA_CLICHES={
+en:[["in the world of","in"],["when all is said and done","in the end"],["it goes without saying that",""],["the fact of the matter is",""],["in light of the fact that","since"],["for the purpose of","for"],["with regard to","about"],["in terms of","for"],["a large number of","many"],["the majority of","most"],["is able to","can"],["has the ability to","can"],["in the near future","soon"],["at this point in time","now"],["in spite of the fact that","although"],["take into consideration","consider"],["make a decision","decide"],["give consideration to","consider"],["in the event that","if"],["prior to","before"],["subsequent to","after"],["in addition to","besides"],["as well as","and"],["each and every","every"],["one of the most","among the most"],["plays an important role","matters"],["it is essential to","you need to"],["it is crucial to","you need to"],["seamless","smooth"],["robust","strong"],["comprehensive","full"],["innovative","new"],["transformative","big"],["game-changer","big shift"],["unlock the potential","make the most"],["harness the power of","use"],["in an era where","when"],["gone are the days when","those days are over when"],["whether you're a","whether you are a"],["look no further","start here"],["the world of",""]],
+hi:[["आज की दुनिया में","आजकल"],["इस बात से इनकार नहीं किया जा सकता कि",""],["कहना गलत नहीं होगा कि",""],["के संदर्भ में","पर"],["के संबंध में","पर"],["बड़ी संख्या में","कई"],["अधिकांश","ज़्यादातर"],["सक्षम है","सकता है"],["निकट भविष्य में","जल्द"],["इस समय","अभी"],["को ध्यान में रखते हुए","देखते हुए"]],
+kn:[["ಇಂದಿನ ಪ್ರಪಂಚದಲ್ಲಿ","ಈಗ"],["ಇದನ್ನು ನಿರಾಕರಿಸಲಾಗದು",""],["ಸಂದರ್ಭದಲ್ಲಿ","ಬಗ್ಗೆ"],["ಸಂಬಂಧದಲ್ಲಿ","ಬಗ್ಗೆ"],["ಹೆಚ್ಚಿನ ಸಂಖ್ಯೆಯಲ್ಲಿ","ಹಲವು"],["ಹೆಚ್ಚಿನವರು","ಹೆಚ್ಚಿನ ಜನ"],["ಸಮರ್ಥವಾಗಿದೆ","ಸಾಧ್ಯವಾಗುತ್ತದೆ"],["ಹತ್ತಿರದ ಭವಿಷ್ಯದಲ್ಲಿ","ಶೀಘ್ರದಲ್ಲೇ"],["ಈ ಸಮಯದಲ್ಲಿ","ಈಗ"]],
+ta:[["இன்றைய உலகில்","இன்று"],["சூழலில்","பற்றி"],["பெரும்பாலான","பெரும்பாலும்"],["விரைவில்","சீக்கிரம்"]],
+te:[["నేటి ప్రపంచంలో","ఇప్పుడు"],["సందర్భంలో","గురించి"],["చాలా మంది","ఎక్కువ మంది"],["త్వరలో","త్వరగా"]],
+ml:[["ഇന്നത്തെ ലോകത്ത്","ഇപ്പോൾ"],["സന്ദർഭത്തിൽ","കുറിച്ച്"],["മിക്കവരും","മിക്ക ആളുകളും"]],
+mr:[["आजच्या जगात","आजकाल"],["संदर्भात","बाबत"],["बहुतेक","बहुतेक लोक"]],
+bn:[["আজকের বিশ্বে","আজকাল"],["প্রসঙ্গে","সম্পর্কে"],["অধিকাংশ","বেশিরভাগ"]],
+gu:[["આજના વિશ્વમાં","આજકાલ"],["સંદર્ભમાં","વિશે"],["મોટાભાગના","મોટાભાગના લોકો"]],
+pa:[["ਅੱਜ ਦੇ ਸੰਸਾਰ ਵਿੱਚ","ਅੱਜਕੱਲ੍ਹ"],["ਸੰਦਰਭ ਵਿੱਚ","ਬਾਰੇ"],["ਜ਼ਿਆਦਾਤਰ","ਬਹੁਤੇ"]],
+or:[["ଆଜିର ବିଶ୍ୱରେ","ଆଜିକାଲି"],["ପ୍ରସଙ୍ଗରେ","ବିଷୟରେ"],["ଅଧିକାଂଶ","ବେଶୀଭାଗ"]],
+as:[["আজিৰ বিশ্বত","আজিকালি"],["প্ৰসংগত","বিষয়ে"],["অধিকাংশ","বেছিভাগ"]],
+ur:[["آج کی دنیا میں","آج کل"],["کے حوالے سے","کے بارے میں"],["زیادہ تر","اکثر"]],
+sa:[["अद्यतने जगति","अद्यत्वे"],["प्रसङ्गे","विषये"],["अधिकांशाः","बहवः"]]
+};
+function seededRand(seed){var x=seed||1234567;return function(){x=(x*1103515245+12345)%2147483648;return x/2147483648;};}
+function synonymSwap(text,lang,strength){
+  var pairs=SYNONYMS[lang]||[]; if(!pairs.length||strength<2)return text;
+  var rnd=seededRand(text.length*7+strength);
+  pairs.forEach(function(p){
+    var re=new RegExp((lang==="en"?"\\b":"")+escapeRe(p[0])+(lang==="en"?"\\b":""),lang==="en"?"gi":"g");
+    text=text.replace(re,function(m){
+      if(rnd()>(strength>=3?0.55:0.35))return m;
+      var r=p[1];
+      if(lang==="en"&&m.charAt(0)===m.charAt(0).toUpperCase())r=capitalise(r);
+      return r;
+    });
+  });
+  return text;
+}
+function restructureEn(s){
+  var m;
+  // Because/Although/When/If/While X, Y. -> Y because/although... X.
+  m=s.match(/^(Because|Although|Though|When|While|If|Since)\s+(.+?),\s+(.+?)([.!?])$/i);
+  if(m&&words(m[2])>=3&&words(m[3])>=3){
+    var conj=m[1].toLowerCase();
+    return capitalise(m[3].trim())+" "+conj+" "+m[2].trim().replace(/^[A-Z]/,function(c){return c.toLowerCase();})+m[4];
+  }
+  // It is X that Y -> Y (cleft removal, simple)
+  m=s.match(/^It is\s+(.+?)\s+that\s+(.+?)([.!?])$/i);
+  if(m&&words(m[2])>=2)return capitalise(m[1].trim())+" "+m[2].trim()+m[3];
+  // Passive: The X was prepared by the Y. -> The Y prepared the X.
+  m=s.match(/^(.+?)\s+(was|were|is|are)\s+([a-z]+ed)\s+by\s+(.+?)([.!?])$/i);
+  if(m&&words(m[1])<=6&&words(m[4])<=6){
+    var obj=m[1].trim().replace(/^[A-Z]/,function(c){return c.toLowerCase();});
+    return capitalise(m[4].trim())+" "+m[3].toLowerCase()+" "+obj+m[5];
+  }
+  // There are many X that Y -> Many X Y
+  m=s.match(/^There (?:is|are)\s+(.+?)\s+(?:that|which)\s+(.+?)([.!?])$/i);
+  if(m)return capitalise(m[1].trim())+" "+m[2].trim()+m[3];
+  return s;
+}
+var CONJ={hi:["लेकिन","और","क्योंकि","इसलिए"],kn:["ಆದರೆ","ಮತ್ತು","ಹಾಗಾಗಿ","ಏಕೆಂದರೆ"],ta:["ஆனால்","மற்றும்"],te:["కానీ","మరియు"],ml:["പക്ഷേ","കൂടാതെ"],mr:["पण","आणि"],bn:["কিন্তু","এবং"],gu:["પણ","અને"],pa:["ਪਰ","ਅਤੇ"],or:["କିନ୍ତୁ","ଏବଂ"],as:["কিন্তু","আৰু"],ur:["لیکن","اور"],sa:["किन्तु","च"]};
+function burstify(sentences,lang,strength){
+  var TERM={hi:"।",mr:"।",bn:"।",pa:"।",or:"।",as:"।",ur:"۔"}[lang]||".";
+  var out=[];
+  sentences.forEach(function(s){
+    if(lang==="en"&&strength>=2)s=restructureEn(s);
+    var limit=strength>=3?16:24;
+    if(words(s)>limit){
+      var parts=s.split(/,\s+/);
+      if(parts.length>=2){
+        var acc="",done=false;
+        for(var i=0;i<parts.length;i++){
+          acc=acc?acc+", "+parts[i]:parts[i];
+          if(words(acc)>=6&&i<parts.length-1&&words(parts.slice(i+1).join(", "))>=6){
+            out.push(acc.replace(/[.!?।؟]*$/,"")+TERM);
+            var rest=parts.slice(i+1).join(", ");
+            out.push(capitalise(rest));done=true;break;
+          }
+        }
+        if(done)return;
+      }
+      var conjs=CONJ[lang]||[];
+      for(var j=0;j<conjs.length;j++){
+        var idx=s.indexOf(" "+conjs[j]+" ");
+        if(idx>10&&words(s.slice(0,idx))>=7&&words(s.slice(idx))>=6){
+          out.push(s.slice(0,idx).trim()+TERM);
+          out.push(capitalise(s.slice(idx+1).trim()));
+          return;
+        }
+      }
+    }
+    out.push(s);
+  });
+  // merge very short neighbours sometimes (keeps rhythm uneven, not uniform)
+  if(strength>=2){
+    var merged=[],rnd=seededRand(out.join("").length+99);
+    for(var k=0;k<out.length;k++){
+      if(k+1<out.length&&words(out[k])<=4&&words(out[k+1])<=6&&rnd()>0.45&&/[.]$/.test(out[k])){
+        merged.push(out[k].replace(/\.$/,"")+" — "+out[k+1].charAt(0).toLowerCase()+out[k+1].slice(1));k++;
+      }else merged.push(out[k]);
+    }
+    out=merged;
+  }
+  return out;
+}
+function analyzeTone(sample){
+  var sents=[];sample.split(/\n+/).forEach(function(p){sents=sents.concat(splitSentences(p));});
+  var lens=sents.map(words).filter(function(n){return n>0;});
+  if(!lens.length)return null;
+  var avg=lens.reduce(function(a,b){return a+b;},0)/lens.length;
+  var sd=Math.sqrt(lens.reduce(function(a,b){return a+(b-avg)*(b-avg);},0)/lens.length);
+  var total=Math.max(1,words(sample));
+  var freq={};
+  (sample.toLowerCase().match(/[\p{L}\p{M}']+/gu)||[]).forEach(function(w){if(w.length>2)freq[w]=(freq[w]||0)+1;});
+  var common=Object.keys(freq).sort(function(a,b){return freq[b]-freq[a];}).slice(0,8);
+  var contractions=(sample.match(/\b\w+'(t|s|re|ve|ll|d|m)\b/gi)||[]).length;
+  var formalWords=(sample.match(/\b(therefore|however|furthermore|moreover|consequently|regarding|approximately|utilize)\b/gi)||[]).length;
+  return {avg:Math.round(avg*10)/10,sd:Math.round(sd*10)/10,sentences:lens.length,words:total,
+    exclaim:((sample.match(/!/g)||[]).length)/lens.length,
+    question:((sample.match(/\?/g)||[]).length)/lens.length,
+    ellipsis:((sample.match(/\.\.\.|…/g)||[]).length)/lens.length,
+    dash:((sample.match(/—| - /g)||[]).length)/lens.length,
+    comma:((sample.match(/,/g)||[]).length)/lens.length,
+    common:common,formality:formalWords>contractions?"formal":(contractions>2?"casual":"balanced")};
+}
+function applyToneProfile(text,profile,lang){
+  if(!profile)return text;
+  var paras=text.split(/\n\n+/),out=[];
+  paras.forEach(function(para){
+    var sents=splitSentences(para),res=[];
+    sents.forEach(function(s){
+      if(words(s)>profile.avg*1.7&&words(s)>16){
+        var parts=s.split(/,\s+/);
+        if(parts.length>=2&&words(parts.slice(0,Math.floor(parts.length/2)).join(", "))>=4){
+          var mid=Math.floor(parts.length/2);
+          res.push(parts.slice(0,mid).join(", ").replace(/[.!?।؟]*$/,"")+".");
+          res.push(capitalise(parts.slice(mid).join(", ")));return;
+        }
+      }
+      res.push(s);
+    });
+    // merge toward longer average if user writes long sentences
+    if(profile.avg>=18){
+      var merged=[];
+      for(var i=0;i<res.length;i++){
+        if(i+1<res.length&&words(res[i])+words(res[i+1])<=profile.avg*1.3&&/[.]$/.test(res[i])){
+          merged.push(res[i].replace(/\.$/,"")+", "+res[i+1].charAt(0).toLowerCase()+res[i+1].slice(1));i++;
+        }else merged.push(res[i]);
+      }
+      res=merged;
+    }
+    // punctuation habits, sparingly
+    var rnd=seededRand(res.join("").length+7);
+    res=res.map(function(s){
+      if(profile.exclaim>0.15&&rnd()<0.2&&/\.$/.test(s))return s.replace(/\.$/,"!");
+      if(profile.ellipsis>0.1&&rnd()<0.15&&/\.$/.test(s))return s.replace(/\.$/,"...");
+      return s;
+    });
+    out.push(res.join(" "));
+  });
+  text=out.join("\n\n");
+  if(lang==="en"){
+    if(profile.formality==="casual")text=applyPairs(text,LANGS.en.contractions,true);
+    if(profile.formality==="formal")text=applyPairs(text,LANGS.en.contractions.map(function(p){return [p[1],p[0]];}),true);
+  }
+  return text;
+}
+function countCliches(text,lang){
+  var cfg=LANGS[lang]||LANGS.en,all=(cfg.phrases||[]).concat(EXTRA_CLICHES[lang]||[]),n=0,low=text.toLowerCase();
+  all.forEach(function(p){if(p[0]&&low.indexOf(p[0].toLowerCase())!==-1)n++;});
+  return n;
+}
+function computeMetrics(text,lang){
+  var sents=[];text.split(/\n+/).forEach(function(p){if(p.trim())sents=sents.concat(splitSentences(p));});
+  var lens=sents.map(words).filter(function(n){return n>0;});
+  if(!lens.length)return{sentences:0,avg:0,sd:0,min:0,max:0,cliches:0,repeated:0};
+  var avg=lens.reduce(function(a,b){return a+b;},0)/lens.length;
+  var sd=Math.sqrt(lens.reduce(function(a,b){return a+(b-avg)*(b-avg);},0)/lens.length);
+  var starters={},repeated=0;
+  sents.forEach(function(s){var w=(s.trim().split(/\s+/)[0]||"").toLowerCase();if(starters[w])repeated++;starters[w]=1;});
+  return{sentences:lens.length,avg:Math.round(avg*10)/10,sd:Math.round(sd*10)/10,
+    min:Math.min.apply(null,lens),max:Math.max.apply(null,lens),
+    cliches:countCliches(text,lang),repeated:repeated};
+}
+
+if(typeof module!=="undefined"&&module.exports){module.exports={humanize:humanize,LANGS:LANGS,analyzeTone:analyzeTone,computeMetrics:computeMetrics,applyToneProfile:applyToneProfile};}
+
+if(typeof document!=="undefined"){
+  var $=function(id){return document.getElementById(id);};
+  var input=$("input"),output=$("output"),langSel=$("lang"),toneSel=$("tone"),strSel=$("strength");
+  var samples={
+    en:"In today's fast-paced world, it is important to note that technology plays a crucial role in education. Furthermore, students utilize a wide range of digital tools in order to enhance their learning. In conclusion, schools should delve into these tools due to the fact that they facilitate better results for numerous individuals.",
+    hi:"आज के तेज़-तर्रार दौर में, यह ध्यान रखना महत्वपूर्ण है कि तकनीक शिक्षा में महत्वपूर्ण भूमिका निभाती है। इसके अलावा, छात्र विभिन्न प्रकार के डिजिटल साधनों का उपयोग करना सीख रहे हैं। निष्कर्ष के रूप में, स्कूलों को इन साधनों को अपनाना चाहिए।",
+    kn:"ಇಂದಿನ ವೇಗದ ಜಗತ್ತಿನಲ್ಲಿ, ತಂತ್ರಜ್ಞಾನವು ಶಿಕ್ಷಣದಲ್ಲಿ ಪ್ರಮುಖ ಪಾತ್ರ ವಹಿಸುತ್ತದೆ. ಇದಲ್ಲದೆ, ವಿದ್ಯಾರ್ಥಿಗಳು ವಿವಿಧ ರೀತಿಯ ಡಿಜಿಟಲ್ ಸಾಧನಗಳನ್ನು ಬಳಸಿಕೊಳ್ಳುವುದು ಕಲಿಯುತ್ತಿದ್ದಾರೆ. ಕೊನೆಯಲ್ಲಿ, ಶಾಲೆಗಳು ಈ ಸಾಧನಗಳನ್ನು ಅಳವಡಿಸಿಕೊಳ್ಳಬೇಕು."
+  };
+  function count(el,label){$(label).textContent=words(el.value)+" words";}
+  function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2200);}
+  input.addEventListener("input",function(){count(input,"inCount");});
+  var strNames={1:"Light",2:"Balanced",3:"Strong"};
+  strSel.addEventListener("input",function(){$("strengthVal").textContent=strNames[strSel.value];});
+  langSel.addEventListener("change",function(){
+    var rtl=(LANGS[langSel.value]||{}).dir==="rtl";
+    input.dir=rtl?"rtl":"ltr";output.dir=rtl?"rtl":"ltr";
+  });
+  var toneProfile=null;
+  try{var saved=localStorage.getItem("humanizerToneProfile");if(saved){toneProfile=JSON.parse(saved);$("useToneClone").checked=true;showToneProfile();}}catch(e){}
+  function showToneProfile(){
+    $("toneProfile").textContent=toneProfile?
+      ("Learned: avg "+toneProfile.avg+" words/sentence · variation "+toneProfile.sd+" · "+toneProfile.formality+" · common words: "+toneProfile.common.slice(0,5).join(", ")):
+      "No tone learned yet.";
+  }
+  $("learnToneBtn").addEventListener("click",function(){
+    var sample=$("toneSample").value.trim();
+    if(words(sample)<80){toast("Paste at least 80 words of your writing");return;}
+    toneProfile=analyzeTone(sample);
+    try{localStorage.setItem("humanizerToneProfile",JSON.stringify(toneProfile));}catch(e){}
+    $("useToneClone").checked=true;showToneProfile();toast("Tone learned ✓");
+  });
+  $("forgetToneBtn").addEventListener("click",function(){
+    toneProfile=null;$("useToneClone").checked=false;$("toneSample").value="";
+    try{localStorage.removeItem("humanizerToneProfile");}catch(e){}
+    showToneProfile();toast("Tone forgotten");
+  });
+  function showMetrics(before,after,lang){
+    var b=computeMetrics(before,lang),a=computeMetrics(after,lang);
+    $("mSentB").textContent=b.sentences;$("mSentA").textContent=a.sentences;
+    $("mAvgB").textContent=b.avg;$("mAvgA").textContent=a.avg;
+    $("mVarB").textContent=b.sd;$("mVarA").textContent=a.sd;
+    $("mRangeB").textContent=b.min+" – "+b.max;$("mRangeA").textContent=a.min+" – "+a.max;
+    $("mAiB").textContent=b.cliches;$("mAiA").textContent=a.cliches;
+    $("mRepB").textContent=b.repeated;$("mRepA").textContent=a.repeated;
+    $("metricsBox").classList.add("show");
+  }
+  $("humanizeBtn").addEventListener("click",function(){
+    if(!input.value.trim()){toast("Paste your article first");input.focus();return;}
+    var profile=($("useToneClone").checked&&toneProfile)?toneProfile:null;
+    output.value=humanize(input.value,langSel.value,toneSel.value,parseInt(strSel.value,10),profile);
+    count(output,"outCount");
+    showMetrics(input.value,output.value,langSel.value);
+    toast("Humanized ✓ read it once before publishing");
+  });
+  $("sampleBtn").addEventListener("click",function(){
+    input.value=samples[langSel.value]||samples.en;
+    count(input,"inCount");
+    $("humanizeBtn").click();
+  });
+  $("copyBtn").addEventListener("click",function(){
+    if(!output.value){toast("Nothing to copy yet");return;}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(output.value).then(function(){toast("Copied ✓");});
+    }else{output.select();document.execCommand("copy");toast("Copied ✓");}
+  });
+  $("downloadBtn").addEventListener("click",function(){
+    if(!output.value){toast("Nothing to download yet");return;}
+    var blob=new Blob([output.value],{type:"text/plain;charset=utf-8"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);a.download="humanized-article.txt";a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+  });
+  $("clearBtn").addEventListener("click",function(){
+    input.value="";output.value="";count(input,"inCount");count(output,"outCount");input.focus();
+  });
+
+  // ---- File upload: PDF/TXT/DOC/DOCX/XLS/XLSX/CSV, all client-side ----
+  var fileInput=$("fileInput"),dropZone=$("dropZone");
+  function loadScript(src){return new Promise(function(res,rej){var sc=document.createElement("script");sc.src=src;sc.onload=res;sc.onerror=function(){rej(new Error("Could not load reader. Check internet."));};document.head.appendChild(sc);});}
+  function setInput(text,name){
+    text=(text||"").replace(/\r\n/g,"\n").replace(/\n{3,}/g,"\n\n").trim();
+    if(!text){toast("No text found in this file");return;}
+    input.value=text;count(input,"inCount");
+    $("fileName").textContent="📄 "+name;
+    $("humanizeBtn").click();
+  }
+  function extractPdf(buf){
+    return loadScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js").then(function(){
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      return window.pdfjsLib.getDocument({data:buf}).promise;
+    }).then(function(pdf){
+      var pages=[],chain=Promise.resolve();
+      for(var i=1;i<=pdf.numPages;i++)(function(n){chain=chain.then(function(){return pdf.getPage(n);}).then(function(pg){return pg.getTextContent();}).then(function(tc){
+        var line="",out=[];
+        tc.items.forEach(function(it){line+=it.str+(it.hasEOL?"\n":" ");if(it.hasEOL){out.push(line.trim());line="";}});
+        if(line.trim())out.push(line.trim());
+        pages.push(out.join("\n"));
+      });})(i);
+      return chain.then(function(){return pages.join("\n\n");});
+    });
+  }
+  function extractDocx(buf){
+    return loadScript("https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js").then(function(){
+      return window.mammoth.extractRawText({arrayBuffer:buf});
+    }).then(function(r){return r.value;});
+  }
+  function extractSheet(buf){
+    return loadScript("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js").then(function(){
+      var wb=window.XLSX.read(new Uint8Array(buf),{type:"array"});
+      return wb.SheetNames.map(function(n){
+        var rows=window.XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:""});
+        return rows.map(function(r){return r.filter(function(c){return String(c).trim()!=="";}).join(" ");}).filter(Boolean).join("\n");
+      }).join("\n\n");
+    });
+  }
+  function handleFile(file){
+    if(!file)return;
+    if(file.size>20*1024*1024){toast("File too big (max 20 MB)");return;}
+    var ext=(file.name.split(".").pop()||"").toLowerCase();
+    $("fileName").textContent="Reading "+file.name+" …";
+    var done=function(t){setInput(t,file.name);};
+    var fail=function(e){$("fileName").textContent="";toast(e&&e.message?e.message:"Could not read this file");};
+    if(ext==="txt"){file.text().then(done).catch(fail);}
+    else if(ext==="csv"){file.text().then(function(t){
+      var rows=t.split(/\r?\n/).filter(Boolean).map(function(line){
+        var cells=[],cur="",q=false;
+        for(var i=0;i<line.length;i++){var c=line[i];
+          if(q){if(c==='"'&&line[i+1]==='"'){cur+='"';i++;}else if(c==='"'){q=false;}else cur+=c;}
+          else if(c==='"'){q=true;}else if(c===","){cells.push(cur);cur="";}else cur+=c;}
+        cells.push(cur);
+        return cells.filter(function(c){return c.trim()!=="";}).join(" ");
+      });
+      done(rows.join("\n"));
+    }).catch(fail);}
+    else if(ext==="pdf"){file.arrayBuffer().then(extractPdf).then(done).catch(fail);}
+    else if(ext==="docx"){file.arrayBuffer().then(extractDocx).then(done).catch(fail);}
+    else if(ext==="xls"||ext==="xlsx"){file.arrayBuffer().then(extractSheet).then(done).catch(fail);}
+    else if(ext==="doc"){toast("Old .doc format: save as .docx and upload again");}
+    else{toast("Use PDF, TXT, DOCX, Excel or CSV");}
+  }
+  $("uploadBtn").addEventListener("click",function(){fileInput.click();});
+  fileInput.addEventListener("change",function(){handleFile(fileInput.files[0]);fileInput.value="";});
+  ["dragover","dragenter"].forEach(function(ev){dropZone.addEventListener(ev,function(e){e.preventDefault();dropZone.classList.add("drag");});});
+  ["dragleave","drop"].forEach(function(ev){dropZone.addEventListener(ev,function(e){e.preventDefault();dropZone.classList.remove("drag");});});
+  dropZone.addEventListener("drop",function(e){handleFile(e.dataTransfer.files[0]);});
+  $("downloadDocBtn").addEventListener("click",function(){
+    if(!output.value){toast("Nothing to download yet");return;}
+    var esc=output.value.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    var html="<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'><title>Humanized Article</title></head><body>"+esc.split(/\n{2,}/).map(function(p){return "<p>"+p.replace(/\n/g,"<br>")+"</p>";}).join("")+"</body></html>";
+    var blob=new Blob(["\ufeff",html],{type:"application/msword"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);a.download="humanized-article.doc";a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+  });
+  var sidebar=$("sidebar"),overlay=$("overlay");
+  function closeMenu(){sidebar.classList.remove("open");overlay.classList.remove("show");}
+  $("menuBtn").addEventListener("click",function(){sidebar.classList.add("open");overlay.classList.add("show");});
+  overlay.addEventListener("click",closeMenu);
+  sidebar.querySelectorAll("a").forEach(function(a){a.addEventListener("click",closeMenu);});
+}
+</script>
+</body>
+</html>
