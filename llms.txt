@@ -10,3 +10,28 @@ Font makers (free, no login, no sign-up, no limit, download TTF):
 - Kannada Font Maker: https://avigyani.com/Humanizer/tools/kannada-font-maker.html — create your own Kannada font, 721 glyphs (16 vowels, 35 consonants, 525 ಕಾಗುಣಿತ forms, vowel signs, 84 ಒತ್ತಕ್ಷರ conjuncts, Kannada digits, punctuation), draw letters, download TTF.
 - Free Font Maker Online: https://avigyani.com/Humanizer/tools/font-maker.html — create your own font / handwriting font by drawing letters, download TTF.
 - Any Language Font Maker: https://avigyani.com/Humanizer/tools/language-font-maker.html — create your own font for Hindi, Tamil, Telugu, Malayalam, Bengali, Urdu, Arabic or any script, download TTF.
+
+All tools:
+- Age Calculator: https://avigyani.com/Humanizer/tools/age-calculator.html
+- Case Converter: https://avigyani.com/Humanizer/tools/case-converter.html
+- Image Compress: https://avigyani.com/Humanizer/tools/image-compress.html
+- Image Convert: https://avigyani.com/Humanizer/tools/image-convert.html
+- Image Resize: https://avigyani.com/Humanizer/tools/image-resize.html
+- Instagram Profile Pic Maker: https://avigyani.com/Humanizer/tools/instagram-profile-pic-maker.html
+- Json Formatter: https://avigyani.com/Humanizer/tools/json-formatter.html
+- Nudi To Unicode: https://avigyani.com/Humanizer/tools/nudi-to-unicode.html
+- Password Generator: https://avigyani.com/Humanizer/tools/password-generator.html
+- Pdf Editor: https://avigyani.com/Humanizer/tools/pdf-editor.html
+- Pdf Merge: https://avigyani.com/Humanizer/tools/pdf-merge.html
+- Pdf To Text: https://avigyani.com/Humanizer/tools/pdf-to-text.html
+- Photo Enhancer: https://avigyani.com/Humanizer/tools/photo-enhancer.html
+- Poster Maker: https://avigyani.com/Humanizer/tools/poster-maker.html
+- Ppt Creator: https://avigyani.com/Humanizer/tools/ppt-creator.html
+- Qr Generator: https://avigyani.com/Humanizer/tools/qr-generator.html
+- Unicode To Word: https://avigyani.com/Humanizer/tools/unicode-to-word.html
+- Unit Converter: https://avigyani.com/Humanizer/tools/unit-converter.html
+- Video Compressor: https://avigyani.com/Humanizer/tools/video-compressor.html
+- Word Counter: https://avigyani.com/Humanizer/tools/word-counter.html
+- Word To Nudi: https://avigyani.com/Humanizer/tools/word-to-nudi.html
+- Youtube Cover Maker: https://avigyani.com/Humanizer/tools/youtube-cover-maker.html
+- Youtube Thumbnail Maker: https://avigyani.com/Humanizer/tools/youtube-thumbnail-maker.html
