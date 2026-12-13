@@ -3,4 +3,4 @@ Free AI Humanizer Tool by avigyani to humanize AI text and articles in Hindi, Ka
 URL: https://avigyani.com/Humanizer/
 FAQ: https://avigyani.com/Humanizer/faq.html
 
-Free Tools for Creators: https://avigyani.com/Humanizer/tools.html (PDF Merge, PDF to Text, Image Resize, Image Converter, Image Compress, Word Counter, Text Case Converter, QR Code Generator, Password Generator, JSON Formatter, Unit Converter, Age Calculator, Video Compressor, Photo Enhancer)
+Free Tools for Creators: https://avigyani.com/Humanizer/tools.html (PDF Merge, PDF Editor, PDF to Text, Image Resize, Image Converter, Image Compress, Word Counter, Text Case Converter, QR Code Generator, Password Generator, JSON Formatter, Unit Converter, Age Calculator, Video Compressor, Photo Enhancer)
