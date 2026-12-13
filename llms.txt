@@ -4,3 +4,9 @@ URL: https://avigyani.com/Humanizer/
 FAQ: https://avigyani.com/Humanizer/faq.html
 
 Free Tools for Creators: https://avigyani.com/Humanizer/tools.html (PDF Merge, PDF Editor, PDF to Text, Image Resize, Image Converter, Image Compress, Word Counter, Text Case Converter, QR Code Generator, Password Generator, JSON Formatter, Unit Converter, Age Calculator, Video Compressor, Photo Enhancer, PPT Creator, YouTube Thumbnail Maker, YouTube Cover Maker, Instagram Profile Pic Maker, Word to Nudi Converter, Nudi to Unicode Converter, Unicode to Word Converter, Font Maker, Kannada Font Maker, Any Language Font Maker, Poster Maker)
+
+
+Font makers (free, no login, no sign-up, no limit, download TTF):
+- Kannada Font Maker: https://avigyani.com/Humanizer/tools/kannada-font-maker.html — create your own Kannada font, 721 glyphs (16 vowels, 35 consonants, 525 ಕಾಗುಣಿತ forms, vowel signs, 84 ಒತ್ತಕ್ಷರ conjuncts, Kannada digits, punctuation), draw letters, download TTF.
+- Free Font Maker Online: https://avigyani.com/Humanizer/tools/font-maker.html — create your own font / handwriting font by drawing letters, download TTF.
+- Any Language Font Maker: https://avigyani.com/Humanizer/tools/language-font-maker.html — create your own font for Hindi, Tamil, Telugu, Malayalam, Bengali, Urdu, Arabic or any script, download TTF.
