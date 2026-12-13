@@ -35,3 +35,4 @@ All tools:
 - Word To Nudi: https://avigyani.com/Humanizer/tools/word-to-nudi.html
 - Youtube Cover Maker: https://avigyani.com/Humanizer/tools/youtube-cover-maker.html
 - Youtube Thumbnail Maker: https://avigyani.com/Humanizer/tools/youtube-thumbnail-maker.html
+- Background Remover: https://avigyani.com/Humanizer/tools/background-remover.html

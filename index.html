@@ -97,23 +97,35 @@ footer a{margin:0 8px}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:11px 22px;border-radius:999px;font-weight:600;transition:transform .3s;z-index:70}
 .toast.show{transform:translateX(-50%) translateY(0)}
 </style>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%234f46e5%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M18%2014v36M46%2014v36M18%2032h28%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"></head>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%234f46e5%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M18%2014v36M46%2014v36M18%2032h28%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><style id="navfix">
+body{overflow-x:clip}
+#topbar{box-sizing:border-box;max-width:100vw;position:sticky;top:0;z-index:40;background:rgba(255,255,255,.97);border-bottom:1px solid #e5e7eb;padding:8px 12px;display:block}
+.tb-row{display:flex;align-items:center;gap:10px}
+#topbar #menuBtn{width:48px;height:48px;min-width:48px;font-size:22px;line-height:1;border:1px solid #e5e7eb;border-radius:12px;background:#fff;cursor:pointer;color:#111;padding:0}
+.tb-logo{font-weight:800;font-size:19px;color:#111;text-decoration:none;white-space:nowrap}
+.tb-logo span{color:#4f46e5}
+.tb-nav{display:flex;gap:8px;margin-top:8px}
+.tb-nav a{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 2px;border:1px solid #e5e7eb;border-radius:12px;background:#f9fafb;color:#111;font-weight:700;font-size:15px;text-decoration:none;text-align:center}
+.tb-nav a.on{background:#4f46e5;border-color:#4f46e5;color:#fff}
+#sidebar{width:min(300px,85vw);left:-320px;overflow-y:auto}
+#sidebar.open{left:0}
+#sidebar a{min-height:48px;align-items:center;padding:12px}
+#sidebar a:not(.menu-card){display:flex}
+#menuClose{display:block;width:100%;min-height:48px;margin:0 0 10px;border:1px solid #e5e7eb;border-radius:12px;background:#f9fafb;font-size:16px;font-weight:700;cursor:pointer;color:#111}
+@media(min-width:700px){#topbar{display:flex;align-items:center;gap:16px;padding:10px 18px}.tb-nav{margin:0 0 0 auto}.tb-nav a{flex:none;padding:10px 20px}}
+</style></head>
 <body>
 <div id="overlay"></div>
 <nav id="sidebar" aria-label="Menu">
-<h2>Menu</h2>
+<h2>Menu</h2><button id="menuClose" onclick="document.getElementById(\'overlay\').click()">✕ Close</button>
 <a href="index.html">Home</a>
 <a href="tools.html">Free Tools</a><a class="menu-card" href="tools/video-compressor.html" style="display:flex;gap:10px;align-items:center;border:1px solid #e5e7eb;border-radius:14px;padding:12px;margin:8px 0"><span style="font-size:22px">🎬</span><span>Video Compressor<br><small style="color:#6b7280">4K→2K · HEVC→MP4</small></span></a><a class="menu-card" href="tools/image-compress.html" style="display:flex;gap:10px;align-items:center;border:1px solid #e5e7eb;border-radius:14px;padding:12px;margin:8px 0"><span style="font-size:22px">🖼️</span><span>Image Compress<br><small style="color:#6b7280">JPG · PNG · WebP</small></span></a>
-<a class="menu-card" href="tools/photo-enhancer.html" style="display:flex;gap:10px;align-items:center;border:1px solid #e5e7eb;border-radius:14px;padding:12px;margin:8px 0"><span style="font-size:22px">✨</span><span>Photo Enhancer<br><small style="color:#6b7280">Sharpen · Colour · 4x AI HD</small></span></a><a href="faq.html">FAQ</a>
+<a class="menu-card" href="tools/photo-enhancer.html" style="display:flex;gap:10px;align-items:center;border:1px solid #e5e7eb;border-radius:14px;padding:12px;margin:8px 0"><span style="font-size:22px">✨</span><span>Photo Enhancer<br><small style="color:#6b7280">Sharpen · Colour · 4x AI HD</small></span></a><a class="menu-card" href="tools/background-remover.html" style="display:flex;gap:10px;align-items:center;border:1px solid #e5e7eb;border-radius:14px;padding:12px;margin:8px 0"><span style="font-size:22px">🪄</span><span>Background Remover<br><small style="color:#6b7280">Transparent PNG · AI</small></span></a><a href="faq.html">FAQ</a>
 <a href="contact.html">Contact</a>
 <a href="about.html">About</a>
 <a href="privacy.html">Privacy</a>
 </nav>
-<header id="top">
-<button id="menuBtn" aria-label="Open menu">☰</button>
-<div class="logo">AI <span>Humanizer</span></div>
-<div class="tag">by avigyani</div>
-</header>
+<header id="topbar"><div class="tb-row"><button id="menuBtn" aria-label="Open menu">☰</button><a class="tb-logo" href="index.html">AI <span>Humanizer</span></a></div><nav class="tb-nav" aria-label="Main"><a class="on" href="index.html">⌂ Home</a><a href="index.html#input">✍ Humanizer</a><a href="tools.html">🧰 Tools</a></nav></header>
 <main>
 <div class="hero">
 <h1>Free AI Humanizer <span>Tool</span></h1>
@@ -237,7 +249,7 @@ footer a{margin:0 8px}
 <div class="steps">
 <a class="step" href="index.html" style="text-decoration:none;color:inherit"><b>✍️ AI Humanizer</b><p>Free AI humanizer tool — humanize AI text in Hindi, Kannada, Tamil, Telugu and all Indian languages.</p></a>
 <a class="step" href="tools/video-compressor.html" style="text-decoration:none;color:inherit"><b>🎬 Video Compressor</b><p>Compress video online free for Instagram Reels, YouTube and WhatsApp. 4K to 2K, 1080p to 720p, HEVC to MP4.</p></a>
-<a class="step" href="tools/image-compress.html" style="text-decoration:none;color:inherit"><b>🖼️ Image Compress</b><p>Compress JPG, PNG and WebP images online free — smaller file, clean quality for websites and WhatsApp.</p></a><a class="step" href="tools/photo-enhancer.html" style="text-decoration:none;color:inherit"><b>✨ Photo Enhancer</b><p>Sharpen, colour, contrast, denoise and 4x AI HD upscale photos free online — before/after slider, no upload, no login, no sign-up, no limit.</p></a>
+<a class="step" href="tools/image-compress.html" style="text-decoration:none;color:inherit"><b>🖼️ Image Compress</b><p>Compress JPG, PNG and WebP images online free — smaller file, clean quality for websites and WhatsApp.</p></a><a class="step" href="tools/background-remover.html" style="text-decoration:none;color:inherit"><b>🪄 Background Remover</b><p>Remove image background free online with AI — transparent PNG, or replace with colour or photo. No upload, no login, no sign-up, no limit.</p></a><a class="step" href="tools/photo-enhancer.html" style="text-decoration:none;color:inherit"><b>✨ Photo Enhancer</b><p>Sharpen, colour, contrast, denoise and 4x AI HD upscale photos free online — before/after slider, no upload, no login, no sign-up, no limit.</p></a>
 <a class="step" href="tools.html" style="text-decoration:none;color:inherit"><b>🧰 All Tools</b><p>PDF merge, PDF to text, image resize and convert, QR generator, word counter and more free tools.</p></a>
 </div>
 </section>
