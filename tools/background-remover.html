@@ -28,6 +28,7 @@ body{overflow-x:clip}
 <label>Photo</label><input type="file" id="f" accept="image/*">
 <div id="drop" style="border:2px dashed #c7d2fe;border-radius:14px;padding:18px;text-align:center;color:#6b7280;margin-bottom:12px">…or drag &amp; drop a photo here</div>
 <img id="orig" alt="Original photo" style="display:none;max-width:100%;border-radius:12px;border:1px solid #e5e7eb;margin-bottom:12px">
+<label>Quality</label><select id="modelSel"><option value="isnet" selected>Best quality — full body keep (bigger first download)</option><option value="isnet_fp16">Balanced</option><option value="isnet_quint8">Fast (small download)</option></select>
 <button class="act" id="runBtn" onclick="run()">🪄 Remove Background</button>
 <div id="bar" style="display:none;height:12px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin:10px 0"><div id="fill" style="height:100%;width:0;background:#0d9488;transition:width .3s"></div></div>
 <div id="resultWrap" style="display:none;margin-top:16px">
@@ -42,13 +43,24 @@ body{overflow-x:clip}
 <input type="color" id="bgColor" value="#facc15" style="width:56px;height:44px;padding:2px;margin:0" oninput="setBg(this.value)">
 </div>
 <label>…or background photo</label><input type="file" id="bgf" accept="image/*">
-<canvas id="cv" style="display:block;max-width:100%;border-radius:12px;border:1px solid #e5e7eb;background:repeating-conic-gradient(#e5e7eb 0% 25%,#fff 0% 50%) 0 0/24px 24px"></canvas>
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:12px;margin:6px 0 12px">
+<label>Body cut ಆಗಿದ್ರೆ fix ಮಾಡು — brush</label>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0">
+<button class="act sec" id="brushRestore" onclick="setBrush('restore')">🖌 Restore body</button>
+<button class="act sec" id="brushErase" onclick="setBrush('erase')">🧽 Erase</button>
+<button class="act sec" id="brushOff" onclick="setBrush('off')">✋ Move / off</button>
+<button class="act sec" onclick="undoBrush()">↩ Undo brush</button></div>
+<label>Brush size</label><input type="range" id="brushSize" min="5" max="160" value="45">
+<label>Keep body (threshold) — ಜಾಸ್ತಿ = body ಜಾಸ್ತಿ ಉಳಿಯುತ್ತೆ</label><input type="range" id="keepRange" min="0" max="100" value="80" oninput="applyKeep()">
+<label>Preview zoom</label><input type="range" id="zoomRange" min="100" max="300" value="100" oninput="applyZoom()">
+<p class="sub" style="font-size:13px;margin:4px 0">Restore brush ಇಂದ cut ಆದ ಕೈ/ಕಾಲು/ಬಟ್ಟೆ ಮೇಲೆ paint ಮಾಡು — original photo ಇಂದ ವಾಪಸ್ ಬರುತ್ತೆ. Erase ಇಂದ ಉಳಿದ background ತೆಗಿ.</p></div>
+<div id="cvWrap" style="overflow:auto;max-height:75vh;border-radius:12px"><canvas id="cv" style="display:block;max-width:100%;touch-action:none;border-radius:12px;border:1px solid #e5e7eb;background:repeating-conic-gradient(#e5e7eb 0% 25%,#fff 0% 50%) 0 0/24px 24px"></canvas></div>
 <div style="margin-top:14px">
 <button class="act" onclick="download('image/png','png')">⬇ Download PNG</button>
 <button class="act sec" onclick="download('image/jpeg','jpg')">⬇ Download JPG</button>
 </div></div>
 <div class="out" id="o">Choose a photo to start.</div>
-<p class="sub" style="font-size:13px"><strong>Honest note:</strong> first time, the AI model downloads about 40–80 MB (then your browser caches it). After that most photos finish in a few seconds; very big photos on a phone take longer and use memory — keep this tab open. Photos over 4096px are resized to 4096px to protect phone memory. Your photo never leaves your browser.</p>
+<p class="sub" style="font-size:13px"><strong>Honest note:</strong> first time, the Best-quality AI model downloads more (about 80–170 MB; Fast model is smaller) (then your browser caches it). After that most photos finish in a few seconds; very big photos on a phone take longer and use memory — keep this tab open. Photos over 4096px are resized to 4096px to protect phone memory. Your photo never leaves your browser.</p>
 </div>
 <h2>How to remove a background</h2>
 <p>1. Choose a photo (person, product, anything).<br>2. Press <strong>Remove Background</strong> and wait for the AI.<br>3. Keep it transparent, or pick a colour / background photo.<br>4. Download PNG (transparent) or JPG.</p>
@@ -60,9 +72,10 @@ body{overflow-x:clip}
 <script>
 var s=document.getElementById('sidebar'),o=document.getElementById('overlay');document.getElementById('menuBtn').onclick=function(){s.classList.add('open');o.classList.add('show')};o.onclick=function(){s.classList.remove('open');o.classList.remove('show')};
 function $(id){return document.getElementById(id)}
-var file=null,fileName='photo',cutImg=null,bgMode='transparent',bgPhoto=null,runToken=0,removeFn=null,loadAttempt=0;
+var file=null,fileName='photo',cutImg=null,origImg=null,bgMode='transparent',bgPhoto=null,runToken=0,removeFn=null,loadAttempt=0,brushMode='off',painting=false,lastPt=null,undoStack=[];
+var baseAlphaCv=null,boostedCv=null,maskCv=null,restoreCv=null,eraseCv=null,cutLayer=null;
 function setFile(f){if(!f)return;file=f;fileName=(f.name||'photo').replace(/\.[^.]+$/,'');cutImg=null;$('resultWrap').style.display='none';runToken++;
- var url=URL.createObjectURL(f);$('orig').src=url;$('orig').style.display='block';
+ var url=URL.createObjectURL(f);$('orig').src=url;$('orig').style.display='block';origImg=new Image();origImg.src=url;undoStack=[];brushMode='off';
  $('o').textContent='Photo ready: '+f.name+' ('+(f.size/1024).toFixed(0)+' KB). Press Remove Background.'}
 $('f').onchange=function(e){setFile(e.target.files[0])};
 var drop=$('drop');['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.style.borderColor='#0d9488'})});
@@ -86,27 +99,81 @@ function capBlob(f){return new Promise(function(res){var img=new Image();img.onl
 async function run(){if(!file){$('o').textContent='Choose a photo first.';return}
  var token=++runToken;$('runBtn').disabled=true;
  try{
-  progress(3,'Loading AI (first time ~40–80 MB download, then cached)…');
+  progress(3,'Loading AI (first time big download, then cached)…');
   var fn=await loadLib();if(token!==runToken)return;
   var input=await capBlob(file);if(token!==runToken)return;
   progress(8,'Removing background… keep this tab open.');
-  var blob=await fn(input,{output:{format:'image/png'},progress:function(key,cur,total){
+  var blob=await fn(input,{model:$('modelSel').value,output:{format:'image/png',quality:1},progress:function(key,cur,total){
     if(total){var p=Math.min(100,Math.round(cur/total*100));
      progress(8+Math.round(p*0.87),(key.indexOf('fetch')===0?'Downloading AI model: ':'Processing: ')+p+'%')}}});
   if(token!==runToken)return;
   var img=new Image();await new Promise(function(res,rej){img.onload=res;img.onerror=rej;img.src=URL.createObjectURL(blob)});
   if(token!==runToken)return;
-  cutImg=img;bgMode='transparent';$('resultWrap').style.display='block';draw();
+  cutImg=img;bgMode='transparent';buildMask();$('resultWrap').style.display='block';draw();
   progress(100,'Background removed ✓ '+img.naturalWidth+'×'+img.naturalHeight+' — pick a new background or download transparent PNG.');
  }catch(e){progress(100,'AI load ಆಗಲಿಲ್ಲ — net check ಮಾಡಿ ಮತ್ತೆ Remove Background ಒತ್ತು. ('+(e&&e.message?e.message:e)+')')}
  $('runBtn').disabled=false}
 function setBg(v){bgMode=v;draw()}
+function mkCv(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return c}
+function buildMask(){var w=cutImg.naturalWidth,h=cutImg.naturalHeight;
+ baseAlphaCv=mkCv(w,h);var bx=baseAlphaCv.getContext('2d');bx.drawImage(cutImg,0,0);
+ var d=bx.getImageData(0,0,w,h),px=d.data;
+ for(var i=0;i<px.length;i+=4){px[i]=255;px[i+1]=255;px[i+2]=255}
+ bx.putImageData(d,0,0);
+ restoreCv=mkCv(w,h);eraseCv=mkCv(w,h);maskCv=mkCv(w,h);cutLayer=mkCv(w,h);undoStack=[];
+ applyKeep()}
+function applyKeep(){if(!baseAlphaCv)return;var w=baseAlphaCv.width,h=baseAlphaCv.height;
+ var keep=+$('keepRange').value; /* 0-100, high = low threshold = full body */
+ var gamma=1.15-(keep/100)*0.85; /* keep80 -> gamma .47 boosts weak alpha a lot */
+ var tmp=mkCv(w,h),tx=tmp.getContext('2d');tx.drawImage(baseAlphaCv,0,0);
+ var d=tx.getImageData(0,0,w,h),px=d.data;
+ for(var i=3;i<px.length;i+=4){var a=px[i]/255;px[i]=a<=0.004?0:Math.round(255*Math.pow(a,gamma))}
+ tx.putImageData(d,0,0);
+ boostedCv=mkCv(w,h);var bx2=boostedCv.getContext('2d');bx2.drawImage(tmp,0,0);
+ var r=keep>=60?3:(keep>=30?2:1);bx2.globalCompositeOperation='lighten';
+ for(var dx=-r;dx<=r;dx++)for(var dy=-r;dy<=r;dy++){if(dx||dy)bx2.drawImage(tmp,dx,dy)}
+ bx2.globalCompositeOperation='source-over';
+ recomposeMask()}
+function recomposeMask(){if(!boostedCv)return;var w=maskCv.width,h=maskCv.height,mx=maskCv.getContext('2d');
+ mx.clearRect(0,0,w,h);mx.globalCompositeOperation='source-over';mx.drawImage(boostedCv,0,0);
+ mx.drawImage(restoreCv,0,0);
+ mx.globalCompositeOperation='destination-out';mx.drawImage(eraseCv,0,0);
+ mx.globalCompositeOperation='source-over';
+ composeCut();draw()}
+function composeCut(){if(!cutLayer)return;var w=cutLayer.width,h=cutLayer.height,x=cutLayer.getContext('2d');
+ x.clearRect(0,0,w,h);x.globalCompositeOperation='source-over';
+ if(origImg&&origImg.naturalWidth){x.drawImage(origImg,0,0,w,h)}else{x.drawImage(cutImg,0,0)}
+ x.globalCompositeOperation='destination-in';x.drawImage(maskCv,0,0);x.globalCompositeOperation='source-over'}
 function draw(){if(!cutImg)return;var c=$('cv'),x=c.getContext('2d');
  c.width=cutImg.naturalWidth;c.height=cutImg.naturalHeight;
  if(bgMode==='photo'&&bgPhoto){var sc=Math.max(c.width/bgPhoto.naturalWidth,c.height/bgPhoto.naturalHeight);
   x.drawImage(bgPhoto,(c.width-bgPhoto.naturalWidth*sc)/2,(c.height-bgPhoto.naturalHeight*sc)/2,bgPhoto.naturalWidth*sc,bgPhoto.naturalHeight*sc)}
  else if(bgMode!=='transparent'){x.fillStyle=bgMode;x.fillRect(0,0,c.width,c.height)}
- x.drawImage(cutImg,0,0)}
+ x.drawImage(cutLayer||cutImg,0,0)}
+function setBrush(m){brushMode=m;
+ ['Restore','Erase','Off'].forEach(function(k){var b=$('brush'+k);if(b)b.style.outline=(m===k.toLowerCase())?'3px solid #0d9488':''});
+ $('o').textContent=m==='restore'?'Restore brush: cut ಆದ body ಭಾಗದ ಮೇಲೆ paint ಮಾಡು.':m==='erase'?'Erase brush: ಉಳಿದ background ಮೇಲೆ paint ಮಾಡು.':'Brush off.'}
+function applyZoom(){var z=+$('zoomRange').value,c=$('cv');
+ if(z<=100){c.style.width='';c.style.maxWidth='100%'}else{c.style.maxWidth='none';c.style.width=z+'%'}}
+function snapBrush(){if(!restoreCv)return;
+ function cp(c){var n=mkCv(c.width,c.height);n.getContext('2d').drawImage(c,0,0);return n}
+ undoStack.push({r:cp(restoreCv),e:cp(eraseCv)});if(undoStack.length>12)undoStack.shift()}
+function undoBrush(){var u=undoStack.pop();if(!u){$('o').textContent='Undo ಮಾಡೋಕೆ ಏನೂ ಇಲ್ಲ.';return}
+ restoreCv=u.r;eraseCv=u.e;recomposeMask();$('o').textContent='Brush undo ಆಯ್ತು.'}
+function cvPoint(e){var c=$('cv'),r=c.getBoundingClientRect();
+ return{x:(e.clientX-r.left)*c.width/r.width,y:(e.clientY-r.top)*c.height/r.height,scale:c.width/r.width}}
+function paintTo(pt){var target=brushMode==='restore'?restoreCv:eraseCv;if(!target)return;
+ var x=target.getContext('2d');x.strokeStyle=brushMode==='restore'?'#fff':'#000';
+ x.fillStyle=x.strokeStyle;x.lineCap='round';x.lineJoin='round';
+ x.lineWidth=(+$('brushSize').value)*pt.scale;
+ x.beginPath();if(lastPt){x.moveTo(lastPt.x,lastPt.y);x.lineTo(pt.x,pt.y)}else{x.moveTo(pt.x,pt.y);x.lineTo(pt.x+0.1,pt.y)}
+ x.stroke();lastPt=pt;recomposeMask()}
+(function(){var c=$('cv');
+ c.addEventListener('pointerdown',function(e){if(brushMode==='off'||!cutImg)return;
+  e.preventDefault();c.setPointerCapture(e.pointerId);snapBrush();painting=true;lastPt=null;paintTo(cvPoint(e))});
+ c.addEventListener('pointermove',function(e){if(!painting)return;e.preventDefault();paintTo(cvPoint(e))});
+ ['pointerup','pointercancel'].forEach(function(ev){c.addEventListener(ev,function(){painting=false;lastPt=null})});
+})();
 function download(type,ext){if(!cutImg){$('o').textContent='Remove the background first.';return}
  if(type==='image/jpeg'&&bgMode==='transparent'){$('o').textContent='JPG has no transparency — white background added. Use PNG for transparent.';setBg('#ffffff')}
  $('cv').toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);
