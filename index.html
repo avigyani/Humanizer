@@ -673,7 +673,7 @@ if(typeof document!=="undefined"){
   function modelPrompt(chunk){
     var langName=langSel.options[langSel.selectedIndex].text;
     var tone=toneSel.value,strength=parseInt(strSel.value,10);
-    var pr="Rewrite the text below the way an ordinary Indian person would actually write it, in the SAME language ("+langName+"). Keep every fact, name, number and meaning. Break the polished essay flow: uneven rhythm, some very short sentences, an occasional fragment, one long rambling sentence now and then. Use contractions, plain everyday words, concrete specific wording instead of abstract claims. Start sentences differently, sometimes with And, But, So, Actually, Honestly. A little imperfect phrasing is fine, like real writing, but keep it readable and correct enough. No balanced three-part lists, no neat topic-sentence structure, no summary ending. Remove AI cliches (delve, furthermore, moreover, in conclusion, crucial role, it is important to note, rapidly evolving, landscape, leverage, and equivalents in that language). Tone: "+tone+". Rewrite strength: "+(strength===3?"strong, restructure freely, change most sentences":strength===1?"light, stay close to original":"balanced")+". Keep paragraph breaks. Return ONLY the rewritten text, no preamble, no quotes, no explanation.";
+    var pr="Rewrite the text below the way an ordinary Indian person would actually write it, in the SAME language ("+langName+"). Keep every fact, name, number and meaning, but do NOT keep the original order: reorder the ideas, start from a concrete point instead of an introduction, move a later point earlier, merge some points and split others. Where the text itself gives an example, use that example concretely and early; never invent new examples, names, places, numbers or personal anecdotes that are not in the text. Break the polished essay flow completely: very uneven rhythm, a 2-4 word sentence here, one long rambling sentence there, an occasional fragment, uneven paragraph lengths with at least one very short paragraph. Use contractions and plain everyday spoken words; for English use natural Indian English phrasing, for other languages use the spoken register people actually use, not textbook language. Start sentences differently, sometimes with And, But, So, Actually, Honestly. Leave slight natural imperfections: a repeated word, a small aside in brackets or after a dash, slightly awkward phrasing, a self-correction. Readable, but not polished. No balanced three-part lists, no parallel structure, no neat topic sentences, no transition words, no summary ending, almost no em dashes. Remove AI cliches (delve, furthermore, moreover, in conclusion, crucial role, it is important to note, rapidly evolving, landscape, leverage, furthermore, additionally, and equivalents in that language). Tone: "+tone+". Rewrite strength: "+(strength===3?"strong, restructure freely, change nearly every sentence":strength===1?"light, stay close to original":"balanced")+". Return ONLY the rewritten text, no preamble, no quotes, no explanation.";
     if($("useToneClone").checked){
       var sample=$("toneSample").value.trim();
       if(sample)pr+="\n\nMatch the writing style of this sample by the same author (sentence rhythm, word choice, formality), without copying its content:\n---\n"+sample.slice(0,1500)+"\n---";
@@ -682,17 +682,30 @@ if(typeof document!=="undefined"){
     return pr+"\n\nTEXT:\n"+chunk;
   }
   function callModel(prompt){
-    return fetch(AI_API,{method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({kind:"chat",prompt:prompt})})
+    var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+    var timer=ctrl?setTimeout(function(){ctrl.abort();},60000):null;
+    var opts={method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({kind:"chat",prompt:prompt})};
+    if(ctrl)opts.signal=ctrl.signal;
+    return fetch(AI_API,opts)
       .then(function(r){return r.json();})
-      .then(function(d){if(d&&d.text&&d.text.trim())return d.text.trim();throw new Error("empty");});
+      .then(function(d){if(timer)clearTimeout(timer);if(d&&d.text&&d.text.trim())return d.text.trim();throw new Error("empty");})
+      .catch(function(e){if(timer)clearTimeout(timer);throw e;});
   }
-  function modelChunk(chunk){
-    // Two passes: rewrite, then roughen the rewrite so it loses the smooth AI finish.
+  function modelChunk(chunk,onPass){
+    // Three passes: (1) reorder + rewrite, (2) roughen, (3) fact-check against
+    // the original and de-polish again, differently. Each later pass falls
+    // back to the previous result if the model call fails.
+    var langName=langSel.options[langSel.selectedIndex].text;
+    if(onPass)onPass(1);
     return callModel(modelPrompt(chunk)).then(function(first){
-      var langName=langSel.options[langSel.selectedIndex].text;
-      var rough="This text still reads too smooth and polished. Rewrite it once more in the same language ("+langName+"), rougher and more personal, like someone typing their own thoughts: uneven sentence lengths, a fragment or two, contractions, plain words, small asides, sentences starting with And/But/So. Keep every fact and the meaning. Do not add new facts, do not make it formal, do not end with a neat summary. Return ONLY the rewritten text.\n\nTEXT:\n"+first;
+      if(onPass)onPass(2);
+      var rough="This text still reads too smooth, like a polished essay. Rewrite it once more in the same language ("+langName+"), rougher and more personal, like someone typing their own thoughts in one sitting: reorder sentences inside paragraphs, delete transition words, break every parallel structure and balanced list, join some short sentences with and/but, split the longest sentence unevenly, leave a fragment or two, contractions, plain spoken Indian voice, one small aside, sentences starting with And/But/So/Actually. Slight imperfections are good: a repeated word, slightly awkward phrasing. Keep every fact and the meaning, add no new facts or examples, do not make it formal, do not end with a neat summary. Return ONLY the rewritten text.\n\nTEXT:\n"+first;
       return callModel(rough).catch(function(){return first;});
+    }).then(function(second){
+      if(onPass)onPass(3);
+      var finish="Below are an ORIGINAL text and a REWRITE of it in "+langName+". The ORIGINAL is only a fact list for checking: never copy its sentences, phrasing or order. Do a final human pass on the REWRITE: silently check it against the ORIGINAL, restore any dropped fact, name or number in your own rough words, and delete anything invented that is not in the original. Then de-polish it once more, differently from before: change the sentence lengths again, make one paragraph very short, vary how sentences open, keep fragments and slight natural imperfections, plain spoken Indian voice, no transition words, no parallel structure, no summary ending, end the way a person just stops writing. Same language, same meaning. Return ONLY the final text.\n\nORIGINAL (facts only, do not copy):\n"+chunk+"\n\nREWRITE:\n"+second;
+      return callModel(finish).catch(function(){return second;});
     });
   }
   function chunkText(text){
@@ -709,7 +722,7 @@ if(typeof document!=="undefined"){
     var profile=($("useToneClone").checked&&toneProfile)?toneProfile:null;
     var btn=$("humanizeBtn");btn.disabled=true;btn.textContent="Humanizing…";
     var chunks=chunkText(input.value.trim());
-    chunks.reduce(function(chain,c){return chain.then(function(parts){return modelChunk(c).then(function(p){parts.push(p);return parts;});});},Promise.resolve([])).then(function(parts){
+    chunks.reduce(function(chain,c,ci){return chain.then(function(parts){return modelChunk(c,function(pass){btn.textContent="Humanizing… pass "+pass+"/3"+(chunks.length>1?" · part "+(ci+1)+"/"+chunks.length:"");}).then(function(p){parts.push(p);return parts;});});},Promise.resolve([])).then(function(parts){
       output.value=parts.join("\n\n");
       toast("Humanized ✓ read it once before publishing");
     }).catch(function(){
