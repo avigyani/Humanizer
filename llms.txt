@@ -2,3 +2,5 @@
 Free AI Humanizer Tool by avigyani to humanize AI text and articles in Hindi, Kannada, Tamil, Telugu, Malayalam, Marathi, Bengali, Gujarati, Punjabi, Odia, Assamese, Urdu, Sanskrit and Indian English. Paste text or upload PDF/TXT/DOCX/Excel, choose tone or clone your writing tone, get natural human-like writing. Free, no sign-up.
 URL: https://avigyani.com/Humanizer/
 FAQ: https://avigyani.com/Humanizer/faq.html
+
+Free tools: https://avigyani.com/Humanizer/tools.html (PDF Merge, PDF to Text, Image Resize, Image Converter, Image Compress, Word Counter, Text Case Converter, QR Code Generator, Password Generator, JSON Formatter, Unit Converter, Age Calculator)
