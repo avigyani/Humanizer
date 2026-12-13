@@ -673,7 +673,7 @@ if(typeof document!=="undefined"){
   function modelPrompt(chunk){
     var langName=langSel.options[langSel.selectedIndex].text;
     var tone=toneSel.value,strength=parseInt(strSel.value,10);
-    var pr="Rewrite the text below so it reads like a real person wrote it, in the SAME language ("+langName+"). Keep every fact, name, number and the meaning exactly. Vary sentence length naturally: mix short and long sentences, change sentence openings, use everyday words. Remove AI cliches (delve, furthermore, moreover, in conclusion, crucial role, it is important to note, and equivalents in that language). Tone: "+tone+". Rewrite strength: "+(strength===3?"strong, restructure freely":strength===1?"light, stay close to original":"balanced")+". Keep paragraph breaks. Return ONLY the rewritten text, no preamble, no quotes, no explanation.";
+    var pr="Rewrite the text below the way an ordinary Indian person would actually write it, in the SAME language ("+langName+"). Keep every fact, name, number and meaning. Break the polished essay flow: uneven rhythm, some very short sentences, an occasional fragment, one long rambling sentence now and then. Use contractions, plain everyday words, concrete specific wording instead of abstract claims. Start sentences differently, sometimes with And, But, So, Actually, Honestly. A little imperfect phrasing is fine, like real writing, but keep it readable and correct enough. No balanced three-part lists, no neat topic-sentence structure, no summary ending. Remove AI cliches (delve, furthermore, moreover, in conclusion, crucial role, it is important to note, rapidly evolving, landscape, leverage, and equivalents in that language). Tone: "+tone+". Rewrite strength: "+(strength===3?"strong, restructure freely, change most sentences":strength===1?"light, stay close to original":"balanced")+". Keep paragraph breaks. Return ONLY the rewritten text, no preamble, no quotes, no explanation.";
     if($("useToneClone").checked){
       var sample=$("toneSample").value.trim();
       if(sample)pr+="\n\nMatch the writing style of this sample by the same author (sentence rhythm, word choice, formality), without copying its content:\n---\n"+sample.slice(0,1500)+"\n---";
@@ -681,11 +681,19 @@ if(typeof document!=="undefined"){
     }
     return pr+"\n\nTEXT:\n"+chunk;
   }
-  function modelChunk(chunk){
+  function callModel(prompt){
     return fetch(AI_API,{method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({kind:"chat",prompt:modelPrompt(chunk)})})
+      body:JSON.stringify({kind:"chat",prompt:prompt})})
       .then(function(r){return r.json();})
       .then(function(d){if(d&&d.text&&d.text.trim())return d.text.trim();throw new Error("empty");});
+  }
+  function modelChunk(chunk){
+    // Two passes: rewrite, then roughen the rewrite so it loses the smooth AI finish.
+    return callModel(modelPrompt(chunk)).then(function(first){
+      var langName=langSel.options[langSel.selectedIndex].text;
+      var rough="This text still reads too smooth and polished. Rewrite it once more in the same language ("+langName+"), rougher and more personal, like someone typing their own thoughts: uneven sentence lengths, a fragment or two, contractions, plain words, small asides, sentences starting with And/But/So. Keep every fact and the meaning. Do not add new facts, do not make it formal, do not end with a neat summary. Return ONLY the rewritten text.\n\nTEXT:\n"+first;
+      return callModel(rough).catch(function(){return first;});
+    });
   }
   function chunkText(text){
     var paras=text.split(/\n\s*\n/),chunks=[],cur="";
@@ -701,7 +709,7 @@ if(typeof document!=="undefined"){
     var profile=($("useToneClone").checked&&toneProfile)?toneProfile:null;
     var btn=$("humanizeBtn");btn.disabled=true;btn.textContent="Humanizing…";
     var chunks=chunkText(input.value.trim());
-    Promise.all(chunks.map(modelChunk)).then(function(parts){
+    chunks.reduce(function(chain,c){return chain.then(function(parts){return modelChunk(c).then(function(p){parts.push(p);return parts;});});},Promise.resolve([])).then(function(parts){
       output.value=parts.join("\n\n");
       toast("Humanized ✓ read it once before publishing");
     }).catch(function(){
