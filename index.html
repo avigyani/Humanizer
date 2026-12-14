@@ -928,15 +928,7 @@ if(typeof document!=="undefined"){
   $("downloadDocBtn").addEventListener("click",function(){
     if(!output.value){toast("Nothing to download yet");return;}
     var esc=output.value.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-    var html="<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'><title>Humanized Article</title></head><body>"+esc.split(/\n{2,}/).map(function(p){return "<p>"+p.replace(/\n/g,"<br>")+"</p>";}).join("")+"<script>
-(function(){var inp=document.getElementById('toolSearch'),cards=[].slice.call(document.querySelectorAll('#popularGrid .tcard, #calculators .tcard, #categories .tcard')),no=document.getElementById('noResult');
-function run(){var q=inp.value.trim().toLowerCase(),shown=0;cards.forEach(function(c){var hit=!q||c.getAttribute('data-name').indexOf(q)>-1;c.style.display=hit?'':'none';if(hit)shown++});no.style.display=shown?'none':'block';if(q)document.getElementById('popular').scrollIntoView({behavior:'smooth',block:'start'})}
-inp.addEventListener('input',function(){var q=inp.value.trim().toLowerCase(),shown=0;cards.forEach(function(c){var hit=!q||c.getAttribute('data-name').indexOf(q)>-1;c.style.display=hit?'':'none';if(hit)shown++});no.style.display=shown?'none':'block'});
-document.getElementById('searchGo').addEventListener('click',run);
-inp.addEventListener('keydown',function(e){if(e.key==='Enter'){var f=cards.filter(function(c){return c.style.display!=='none'})[0];if(f)location.href=f.getAttribute('href')}});
-})();
-</script>
-</body></html>";
+    var html="<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'><title>Humanized Article</title></head><body>"+esc.split(/\n{2,}/).map(function(p){return "<p>"+p.replace(/\n/g,"<br>")+"</p>";}).join("")+"</body></html>";
     var blob=new Blob(["\ufeff",html],{type:"application/msword"});
     var a=document.createElement("a");
     a.href=URL.createObjectURL(blob);a.download="humanized-article.doc";a.click();
@@ -948,6 +940,14 @@ inp.addEventListener('keydown',function(e){if(e.key==='Enter'){var f=cards.filte
   overlay.addEventListener("click",closeMenu);
   sidebar.querySelectorAll("a").forEach(function(a){a.addEventListener("click",closeMenu);});
 }
+</script>
+<script>
+(function(){var inp=document.getElementById('toolSearch'),cards=[].slice.call(document.querySelectorAll('#popularGrid .tcard, #calculators .tcard, #categories .tcard')),no=document.getElementById('noResult');
+function run(){var q=inp.value.trim().toLowerCase(),shown=0;cards.forEach(function(c){var hit=!q||c.getAttribute('data-name').indexOf(q)>-1;c.style.display=hit?'':'none';if(hit)shown++});no.style.display=shown?'none':'block';if(q)document.getElementById('popular').scrollIntoView({behavior:'smooth',block:'start'})}
+inp.addEventListener('input',function(){var q=inp.value.trim().toLowerCase(),shown=0;cards.forEach(function(c){var hit=!q||c.getAttribute('data-name').indexOf(q)>-1;c.style.display=hit?'':'none';if(hit)shown++});no.style.display=shown?'none':'block'});
+document.getElementById('searchGo').addEventListener('click',run);
+inp.addEventListener('keydown',function(e){if(e.key==='Enter'){var f=cards.filter(function(c){return c.style.display!=='none'})[0];if(f)location.href=f.getAttribute('href')}});
+})();
 </script>
 </body>
 </html>
