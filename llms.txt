@@ -54,6 +54,8 @@ All tools:
 - Youtube Thumbnail Maker: https://avigyani.com/Humanizer/tools/youtube-thumbnail-maker.html
 - Background Remover: https://avigyani.com/Humanizer/tools/background-remover.html
 
+- Quote Finder: https://avigyani.com/Humanizer/tools/quote-finder.html — famous quotes by person (Buddha, Jesus, Prophet Muhammad, Krishna, Gandhi, Tagore), search copy share
+
 Site pages:
 - About: https://avigyani.com/Humanizer/about.html
 - Contact: https://avigyani.com/Humanizer/contact.html — email hospitalityabhi01@gmail.com
