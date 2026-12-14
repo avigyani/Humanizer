@@ -115,12 +115,12 @@ function makeFont(){var o=document.getElementById('o');var cs=chars();
   var weights=[['Thin',6,100],['Regular',14,400],['Bold',28,700]],files=[];
   weights.forEach(function(wt){
    var gs=[new opentype.Glyph({name:'.notdef',unicode:0,advanceWidth:650,path:new opentype.Path()})];
-   Object.keys(glyphs).forEach(function(ch){var path=new opentype.Path();var W=Math.round(wt[1]*26/14);
+   Object.keys(glyphs).forEach(function(ch){var isMark=/\p{M}/u.test(ch);var path=new opentype.Path();var W=Math.round(wt[1]*26/14);
     glyphs[ch].forEach(function(st){for(var i=1;i<st.length;i++){var a=st[i-1],b=st[i];
      var dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1,nx=-dy/len*W/2,ny=dx/len*W/2;
      var pts=[[a[0]+nx,a[1]+ny],[b[0]+nx,b[1]+ny],[b[0]-nx,b[1]-ny],[a[0]-nx,a[1]-ny]];
-     pts.forEach(function(p,j){var X=p[0]*1000/600,Y=800-p[1]*1000/600;j?path.lineTo(X,Y):path.moveTo(X,Y)});path.close()}});
-    gs.push(new opentype.Glyph({name:'uni'+ch.codePointAt(0).toString(16).toUpperCase(),unicode:ch.codePointAt(0),advanceWidth:650,path:path}))});
+     pts.forEach(function(p,j){var X=p[0]*1000/600+(isMark?-650:0),Y=800-p[1]*1000/600;j?path.lineTo(X,Y):path.moveTo(X,Y)});path.close()}});
+    gs.push(new opentype.Glyph({name:'uni'+ch.codePointAt(0).toString(16).toUpperCase(),unicode:ch.codePointAt(0),advanceWidth:isMark?0:650,path:path}))});
    var font=new opentype.Font({familyName:family,styleName:wt[0],unitsPerEm:1000,ascender:800,descender:-200,glyphs:gs});
    fontMeta(font,family,wt[0],wt[2]);
    files.push({name:family.replace(/\s+/g,'')+'-'+wt[0]+'.ttf',data:new Uint8Array(font.toArrayBuffer())})});
