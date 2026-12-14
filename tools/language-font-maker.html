@@ -138,7 +138,7 @@ function fontMeta(font,family,style,weight){try{
  font.names.manufacturer={en:'avigyani'};font.names.designer={en:'avigyani'};
  font.names.manufacturerURL={en:'https://avigyani.com/KFmaker/'};font.names.designerURL={en:'https://avigyani.com/'};
  font.names.description={en:'Created free with avigyani Font Maker - https://avigyani.com/KFmaker/ and https://avigyani.com/Humanizer/'};
- font.names.license={en:'Free to use. Font tool and site (c) avigyani, avigyani.com - copying or replicating the tool/site is not permitted. Fallback glyphs: Noto Sans Kannada (OFL). See LICENSE.txt in the ZIP.'};
+ font.names.license={en:'Free to use. Font tool and site (c) avigyani, avigyani.com - copying or replicating the tool/site is not permitted. Letters not drawn stay blank. See LICENSE.txt in the ZIP.'};
  font.names.licenseURL={en:'https://avigyani.com/KFmaker/'};
  font.names.version={en:'Version 1.000'};font.names.trademark={en:'avigyani Font Maker'};
  if(font.tables&&font.tables.os2){font.tables.os2.usWeightClass=weight;
@@ -164,7 +164,7 @@ function makeFont(){var o=document.getElementById('o');var cs=chars();
    var font=new opentype.Font({familyName:family,styleName:wt[0],unitsPerEm:1000,ascender:800,descender:-200,glyphs:gs});
    fontMeta(font,family,wt[0],wt[2]);
    files.push({name:family.replace(/\s+/g,'')+'-'+wt[0]+'.ttf',data:new Uint8Array(font.toArrayBuffer())})});
-  files.push({name:'LICENSE.txt',data:new TextEncoder().encode('FONT LICENCE\n============\nFont: '+family+' (Thin / Regular / Bold)\nCreated with avigyani Font Maker: https://avigyani.com/KFmaker/ and https://avigyani.com/Humanizer/\n\nCopyright (c) 2026 avigyani (avigyani.com).\n\n- This font is free to use for personal and commercial work.\n- The letters you drew are yours.\n- The Font Maker tool, its code and the avigyani.com websites are copyright avigyani. Copying, cloning or replicating the tool or site is not permitted.\n- Fallback glyphs (letters not drawn) are from Noto Sans Kannada under the SIL Open Font License (OFL).\n- Keep this licence file with the font when sharing it.\n\nContact: hospitalityabhi01@gmail.com\n')});
+  files.push({name:'LICENSE.txt',data:new TextEncoder().encode('FONT LICENCE\n============\nFont: '+family+' (Thin / Regular / Bold)\nCreated with avigyani Font Maker: https://avigyani.com/KFmaker/ and https://avigyani.com/Humanizer/\n\nCopyright (c) 2026 avigyani (avigyani.com).\n\n- This font is free to use for personal and commercial work.\n- The letters you drew are yours.\n- The Font Maker tool, its code and the avigyani.com websites are copyright avigyani. Copying, cloning or replicating the tool or site is not permitted.\n- Letters you did not draw stay blank in this font.\n- Keep this licence file with the font when sharing it.\n\nContact: hospitalityabhi01@gmail.com\n')});
   var zip=zipStore(files);dl(zip,family.replace(/\s+/g,'')+'-Fonts.zip');
   o.textContent='✅ ZIP downloaded ('+Math.round(zip.size/1024)+' KB): Thin + Regular + Bold — one '+family+' family, '+Object.keys(glyphs).length+' letters. Letters you did not draw will be blank.';
  }catch(e){o.textContent='Font build error: '+e.message+' — glyph sheet PNG still works.'}};
