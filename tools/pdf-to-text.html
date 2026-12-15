@@ -165,12 +165,17 @@ function ocrPrompt(langName){
   '- Pay special attention to vowel signs, anusvara, visarga and ottakshara (joined consonants) — one wrong sign changes the word.\n'+
   '- Keep every line, question number, blank (____), marks and punctuation in place.\n'+
   '- The same name or title may appear more than once; spell it the same way every time, exactly as written.\n'+
+  (langName==='Kannada'?
+  '- This is often a Kannada school exam paper. Watch for look-alike letters: ಮಲ್ಲಜ್ಜಿ (not ಮಣ್ಣಿನ), ನ್ಯಾಯಾಲಯ (not ನಾಣ್ಯಲಯ), ಸಂಬೋಧನೆ (not ಪತ್ರೊದನೆ), ಆದಿ with long ಆ (not ಅದಿ). Common grammar terms: ನಾಮ ಪ್ರಕೃತಿ, ಕ್ರಿಯಾಪದ, ಸಂಧಿ ಬಿಡಿಸಿ, ಪತ್ರಲೇಖನ, ಸಂಬೋಧನೆ, ವಿರುದ್ಧ ಪದ. Write such a word only when the letters in the image match it — never force it.\n'+
+  '- A word in quotes at the start is usually a name or lesson title; read its ottakshara carefully instead of turning it into a common noun.\n':'')+
   '- If a word is truly unreadable write [ಅಸ್ಪಷ್ಟ] instead of guessing a different word.\n'+
   '- Return ONLY the transcribed text, no explanation.';
 }
 function reconcilePrompt(langName,a,b){
   return 'Two draft transcriptions (A and B) of this '+langName+' handwriting image are given. Both contain wrong words where they disagree.\n'+
-  'Produce the final transcription: for every word, look at the image letter by letter (vowel signs, anusvara, ottakshara) and write the word exactly as written — it may match A, B, or neither. Never paraphrase or substitute a similar-sounding word. Keep line breaks, numbers, blanks (____), marks and punctuation. If truly unreadable write [ಅಸ್ಪಷ್ಟ]. Return ONLY the final transcription.\n\n'+
+  'Produce the final transcription: for every word, look at the image letter by letter (vowel signs, anusvara, ottakshara) and write the word exactly as written — it may match A, B, or neither. Never paraphrase or substitute a similar-sounding word. Keep line breaks, numbers, blanks (____), marks and punctuation. If truly unreadable write [ಅಸ್ಪಷ್ಟ]. '+
+  (langName==='Kannada'?'Watch look-alikes: ಮಲ್ಲಜ್ಜಿ not ಮಣ್ಣಿನ, ನ್ಯಾಯಾಲಯ not ನಾಣ್ಯಲಯ, ಸಂಬೋಧನೆ not ಪತ್ರೊದನೆ, ಆದಿ (long ಆ) not ಅದಿ; common terms ನಾಮ ಪ್ರಕೃತಿ, ಕ್ರಿಯಾಪದ, ಸಂಧಿ ಬಿಡಿಸಿ, ಪತ್ರಲೇಖನ — only when letters match. ':'')+
+  'Return ONLY the final transcription.\n\n'+
   'DRAFT A:\n'+a+'\n\nDRAFT B:\n'+b;
 }
 async function aiOcrImage(canvas,prompt){
@@ -233,14 +238,30 @@ function stripCanvas(src,y0,y1,enhanced){
 }
 function normLine(l){return l.replace(/[\s_.,:;!?'"()\-]/g,'').toLowerCase()}
 /* drop leading lines of `next` already present at the end of `prev` (strip overlap) */
+function lineSim(a,b){
+  /* token overlap ratio; same leading question number counts strongly */
+  var ta=a.split(/\s+/).filter(Boolean),tb=b.split(/\s+/).filter(Boolean);
+  if(!ta.length||!tb.length)return 0;
+  var hit=0;ta.forEach(function(t){if(tb.indexOf(t)>=0)hit++});
+  var sim=hit/Math.max(ta.length,tb.length);
+  var na=(a.match(/^\s*(\d+|[IVX]+)\s*[).]/)||[])[1],nb=(b.match(/^\s*(\d+|[IVX]+)\s*[).]/)||[])[1];
+  if(na&&nb&&na===nb&&hit>=2)sim=Math.max(sim,0.8);
+  return sim;
+}
 function mergeStrips(prev,next){
   if(!prev)return next;
-  var pl=prev.split('\n'),nl=next.split('\n');
-  var tail=pl.slice(-6).map(normLine).filter(function(x){return x.length>2});
+  var pl=prev.split('\n').filter(function(l){return l.trim()}),
+      nl=next.split('\n');
+  var tail=pl.slice(-6);
   var drop=0;
   for(var i=0;i<Math.min(4,nl.length);i++){
-    var n=normLine(nl[i]);
-    if(n.length>2&&tail.indexOf(n)>=0)drop=i+1;else if(n)break;
+    var line=nl[i].trim();
+    if(!line){drop=i+1;continue}
+    var n=normLine(line),dup=false;
+    for(var j=0;j<tail.length;j++){
+      if(n.length>2&&(normLine(tail[j])===n||lineSim(tail[j],line)>=0.55)){dup=true;break}
+    }
+    if(dup)drop=i+1;else break;
   }
   return prev+'\n'+nl.slice(drop).join('\n');
 }
