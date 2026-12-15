@@ -20,7 +20,7 @@ Free AI Humanizer Tool by avigyani to humanize AI text and articles in Hindi, Ka
 URL: https://avigyani.com/Humanizer/
 FAQ: https://avigyani.com/Humanizer/faq.html
 
-Free Tools for Creators: https://avigyani.com/Humanizer/tools.html (PDF Merge, PDF Editor, PDF to Text, Image Resize, Image Converter, Image Compress, Word Counter, Text Case Converter, QR Code Generator, Password Generator, JSON Formatter, Unit Converter, Age Calculator, Video Compressor, Photo Enhancer, PPT Creator, YouTube Thumbnail Maker, YouTube Cover Maker, Instagram Profile Pic Maker, Word to Nudi Converter, Nudi to Unicode Converter, Unicode to Word Converter, Font Maker, Kannada Font Maker, Any Language Font Maker, Poster Maker)
+Free Tools for Creators: https://avigyani.com/Humanizer/tools.html (PDF Merge, PDF Editor, PDF to Text, Text to PDF Maker, Image to PDF Maker, Image Resize, Image Converter, Image Compress, Word Counter, Text Case Converter, QR Code Generator, Password Generator, JSON Formatter, Unit Converter, Age Calculator, Video Compressor, Photo Enhancer, PPT Creator, YouTube Thumbnail Maker, YouTube Cover Maker, Instagram Profile Pic Maker, Word to Nudi Converter, Nudi to Unicode Converter, Unicode to Word Converter, Font Maker, Kannada Font Maker, Any Language Font Maker, Poster Maker)
 
 
 Font makers (free, no login, no sign-up, no limit, download TTF):
@@ -41,6 +41,8 @@ All tools:
 - Pdf Editor: https://avigyani.com/Humanizer/tools/pdf-editor.html
 - Pdf Merge: https://avigyani.com/Humanizer/tools/pdf-merge.html
 - Pdf To Text: https://avigyani.com/Humanizer/tools/pdf-to-text.html
+- Text To Pdf Maker: https://avigyani.com/Humanizer/tools/text-to-pdf.html — convert text to PDF with full Kannada support (ಕಾಗುಣಿತ, ಒತ್ತಕ್ಷರ correct), A4/A5/Letter, page numbers
+- Image To Pdf Maker: https://avigyani.com/Humanizer/tools/image-to-pdf.html — convert many photos (JPG/PNG/WebP) to one PDF, reorder, rotate, A4 or photo-size pages
 - Photo Enhancer: https://avigyani.com/Humanizer/tools/photo-enhancer.html
 - Poster Maker: https://avigyani.com/Humanizer/tools/poster-maker.html
 - Ppt Creator: https://avigyani.com/Humanizer/tools/ppt-creator.html
