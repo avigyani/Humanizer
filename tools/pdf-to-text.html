@@ -153,16 +153,33 @@ function loadTesseract(){
   return tessLoading;
 }
 
-/* ---- AI handwriting OCR: page image -> exact text (Kannada handwriting) ---- */
+/* ---- AI handwriting OCR: page split in strips, read twice, reconcile word by word ----
+   A single full-page read changes Kannada words (ಮಲ್ಲಜ್ಜಿಯ -> ಮಲ್ಲಣ್ಣನ). Reading each
+   strip twice (original + contrast-enhanced) and reconciling both drafts against the
+   image keeps the writer's exact wording far better. */
 var AI_API='https://kaimdv-api.vercel.app/api/gemini';
-async function aiOcrPage(canvas,langName){
-  var b64=canvas.toDataURL('image/jpeg',0.85).split(',')[1];
+function ocrPrompt(langName){
+  return 'You are a verbatim '+langName+' handwriting transcriber. Read every handwritten word letter by letter.\n'+
+  'Rules:\n'+
+  '- Copy EXACTLY what is written, including the writer\'s own spelling, grammar and word choices. Never substitute a more common or correct word, never paraphrase, never complete a sentence.\n'+
+  '- Pay special attention to vowel signs, anusvara, visarga and ottakshara (joined consonants) — one wrong sign changes the word.\n'+
+  '- Keep every line, question number, blank (____), marks and punctuation in place.\n'+
+  '- The same name or title may appear more than once; spell it the same way every time, exactly as written.\n'+
+  '- If a word is truly unreadable write [ಅಸ್ಪಷ್ಟ] instead of guessing a different word.\n'+
+  '- Return ONLY the transcribed text, no explanation.';
+}
+function reconcilePrompt(langName,a,b){
+  return 'Two draft transcriptions (A and B) of this '+langName+' handwriting image are given. Both contain wrong words where they disagree.\n'+
+  'Produce the final transcription: for every word, look at the image letter by letter (vowel signs, anusvara, ottakshara) and write the word exactly as written — it may match A, B, or neither. Never paraphrase or substitute a similar-sounding word. Keep line breaks, numbers, blanks (____), marks and punctuation. If truly unreadable write [ಅಸ್ಪಷ್ಟ]. Return ONLY the final transcription.\n\n'+
+  'DRAFT A:\n'+a+'\n\nDRAFT B:\n'+b;
+}
+async function aiOcrImage(canvas,prompt){
+  var b64=canvas.toDataURL('image/jpeg',0.92).split(',')[1];
   var ctrl=(typeof AbortController!=='undefined')?new AbortController():null;
-  var timer=ctrl?setTimeout(function(){ctrl.abort()},90000):null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort()},120000):null;
   try{
     var opts={method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({kind:'ocr',mime:'image/jpeg',image:b64,
-        prompt:'Transcribe all text in this page image exactly as written, in its original language and script ('+langName+' handwriting included). Keep line breaks, question numbers, blanks (____), marks and punctuation. Do not translate, explain, correct or add anything. Return ONLY the transcribed text.'})};
+      body:JSON.stringify({kind:'ocr',mime:'image/jpeg',image:b64,prompt:prompt})};
     if(ctrl)opts.signal=ctrl.signal;
     var r=await fetch(AI_API,opts);
     var d=await r.json().catch(function(){return null});
@@ -176,8 +193,8 @@ function langNameOf(lang){
 }
 async function renderPageCanvas(page,maxW){
   var vp1=page.getViewport({scale:1});
-  var scale=Math.min(3,Math.max(1.6,(maxW||2200)/vp1.width));
-  while(vp1.width*scale*vp1.height*scale>7000000&&scale>1)scale-=0.25;
+  var scale=Math.min(4,Math.max(1.6,(maxW||2200)/vp1.width));
+  while(vp1.width*scale*vp1.height*scale>12000000&&scale>1)scale-=0.25;
   var vp=page.getViewport({scale:scale});
   var canvas=document.createElement('canvas');
   canvas.width=Math.floor(vp.width);canvas.height=Math.floor(vp.height);
@@ -186,26 +203,89 @@ async function renderPageCanvas(page,maxW){
   await page.render({canvasContext:ctx,viewport:vp}).promise;
   return canvas;
 }
-
+/* crop a horizontal strip; enhanced=true adds contrast stretch + sharpen */
+function stripCanvas(src,y0,y1,enhanced){
+  var c=document.createElement('canvas');
+  c.width=src.width;c.height=Math.max(1,y1-y0);
+  var ctx=c.getContext('2d');
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,c.width,c.height);
+  ctx.drawImage(src,0,y0,src.width,c.height,0,0,c.width,c.height);
+  if(enhanced){
+    var img=ctx.getImageData(0,0,c.width,c.height),px=img.data;
+    for(var k=0;k<px.length;k+=4){
+      for(var ch=0;ch<3;ch++){var v=(px[k+ch]-128)*1.6+128;px[k+ch]=v<0?0:v>255?255:v}
+    }
+    ctx.putImageData(img,0,0);
+    /* unsharp mask via a blurred copy drawn back with 'overlay'-like contrast */
+    var blur=document.createElement('canvas');blur.width=c.width;blur.height=c.height;
+    var bctx=blur.getContext('2d');
+    try{bctx.filter='blur(2px)'}catch(e){}
+    bctx.drawImage(c,0,0);
+    var bimg=bctx.getImageData(0,0,c.width,c.height),bp=bimg.data;
+    img=ctx.getImageData(0,0,c.width,c.height);px=img.data;
+    for(var k2=0;k2<px.length;k2+=4){
+      for(var ch2=0;ch2<3;ch2++){var v2=px[k2+ch2]+(px[k2+ch2]-bp[k2+ch2])*0.9;px[k2+ch2]=v2<0?0:v2>255?255:v2}
+    }
+    ctx.putImageData(img,0,0);
+    blur.width=blur.height=0;
+  }
+  return c;
+}
+function normLine(l){return l.replace(/[\s_.,:;!?'"()\-]/g,'').toLowerCase()}
+/* drop leading lines of `next` already present at the end of `prev` (strip overlap) */
+function mergeStrips(prev,next){
+  if(!prev)return next;
+  var pl=prev.split('\n'),nl=next.split('\n');
+  var tail=pl.slice(-6).map(normLine).filter(function(x){return x.length>2});
+  var drop=0;
+  for(var i=0;i<Math.min(4,nl.length);i++){
+    var n=normLine(nl[i]);
+    if(n.length>2&&tail.indexOf(n)>=0)drop=i+1;else if(n)break;
+  }
+  return prev+'\n'+nl.slice(drop).join('\n');
+}
+async function aiOcrPdf(pdf,lang){
+  var langName=langNameOf(lang),pages=[];
+  for(var i=1;i<=pdf.numPages;i++){
+    var page=await pdf.getPage(i);
+    var canvas=await renderPageCanvas(page,2600);
+    var H=canvas.height,bounds=[[0,0.36],[0.34,0.68],[0.66,1.0]];
+    var stripTexts=await Promise.all(bounds.map(async function(b,sIdx){
+      setStatus('✍️ Handwriting OCR page '+i+' / '+pdf.numPages+' — reading each part twice and checking every word…');
+      var y0=Math.floor(H*b[0]),y1=Math.ceil(H*b[1]);
+      var orig=stripCanvas(canvas,y0,y1,false);
+      var enh=stripCanvas(canvas,y0,y1,true);
+      var drafts=await Promise.all([
+        aiOcrImage(orig,ocrPrompt(langName)).catch(function(){return ''}),
+        aiOcrImage(enh,ocrPrompt(langName)).catch(function(){return ''})
+      ]);
+      orig.width=orig.height=0;
+      var stripText='';
+      if(drafts[0]&&drafts[1]&&normLine(drafts[0])!==normLine(drafts[1])){
+        stripText=await aiOcrImage(enh,reconcilePrompt(langName,drafts[0],drafts[1]))
+          .catch(function(){return drafts[1]});
+      }else{
+        stripText=drafts[1]||drafts[0];
+      }
+      enh.width=enh.height=0;
+      if(!stripText)throw new Error('no text found');
+      return stripText.trim();
+    }));
+    var pageText='';
+    stripTexts.forEach(function(t){pageText=mergeStrips(pageText,t)});
+    canvas.width=canvas.height=0;
+    pages.push(pageText);
+  }
+  var t=cleanText(pages.filter(Boolean).join('\n\n'));
+  if(!t)throw new Error('no text found');
+  return t;
+}
 async function ocrPdf(pdf,lang){
   var handEl=document.getElementById('handOcr');
   if(handEl&&handEl.checked){
     try{return await aiOcrPdf(pdf,lang)}catch(e){setStatus('AI handwriting OCR failed ('+e.message+') — trying offline OCR…')}
   }
   return tessOcrPdf(pdf,lang);
-}
-async function aiOcrPdf(pdf,lang){
-  var pages=[];
-  for(var i=1;i<=pdf.numPages;i++){
-    setStatus('✍️ AI handwriting OCR page '+i+' / '+pdf.numPages+' …');
-    var page=await pdf.getPage(i);
-    var canvas=await renderPageCanvas(page,1700);
-    pages.push(await aiOcrPage(canvas,langNameOf(lang)));
-    canvas.width=canvas.height=0;
-  }
-  var t=cleanText(pages.filter(Boolean).join('\n\n'));
-  if(!t)throw new Error('no text found');
-  return t;
 }
 async function tessOcrPdf(pdf,lang){
   setStatus('Loading OCR engine (first time only, then cached) …');
