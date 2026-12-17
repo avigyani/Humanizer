@@ -159,17 +159,11 @@ function loadTesseract(){
    image keeps the writer's exact wording far better. */
 var AI_API='https://kaimdv-api.vercel.app/api/gemini';
 function ocrPrompt(langName){
-  return 'You are a verbatim '+langName+' handwriting transcriber. Read every handwritten word letter by letter.\n'+
-  'Rules:\n'+
-  '- Copy EXACTLY what is written, including the writer\'s own spelling, grammar and word choices. Never substitute a more common or correct word, never paraphrase, never complete a sentence.\n'+
-  '- Pay special attention to vowel signs, anusvara, visarga and ottakshara (joined consonants) — one wrong sign changes the word.\n'+
-  '- Keep every line, question number, blank (____), marks and punctuation in place.\n'+
-  '- The same name or title may appear more than once; spell it the same way every time, exactly as written.\n'+
-  (langName==='Kannada'?
-  '- This is often a Kannada school exam paper. Watch for look-alike letters: ಮಲ್ಲಜ್ಜಿ (not ಮಣ್ಣಿನ), ನ್ಯಾಯಾಲಯ (not ನಾಣ್ಯಲಯ), ಸಂಬೋಧನೆ (not ಪತ್ರೊದನೆ), ಆದಿ with long ಆ (not ಅದಿ). Common grammar terms: ನಾಮ ಪ್ರಕೃತಿ, ಕ್ರಿಯಾಪದ, ಸಂಧಿ ಬಿಡಿಸಿ, ಪತ್ರಲೇಖನ, ಸಂಬೋಧನೆ, ವಿರುದ್ಧ ಪದ. Write such a word only when the letters in the image match it — never force it.\n'+
-  '- A word in quotes at the start is usually a name or lesson title; read its ottakshara carefully instead of turning it into a common noun.\n':'')+
-  '- If a word is truly unreadable write [ಅಸ್ಪಷ್ಟ] instead of guessing a different word.\n'+
-  '- Return ONLY the transcribed text, no explanation.';
+  return 'Transcribe all text in this image exactly as written (printed or handwritten), in '+langName+' script.\n'+
+  'Preserve line breaks, paragraph order, question numbers, blanks (____), marks and punctuation.\n'+
+  'Copy every word letter by letter, including vowel signs, anusvara, visarga and ottakshara. Do not translate, correct, summarise, paraphrase or add anything. Keep English words and digits as they appear.\n'+
+  (langName==='Kannada'?'Watch look-alike Kannada letters and long/short vowels (ಆ vs ಅ, ಈ vs ಇ, ಊ vs ಉ, ಏ vs ಎ, ಓ vs ಒ) — write only what the letters in the image actually say.\n':'')+
+  'If a word is truly unreadable write [ಅಸ್ಪಷ್ಟ] instead of guessing. Output ONLY the transcription.';
 }
 function reconcilePrompt(langName,a,b){
   return 'Two draft transcriptions (A and B) of this '+langName+' handwriting image are given. Both contain wrong words where they disagree.\n'+
@@ -181,13 +175,13 @@ function reconcilePrompt(langName,a,b){
 async function aiOcrImage(canvas,prompt){
   /* downscale: full 2600px strips make huge payloads and trigger AI rate limits */
   var src=canvas;
-  if(canvas.width>1800){
+  if(canvas.width>2300){
     src=document.createElement('canvas');
-    src.width=1800;src.height=Math.round(canvas.height*1800/canvas.width);
+    src.width=2300;src.height=Math.round(canvas.height*2300/canvas.width);
     var sctx=src.getContext('2d');sctx.fillStyle='#ffffff';sctx.fillRect(0,0,src.width,src.height);
     sctx.drawImage(canvas,0,0,src.width,src.height);
   }
-  var b64=src.toDataURL('image/jpeg',0.85).split(',')[1];
+  var b64=src.toDataURL('image/jpeg',0.92).split(',')[1];
   if(src!==canvas)src.width=src.height=0;
   var lastErr=null;
   for(var attempt=0;attempt<4;attempt++){
@@ -289,36 +283,30 @@ async function aiOcrPdf(pdf,lang){
   var langName=langNameOf(lang),pages=[];
   for(var i=1;i<=pdf.numPages;i++){
     var page=await pdf.getPage(i);
-    var canvas=await renderPageCanvas(page,2600);
-    var H=canvas.height,bounds=[[0,0.36],[0.34,0.68],[0.66,1.0]];
-    var stripTexts=[];
-    for(var sIdx=0;sIdx<bounds.length;sIdx++){var b=bounds[sIdx];
-      setStatus('✍️ Handwriting OCR page '+i+' / '+pdf.numPages+' — reading each part twice and checking every word…');
-      var y0=Math.floor(H*b[0]),y1=Math.ceil(H*b[1]);
-      var orig=stripCanvas(canvas,y0,y1,false);
-      var enh=stripCanvas(canvas,y0,y1,true);
-      var draftA=await aiOcrImage(orig,ocrPrompt(langName)).catch(function(){return ''});
-      var draftB=await aiOcrImage(enh,ocrPrompt(langName)).catch(function(){return ''});
-      var drafts=[draftA,draftB];
-      orig.width=orig.height=0;
-      var stripText='';
-      if(drafts[0]&&drafts[1]&&normLine(drafts[0])!==normLine(drafts[1])){
-        stripText=await aiOcrImage(enh,reconcilePrompt(langName,drafts[0],drafts[1]))
-          .catch(function(){return drafts[1]});
-      }else{
-        stripText=drafts[1]||drafts[0];
-      }
-      enh.width=enh.height=0;
-      if(!stripText)throw new Error('AI OCR could not read this page — please try again in a minute');
-      stripTexts.push(stripText.trim());
-    }
+    var canvas=await renderPageCanvas(page,2400);
+    setStatus('✍️ AI OCR page '+i+' / '+pdf.numPages+' — reading the full page…');
     var pageText='';
-    stripTexts.forEach(function(t){pageText=mergeStrips(pageText,t)});
+    try{pageText=await aiOcrImage(canvas,ocrPrompt(langName))}catch(e){pageText=''}
+    /* fallback: 3 overlapping strips, one clean read each (no contrast
+       enhancement, no reconcile pass — both introduced wrong Kannada words) */
+    if(!pageText||pageText.replace(/\s/g,'').length<20){
+      var H=canvas.height,bounds=[[0,0.36],[0.34,0.68],[0.66,1.0]],stripTexts=[];
+      for(var sIdx=0;sIdx<bounds.length;sIdx++){var b=bounds[sIdx];
+        setStatus('✍️ AI OCR page '+i+' / '+pdf.numPages+' — reading part '+(sIdx+1)+' / 3…');
+        var strip=stripCanvas(canvas,Math.floor(H*b[0]),Math.ceil(H*b[1]),false);
+        var t=await aiOcrImage(strip,ocrPrompt(langName)).catch(function(){return ''});
+        strip.width=strip.height=0;
+        if(t)stripTexts.push(t.trim());
+      }
+      pageText='';
+      stripTexts.forEach(function(t){pageText=mergeStrips(pageText,t)});
+    }
     canvas.width=canvas.height=0;
+    if(!pageText)throw new Error('AI OCR could not read this page — please try again in a minute');
     pages.push(pageText);
   }
   var t=cleanText(pages.filter(Boolean).join('\n\n'));
-  if(!t)throw new Error('no text found');
+  if(!t||readableScore(t,lang)<0.45)throw new Error('AI OCR could not read this clearly — please try again in a minute. No garbage text shown.');
   return t;
 }
 function readableScore(t,lang){
@@ -348,7 +336,8 @@ async function ocrPdf(pdf,lang){
 async function tessOcrPdf(pdf,lang){
   setStatus('Loading OCR engine (first time only, then cached) …');
   await loadTesseract();
-  var worker=await Tesseract.createWorker(lang,1,{
+  var tessLang=(lang||'kan').split('+')[0];
+  var worker=await Tesseract.createWorker(tessLang,1,{
     logger:function(m){
       if(m.status==='recognizing text')setStatus('OCR reading… '+Math.round((m.progress||0)*100)+'%');
       else if(m.status&&/loading|downloading/.test(m.status))setStatus('Loading '+lang+' OCR data… '+Math.round((m.progress||0)*100)+'%');
