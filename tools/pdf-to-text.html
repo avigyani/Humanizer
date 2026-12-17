@@ -179,18 +179,38 @@ function reconcilePrompt(langName,a,b){
   'DRAFT A:\n'+a+'\n\nDRAFT B:\n'+b;
 }
 async function aiOcrImage(canvas,prompt){
-  var b64=canvas.toDataURL('image/jpeg',0.92).split(',')[1];
-  var ctrl=(typeof AbortController!=='undefined')?new AbortController():null;
-  var timer=ctrl?setTimeout(function(){ctrl.abort()},120000):null;
-  try{
-    var opts={method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({kind:'ocr',mime:'image/jpeg',image:b64,prompt:prompt})};
-    if(ctrl)opts.signal=ctrl.signal;
-    var r=await fetch(AI_API,opts);
-    var d=await r.json().catch(function(){return null});
-    if(d&&d.text&&d.text.trim())return d.text.trim();
-    throw new Error((d&&d.error)||'AI OCR failed');
-  }finally{if(timer)clearTimeout(timer)}
+  /* downscale: full 2600px strips make huge payloads and trigger AI rate limits */
+  var src=canvas;
+  if(canvas.width>1800){
+    src=document.createElement('canvas');
+    src.width=1800;src.height=Math.round(canvas.height*1800/canvas.width);
+    var sctx=src.getContext('2d');sctx.fillStyle='#ffffff';sctx.fillRect(0,0,src.width,src.height);
+    sctx.drawImage(canvas,0,0,src.width,src.height);
+  }
+  var b64=src.toDataURL('image/jpeg',0.85).split(',')[1];
+  if(src!==canvas)src.width=src.height=0;
+  var lastErr=null;
+  for(var attempt=0;attempt<4;attempt++){
+    if(attempt>0){
+      setStatus('AI OCR busy — retrying ('+attempt+'/3), please wait…');
+      await new Promise(function(r){setTimeout(r,[0,3000,8000,15000][attempt])});
+    }
+    var ctrl=(typeof AbortController!=='undefined')?new AbortController():null;
+    var timer=ctrl?setTimeout(function(){ctrl.abort()},120000):null;
+    try{
+      var opts={method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({kind:'ocr',mime:'image/jpeg',image:b64,prompt:prompt})};
+      if(ctrl)opts.signal=ctrl.signal;
+      var r=await fetch(AI_API,opts);
+      var d=await r.json().catch(function(){return null});
+      if(d&&d.text&&d.text.trim())return d.text.trim();
+      lastErr=new Error((d&&d.error)||'AI OCR failed');
+      /* only retry busy/rate-limit/server errors, not bad-input errors */
+      if(!/high demand|busy|rate|quota|overload|try again|502|503|429/i.test(lastErr.message)&&r.status<500)break;
+    }catch(e){lastErr=e}
+    finally{if(timer)clearTimeout(timer)}
+  }
+  throw lastErr||new Error('AI OCR failed');
 }
 function langNameOf(lang){
   var m={kan:'Kannada',hin:'Hindi',tam:'Tamil',tel:'Telugu',mal:'Malayalam',mar:'Marathi',ben:'Bengali',eng:'English'};
@@ -271,15 +291,15 @@ async function aiOcrPdf(pdf,lang){
     var page=await pdf.getPage(i);
     var canvas=await renderPageCanvas(page,2600);
     var H=canvas.height,bounds=[[0,0.36],[0.34,0.68],[0.66,1.0]];
-    var stripTexts=await Promise.all(bounds.map(async function(b,sIdx){
+    var stripTexts=[];
+    for(var sIdx=0;sIdx<bounds.length;sIdx++){var b=bounds[sIdx];
       setStatus('✍️ Handwriting OCR page '+i+' / '+pdf.numPages+' — reading each part twice and checking every word…');
       var y0=Math.floor(H*b[0]),y1=Math.ceil(H*b[1]);
       var orig=stripCanvas(canvas,y0,y1,false);
       var enh=stripCanvas(canvas,y0,y1,true);
-      var drafts=await Promise.all([
-        aiOcrImage(orig,ocrPrompt(langName)).catch(function(){return ''}),
-        aiOcrImage(enh,ocrPrompt(langName)).catch(function(){return ''})
-      ]);
+      var draftA=await aiOcrImage(orig,ocrPrompt(langName)).catch(function(){return ''});
+      var draftB=await aiOcrImage(enh,ocrPrompt(langName)).catch(function(){return ''});
+      var drafts=[draftA,draftB];
       orig.width=orig.height=0;
       var stripText='';
       if(drafts[0]&&drafts[1]&&normLine(drafts[0])!==normLine(drafts[1])){
@@ -289,9 +309,9 @@ async function aiOcrPdf(pdf,lang){
         stripText=drafts[1]||drafts[0];
       }
       enh.width=enh.height=0;
-      if(!stripText)throw new Error('no text found');
-      return stripText.trim();
-    }));
+      if(!stripText)throw new Error('AI OCR could not read this page — please try again in a minute');
+      stripTexts.push(stripText.trim());
+    }
     var pageText='';
     stripTexts.forEach(function(t){pageText=mergeStrips(pageText,t)});
     canvas.width=canvas.height=0;
@@ -301,12 +321,29 @@ async function aiOcrPdf(pdf,lang){
   if(!t)throw new Error('no text found');
   return t;
 }
+function readableScore(t,lang){
+  var toks=(t||'').split(/\s+/).filter(Boolean);
+  if(toks.length<10)return 0;
+  var short=0,sym=0;
+  toks.forEach(function(x){
+    if(x.length<=2)short++;
+    if(/[^\w\u0C80-\u0CFF\u0900-\u097F\u0B80-\u0BFF\u0C00-\u0C7F\u0D00-\u0D7F.,:;!?()\-]/.test(x))sym++;
+  });
+  return 1-short/toks.length-sym/toks.length;
+}
 async function ocrPdf(pdf,lang){
   var handEl=document.getElementById('handOcr');
+  var aiErr=null;
   if(handEl&&handEl.checked){
-    try{return await aiOcrPdf(pdf,lang)}catch(e){setStatus('AI handwriting OCR failed ('+e.message+') — trying offline OCR…')}
+    try{return await aiOcrPdf(pdf,lang)}catch(e){aiErr=e;setStatus('AI OCR busy — trying offline OCR…')}
   }
-  return tessOcrPdf(pdf,lang);
+  var tess=await tessOcrPdf(pdf,lang);
+  if(readableScore(tess,lang)<0.55){
+    throw new Error(aiErr
+      ?'AI OCR is busy right now and offline OCR could not read this clearly. Please wait a minute and tap OCR Read again — no garbage text shown.'
+      :'Offline OCR could not read this clearly. Turn ON Handwriting OCR (AI) and try again.');
+  }
+  return tess;
 }
 async function tessOcrPdf(pdf,lang){
   setStatus('Loading OCR engine (first time only, then cached) …');
@@ -352,7 +389,9 @@ async function go(forceOcr){
     var lang=document.getElementById('ocrLang').value;
     var auto=document.getElementById('autoOcr').checked;
     if(forceOcr){
-      var ocrOnly=await ocrPdf(pdf,lang);
+      var ocrOnly;
+      try{ocrOnly=await ocrPdf(pdf,lang)}
+      catch(e){outEl.textContent='⚠️ '+e.message;setStatus('OCR failed — please retry');return}
       outEl.textContent=ocrOnly||'No text found by OCR';
       setStatus(ocrOnly?'Done — OCR ('+lang+'), '+pdf.numPages+' page(s) ✓':'OCR found no text');
       return;
@@ -372,7 +411,7 @@ async function go(forceOcr){
           return;
         }
       }catch(e){
-        setStatus('OCR failed: '+e.message+' — showing extracted text below');
+        outEl.textContent='⚠️ '+e.message;setStatus('OCR failed — please retry');return;
       }
     }
     outEl.textContent=text||'No text found — try the OCR Read button';
