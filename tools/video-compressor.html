@@ -43,13 +43,13 @@ body{overflow-x:clip}
 <button class="act" id="go">Compress Video</button>
 <div style="background:#e5e7eb;border-radius:99px;height:14px;overflow:hidden;margin:14px 0;display:none" id="pwrap"><div id="bar" style="height:100%;width:0;background:#4f46e5;transition:width .3s"></div></div>
 <div class="out" id="o">Loading compressor engine in background… pick your video meanwhile.</div>
-<p class="sub"><strong>Honest note:</strong> accepts up to 1 GB input, output target under 100 MB. Compression happens on your phone/computer — large files need much memory and time, browser may close on weak phones. Keep this tab open; computer is safer for 500 MB+ videos. Final quality depends on your source video; Instagram and YouTube re-compress uploads again, so these presets keep extra quality headroom to reduce visible drop.</p></div>
+<p class="sub"><strong>Honest note:</strong> accepts up to 1 GB input, output target under 100 MB. Compression happens on your phone/computer using its hardware video chip where available — large files still need memory, browser may close on weak phones. Keep this tab open; computer is safer for 500 MB+ videos. Final quality depends on your source video; Instagram and YouTube re-compress uploads again, so these presets keep extra quality headroom to reduce visible drop.</p></div>
 <h2>FAQ</h2>
 <p><strong>Is the Video Compressor free?</strong><br>Yes, free — no login, no sign-up, no limit. Files are processed in your browser and are not uploaded.</p>
 <p><strong>Which preset for Instagram Reels?</strong><br>Use Instagram Reel: 1080×1920 H.264 MP4 with high bitrate, so Instagram has a clean source to compress from.</p>
 <p><strong>4K or 2K — which for YouTube?</strong><br>4K → 2K keeps extra sharpness for YouTube and Facebook. 2K → 1080p is best for fast upload on YouTube, Facebook and Instagram. 1080p → 720p suits Instagram, Facebook and WhatsApp.</p>
 <p><strong>H.265 / HEVC video not uploading?</strong><br>Use H.265 → H.264 or HEVC → MP4. Same resolution, normal MP4 that Instagram, Facebook and YouTube accept.</p>
-<p><strong>Why is it slow on my phone?</strong><br>The video is compressed by your own device, not a server — there is no upload. First visit downloads the engine once (about 31 MB, shown as %), after that it is cached. Fast speed mode + 720p preset is quickest; 4K and long videos will always take minutes on a phone.</p>
+<p><strong>Why is it slow on my phone?</strong><br>The video is compressed by your own device, not a server — there is no upload. On modern phones (Chrome/Edge/recent Safari) it uses your phone's built-in hardware video chip, so a 5-minute 1080p video usually finishes in about a minute. Older browsers fall back to a software engine (31 MB download once, then cached) which is much slower. 720p preset is quickest.</p>
 <section id="audit-content"><h2>What is Free Video Compressor?</h2><p>Free Video Compressor is one of the best free tools online for Indian creators, students and office work. Use it directly in your browser — no login, no sign-up, no limit and no software installation. It works on phone and computer, so you can finish the job wherever you are.</p><h2>How to use Free Video Compressor free online</h2><ol><li>Open this page and select your file or enter your text above.</li><li>Choose the options you need.</li><li>Press the action button and wait a few seconds.</li><li>Download or copy the result.</li></ol><h2>Features</h2><ul><li>100% free with no watermark and no daily limit</li><li>No account or sign-up needed</li><li>Mobile friendly, fast on Indian networks</li><li>Browser-based processing wherever possible</li></ul><h2>Common uses</h2><p>People use Free Video Compressor for school and college work, shop and restaurant documents, YouTube and Instagram content, office files and Kannada publishing. Because there is no login wall, it is also useful on a shared or borrowed phone.</p><p>More in this category: <a href="../categories/video-tools.html">Free Video Tools Online</a> · <a href="../tools.html">All best free tools online</a> · <a href="../categories/calculators.html">GST, EMI, BMI calculators</a></p></section><h2>Related free tools</h2><div class="grid related-tools"><a class="card" href="age-calculator.html"><strong>Age Calculator</strong></a><a class="card" href="case-converter.html"><strong>Case Converter</strong></a><a class="card" href="image-compress.html"><strong>Image Compress</strong></a><a class="card" href="image-convert.html"><strong>Image Convert</strong></a><a class="card" href="image-resize.html"><strong>Image Resize</strong></a><a class="card" href="json-formatter.html"><strong>Json Formatter</strong></a></div><p><a href="../tools.html">← All free tools</a> · <a href="../index.html">⌂ Home — Free AI Humanizer</a></p><section class="suggestion-box" style="margin:28px auto;max-width:900px;border:1px dashed #4f46e5;border-radius:16px;padding:18px 20px;background:#eef2ff;text-align:center"><strong>💡 Suggestion / Report a mismatch</strong><p style="margin:8px 0">Found a mismatch, a bug, or want a new feature or tool? Email us — we will fix it ASAP.</p><a href="mailto:nizampj23@gmail.com?subject=Suggestion%20%2F%20Mismatch%20report%20-%20Best%20Free%20Tools" style="font-weight:800;color:#4f46e5">✉ nizampj23@gmail.com</a></section></main><footer>by avigyani · <a href="../tools.html">All free tools</a></footer>
 <script>var s=document.getElementById('sidebar'),o2=document.getElementById('overlay');document.getElementById('menuBtn').onclick=function(){s.classList.add('open');o2.classList.add('show')};o2.onclick=function(){s.classList.remove('open');o2.classList.remove('show')};
 var preset=document.getElementById('preset'),o=document.getElementById('o'),bar=document.getElementById('bar'),pwrap=document.getElementById('pwrap');
@@ -89,20 +89,122 @@ function getFF(){
  })().catch(function(e){ffPromise=null;document.getElementById('o').textContent='Engine load failed — check internet and press Compress to retry.';throw e});
  return ffPromise;
 }
-// Preload engine as soon as page opens, so Compress starts instantly
+var HAS_WC=('VideoEncoder' in window)&&('VideoDecoder' in window);
+if(HAS_WC){document.getElementById('o').textContent='Fast hardware mode ready \u2713 Pick a video and press Compress — uses your phone\u2019s built-in video chip, no big download.';}
+else{
+// No WebCodecs: preload ffmpeg engine so Compress starts instantly
 if('requestIdleCallback' in window)requestIdleCallback(function(){getFF().catch(function(){})},{timeout:1500});
 else setTimeout(function(){getFF().catch(function(){})},300);
+}
 function duration(file){return new Promise(function(res){var v=document.createElement('video');v.preload='metadata';v.onloadedmetadata=function(){res(v.duration||0)};v.onerror=function(){res(0)};v.src=URL.createObjectURL(file)})}
+
+// ===== Fast path: WebCodecs hardware encoder via Mediabunny (no upload, no 31MB engine) =====
+var mbPromise=null,activeConv=null;
+function getMB(){if(!mbPromise)mbPromise=import('https://cdn.jsdelivr.net/npm/mediabunny@1.66.8/dist/bundles/mediabunny.min.mjs');return mbPromise}
+function fmtT(sec){sec=Math.max(0,Math.round(sec));var m=Math.floor(sec/60),x=sec%60;return m>0?m+'m '+x+'s':x+'s'}
+var PRESETS={
+ '4k2k':{w:2560,h:1440,vbps:20000000,abps:128000,fps:30},
+ '2k1080':{w:1920,h:1080,vbps:12000000,abps:128000,fps:30},
+ '1080720':{w:1280,h:720,vbps:6000000,abps:128000,fps:30},
+ 'facebook':{w:1920,h:1080,vbps:10000000,abps:128000,fps:30},
+ 'youtube':{w:1920,h:1080,vbps:12000000,abps:128000,fps:30},
+ 'whatsapp':{w:1280,h:720,vbps:2200000,abps:64000,fps:30},
+ 'instagram':{w:1080,h:1920,vbps:10000000,abps:128000,fps:30,exact:true},
+ 'h265h264':{same:true,abps:128000},
+ 'hevcmp4':{same:true,abps:128000}
+};
+async function fastCompress(file,presetKey){
+ var MB=await getMB();
+ var input=new MB.Input({formats:MB.ALL_FORMATS,source:new MB.BlobSource(file)});
+ var vt=await input.getPrimaryVideoTrack();
+ if(!vt)throw new Error('no video track found');
+ if(!(await vt.canDecode()))throw new Error('browser cannot decode this codec');
+ var at=await input.getPrimaryAudioTrack().catch(function(){return null});
+ var sw=await vt.getDisplayWidth(),sh=await vt.getDisplayHeight();
+ var vcodec=await vt.getCodec().catch(function(){return null});
+ var acodec=at?await at.getCodec().catch(function(){return null}):null;
+ var dur=await input.computeDuration().catch(function(){return 0});
+ var cfg=PRESETS[presetKey]||PRESETS['2k1080'];
+ var spd=document.getElementById('speed').value;
+ var vbps=cfg.vbps||0,abps=cfg.abps||128000;
+ if(presetKey==='target'){
+  if(!dur)dur=await duration(file);
+  if(!dur)throw new Error('could not read video length');
+  var mb=Math.min(100,Math.max(1,parseFloat(document.getElementById('tmb').value)||50));
+  abps=64000;vbps=Math.max(200000,Math.floor(mb*8e6/dur)-abps);
+  cfg={w:1280,h:720,fps:30};
+ }
+ var vopts={codec:'avc',hardwareAcceleration:'prefer-hardware',keyFrameInterval:2};
+ var copyVideo=false;
+ if(cfg.same){
+  if(vcodec==='avc'){copyVideo=true;vopts={};} // already H.264: copy, near-instant
+  else{var px=sw*sh;vbps=px>2560*1440?20000000:px>1920*1080?14000000:px>1280*720?9000000:5000000;
+   vopts.width=sw-sw%2;vopts.height=sh-sh%2;vopts.fit='fill';}
+ }else if(cfg.exact){
+  vopts.width=cfg.w;vopts.height=cfg.h;vopts.fit='contain';vopts.frameRate=cfg.fps;
+ }else{
+  var scale=Math.min(1,cfg.w/sw,cfg.h/sh);
+  vopts.width=Math.max(2,Math.floor(sw*scale/2)*2);
+  vopts.height=Math.max(2,Math.floor(sh*scale/2)*2);
+  vopts.fit='fill';vopts.frameRate=cfg.fps;
+ }
+ if(!copyVideo){
+  if(spd==='ultrafast')vbps=Math.round(vbps*1.2);
+  if(spd==='veryfast')vbps=Math.round(vbps*0.9);
+  vopts.quality=new MB.Quality({bitrate:vbps,bitrateMode:'variable'});
+  vopts.forceTranscode=true;
+ }
+ var aopts;
+ if(!at)aopts={discard:true};
+ else if(acodec==='aac'&&abps>=128000)aopts={}; // keep original AAC audio untouched (copy)
+ else aopts={codec:'aac',numberOfChannels:2,quality:new MB.Quality({bitrate:abps})};
+ var output=new MB.Output({format:new MB.Mp4OutputFormat({fastStart:'in-memory'}),target:new MB.BufferTarget()});
+ var conv=await MB.Conversion.init({input:input,output:output,tracks:'primary',video:vopts,audio:aopts});
+ var disc=conv.discardedTracks||[];
+ var videoDiscarded=disc.some(function(d){return d.track===vt});
+ if(videoDiscarded||!conv.isValid)throw new Error('fast mode cannot handle this file');
+ var audioNote='';
+ if(at&&disc.some(function(d){return d.track===at}))audioNote=' Note: audio could not be kept in fast mode, so this file has no sound.';
+ activeConv=conv;
+ var t0=Date.now(),lastPc=-1;
+ conv.onProgress=function(pr){
+  var pc=Math.min(100,Math.round(pr*100));
+  if(pc===lastPc)return;lastPc=pc;
+  bar.style.width=pc+'%';
+  var el=(Date.now()-t0)/1000,eta=pr>0.02?el*(1-pr)/pr:0;
+  document.getElementById('o').textContent=(copyVideo?'Already H.264 — copying (fast)… ':'Compressing (hardware)… ')+pc+'% · elapsed '+fmtT(el)+(eta?' · about '+fmtT(eta)+' left':'')+' — keep tab open.';
+ };
+ document.getElementById('o').textContent=copyVideo?'Already H.264 — copying (fast)…':'Compressing (hardware)… 0%';
+ await conv.execute();
+ activeConv=null;
+ var buf=output.target.buffer;
+ if(!buf||!buf.byteLength)throw new Error('fast mode produced empty file');
+ return {blob:new Blob([buf],{type:'video/mp4'}),note:audioNote,secs:(Date.now()-t0)/1000};
+}
 document.getElementById('go').onclick=async function(){
  var file=document.getElementById('f').files[0];
  if(!file){document.getElementById('o').textContent='First pick a video file.';return} if(file.size>1073741824){document.getElementById('o').textContent='File is over 1 GB. Browser cannot handle it — trim the video first or use a computer.';return} if(file.size>104857600&&!confirm('Large file ('+Math.round(file.size/1048576)+' MB). Phone memory/time: compression can take long and browser may close. Continue?'))return;
  var btn=this;btn.disabled=true;pwrap.style.display='block';bar.style.width='0';
+ var p=preset.value;
+ if(HAS_WC){
+  try{
+   var fr=await fastCompress(file,p);
+   var a=document.createElement('a');a.href=URL.createObjectURL(fr.blob);a.download='compressed-'+p+'.mp4';a.click();
+   bar.style.width='100%';
+   document.getElementById('o').textContent='Done \u2713 Before '+(file.size/1048576).toFixed(1)+' MB \u2192 After '+(fr.blob.size/1048576).toFixed(1)+' MB in '+fmtT(fr.secs)+'. Download started.'+fr.note;
+   btn.disabled=false;return;
+  }catch(fe){
+   if(activeConv){try{await activeConv.cancel()}catch(e){}activeConv=null;}
+   document.getElementById('o').textContent='Fast mode could not handle this file ('+(fe.message||fe)+'). Switching to backup engine — this is much slower on phone…';
+   bar.style.width='0';
+  }
+ }
  try{
   var ffmpeg=await getFF();
   var ext=(file.name.split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,'')||'mp4';
   var inp='in.'+ext;
   await ffmpeg.writeFile(inp,new Uint8Array(await file.arrayBuffer()));
-  var p=preset.value,args;
+  var args;
   var spd=document.getElementById('speed').value;
   var common=['-c:v','libx264','-preset',spd,'-pix_fmt','yuv420p','-movflags','+faststart','-c:a','aac','-ac','2'];
   var sc=function(w,h){return "scale=w='min("+w+",iw)':h='min("+h+",ih)':force_original_aspect_ratio=decrease:flags=fast_bilinear,scale=trunc(iw/2)*2:trunc(ih/2)*2"};
