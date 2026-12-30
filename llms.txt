@@ -42,6 +42,7 @@ All tools:
 - Pdf Merge: https://avigyani.com/Humanizer/tools/pdf-merge.html
 - Pdf To Text: https://avigyani.com/Humanizer/tools/pdf-to-text.html
 - Image To Text Extractor: https://avigyani.com/Humanizer/tools/image-to-text.html — extract Kannada, English, Hindi text from JPG/PNG/WebP image OCR in browser, blurry image clean-up, no upload, no login
+- Image Pdf Text To Excel Table Maker: https://avigyani.com/Humanizer/tools/image-pdf-text-to-excel.html — convert image photo, PDF or pasted text table to editable Excel XLSX/CSV in browser, Kannada English Hindi OCR, no upload, no login
 - Text To Pdf Maker: https://avigyani.com/Humanizer/tools/text-to-pdf.html — convert text to PDF with full Kannada support (ಕಾಗುಣಿತ, ಒತ್ತಕ್ಷರ correct), A4/A5/Letter, page numbers
 - Image To Pdf Maker: https://avigyani.com/Humanizer/tools/image-to-pdf.html — convert many photos (JPG/PNG/WebP) to one PDF, reorder, rotate, A4 or photo-size pages
 - Photo Enhancer: https://avigyani.com/Humanizer/tools/photo-enhancer.html

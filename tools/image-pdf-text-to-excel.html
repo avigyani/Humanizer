@@ -1,0 +1,380 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Image, PDF &amp; Text to Excel Table Maker Online</title><meta name="description" content="Convert image, PDF or pasted text to an Excel table free online. Kannada, English, Hindi OCR, editable table grid, download XLSX or CSV. No upload, no login, no sign-up.">
+<link rel="canonical" href="https://avigyani.com/Humanizer/tools/image-pdf-text-to-excel.html"><meta property="og:title" content="Free Image, PDF &amp; Text to Excel Table Maker Online"><meta property="og:description" content="Convert image, PDF or pasted text to an Excel table free online. Kannada, English, Hindi OCR, editable table grid, download XLSX or CSV. No upload, no login."><meta property="og:type" content="website"><meta property="og:url" content="https://avigyani.com/Humanizer/tools/image-pdf-text-to-excel.html">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2089759388986732" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Image, PDF & Text to Excel Table Maker","url":"https://avigyani.com/Humanizer/tools/image-pdf-text-to-excel.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Convert image, PDF or pasted text to an editable Excel table in your browser. Kannada, English and Hindi OCR, download XLSX or CSV, no upload, no login."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I convert a PDF table to Excel free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose the PDF tab, select your PDF and the tool reads the table text in your browser, shows an editable grid, and downloads it as XLSX or CSV. Scanned PDFs are read with OCR."}},{"@type":"Question","name":"Can I convert an image or photo table to Excel?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose the Image tab and upload a JPG, PNG or WebP photo or screenshot. Kannada, English and Hindi OCR reads it, including blurry images after clean-up, and turns it into an editable Excel table."}},{"@type":"Question","name":"How do I convert pasted text to an Excel table?","acceptedAnswer":{"@type":"Answer","text":"Paste lines separated by commas, tabs, pipes or semicolons, tap Make Table, edit any cell, then download XLSX or CSV. The delimiter is detected automatically."}},{"@type":"Question","name":"Is my file uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Image OCR, PDF reading and Excel creation all run in your own browser. Your file never leaves your phone or computer."}},{"@type":"Question","name":"Can I edit the table before downloading?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every cell is editable, and you can add or remove rows and columns before downloading the Excel file."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Best Free Tools Online","item":"https://avigyani.com/Humanizer/"},{"@type":"ListItem","position":2,"name":"Free PDF Tools Online","item":"https://avigyani.com/Humanizer/categories/pdf-tools.html"},{"@type":"ListItem","position":3,"name":"Image, PDF & Text to Excel Table Maker","item":"https://avigyani.com/Humanizer/tools/image-pdf-text-to-excel.html"}]}</script>
+<style>*{box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#fff;color:#111;line-height:1.6;margin:0}main{max-width:980px;margin:0 auto;padding:40px 20px 80px}h1{font-size:clamp(26px,5vw,40px);line-height:1.15}.sub{color:#6b7280}.tool{border:1px solid #e5e7eb;border-radius:20px;padding:26px;margin-top:24px;box-shadow:0 10px 30px rgba(0,0,0,.06)}textarea,input,select{width:100%;padding:12px;border:1px solid #e5e7eb;border-radius:10px;font-size:15px;margin:6px 0 14px}button.act{background:#16a34a;color:#fff;border:0;border-radius:10px;padding:12px 20px;font-weight:700;cursor:pointer;margin:4px 6px 4px 0}button.sec{background:#f3f4f6;color:#111}button.act:disabled{opacity:.55;cursor:wait}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:24px}.card{border:1px solid #e5e7eb;border-radius:16px;padding:20px;text-decoration:none;color:#111}.card:hover{border-color:#16a34a}.card p{color:#6b7280;font-size:14px}label{font-size:12px;font-weight:700;text-transform:uppercase;color:#6b7280}footer{text-align:center;color:#6b7280;padding:30px;font-size:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tab{flex:1;min-width:120px;padding:13px 8px;border:2px solid #e5e7eb;border-radius:12px;background:#f9fafb;font-weight:800;font-size:15px;cursor:pointer;color:#111}.tab.on{border-color:#16a34a;background:#dcfce7}.panel{display:none}.panel.on{display:block}
+#drop,#dropPdf{border:2px dashed #86efac;border-radius:16px;padding:26px;text-align:center;background:#f0fdf4;cursor:pointer}#drop.over,#dropPdf.over{border-color:#16a34a;background:#dcfce7}#prev{max-width:100%;max-height:40vh;border-radius:14px;display:none;margin:14px auto}
+#pwrap{display:none;background:#e5e7eb;border-radius:999px;height:14px;overflow:hidden;margin:12px 0}#bar{height:100%;width:0;background:#16a34a;transition:width .3s}#status{font-weight:700;color:#15803d;min-height:24px}
+#src{min-height:150px;font-size:16px;line-height:1.6}.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}@media(max-width:700px){.row{grid-template-columns:1fr}}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;text-transform:none;color:#111}.chk input{width:auto;margin:0}
+#tblWrap{overflow:auto;border:1px solid #e5e7eb;border-radius:12px;margin-top:14px;display:none}table{border-collapse:collapse;min-width:100%}td,th{border:1px solid #e5e7eb;padding:0}td input{border:0;border-radius:0;margin:0;padding:10px;min-width:120px;font-size:15px}tr.head td input{background:#dcfce7;font-weight:800}td.rn{background:#f9fafb;color:#6b7280;font-weight:700;text-align:center;padding:0 8px;font-size:13px}</style><style id="navfix">
+body{overflow-x:clip}
+#topbar{box-sizing:border-box;max-width:100vw;position:sticky;top:0;z-index:40;background:rgba(255,255,255,.97);border-bottom:1px solid #e5e7eb;padding:8px 12px;display:block}
+.tb-row{display:flex;align-items:center;gap:10px}
+#topbar #menuBtn{width:48px;height:48px;min-width:48px;font-size:22px;line-height:1;border:1px solid #e5e7eb;border-radius:12px;background:#fff;cursor:pointer;color:#111;padding:0}
+.tb-logo{font-weight:800;font-size:19px;color:#111;text-decoration:none;white-space:nowrap}
+.tb-logo span{color:#4f46e5}
+.tb-nav{display:flex;gap:8px;margin-top:8px}
+.tb-nav a{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 2px;border:1px solid #e5e7eb;border-radius:12px;background:#f9fafb;color:#111;font-weight:700;font-size:15px;text-decoration:none;text-align:center}
+.tb-nav a.on{background:#4f46e5;border-color:#4f46e5;color:#fff}
+#sidebar{position:fixed;top:0;width:min(300px,85vw);left:-320px;height:100%;background:#fff;border-right:1px solid #e5e7eb;z-index:60;transition:left .25s;padding:20px;overflow-y:auto}
+#sidebar.open{left:0}
+#sidebar a{display:block;min-height:48px;align-items:center;padding:12px;border-radius:10px;color:#111;text-decoration:none;font-weight:600}
+#sidebar a:not(.menu-card){display:flex}
+#sidebar a:hover{background:#f3f4f6}
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:50;display:none}#overlay.show{display:block}
+#menuClose{display:block;width:100%;min-height:48px;margin:0 0 10px;border:1px solid #e5e7eb;border-radius:12px;background:#f9fafb;font-size:16px;font-weight:700;cursor:pointer;color:#111}
+@media(min-width:700px){#topbar{display:flex;align-items:center;gap:16px;padding:10px 18px}.tb-nav{margin:0 0 0 auto}.tb-nav a{flex:none;padding:10px 20px}}
+</style><link rel="preconnect" href="https://static.cloudflareinsights.com"><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2b2821f9a88e46babf6dc936bd78f0c9"}'></script><!-- End Cloudflare Web Analytics --></head>
+<body>
+<div id="overlay"></div><nav id="sidebar"><h2>Menu</h2><button id="menuClose" onclick="document.getElementById('overlay').click()">✕ Close</button><a href="../index.html">AI Humanizer</a><a href="../tools.html">Free Tools</a><a class="menu-card" href="../tools/image-pdf-text-to-excel.html" style="display:flex;gap:10px;align-items:center;border:1px solid #e5e7eb;border-radius:14px;padding:12px;margin:8px 0"><span style="font-size:22px">📊</span><span>Text to Excel<br><small style="color:#6b7280">Image · PDF · Text</small></span></a><a class="menu-card" href="../tools/image-to-text.html" style="display:flex;gap:10px;align-items:center;border:1px solid #e5e7eb;border-radius:14px;padding:12px;margin:8px 0"><span style="font-size:22px">🔤</span><span>Image to Text<br><small style="color:#6b7280">Kannada OCR</small></span></a><a class="menu-card" href="../tools/pdf-to-text.html" style="display:flex;gap:10px;align-items:center;border:1px solid #e5e7eb;border-radius:14px;padding:12px;margin:8px 0"><span style="font-size:22px">📄</span><span>PDF to Text<br><small style="color:#6b7280">PDF OCR</small></span></a><a href="../faq.html">FAQ</a><a href="../contact.html">Contact</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></nav>
+<header id="topbar"><div class="tb-row"><button id="menuBtn" aria-label="Open menu">☰</button><a class="tb-logo" href="../index.html">AI <span>Humanizer</span></a></div><nav class="tb-nav" aria-label="Main"><a href="../index.html">⌂ Home</a><a href="../index.html#input">✍ Humanizer</a><a class="on" href="../tools.html">🧰 Tools</a></nav></header>
+<main><h1>Free Image, PDF &amp; Text to Excel Table Maker</h1><section class="page-summary" aria-label="Summary"><p>Convert image, PDF or pasted text to an Excel table free online. Kannada, English and Hindi OCR, editable table grid, download XLSX or CSV. No upload, no login, no sign-up.</p></section>
+<div class="no-login-badge" role="note" style="display:inline-block;margin:14px 0 6px;padding:10px 20px;border-radius:999px;background:#16a34a;color:#fff;font-weight:800;font-size:15px">✓ No Login • No Sign Up • No Limit</div>
+<p class="sub">Photo table, PDF table ಅಥವಾ paste ಮಾಡಿದ text — ಎಲ್ಲವೂ ಒಂದೇ tool ನಲ್ಲಿ Excel table ಆಗುತ್ತೆ. Kannada + English OCR, blurry image clean-up ಸಹಿತ. File server ಗೆ upload ಆಗಲ್ಲ, ಎಲ್ಲಾ ನಿಮ್ಮ browser ನಲ್ಲೇ.</p>
+<div class="tool">
+<div class="tabs" role="tablist">
+<button class="tab on" id="tabText" type="button">✍️ Paste Text</button>
+<button class="tab" id="tabImg" type="button">📷 Image</button>
+<button class="tab" id="tabPdf" type="button">📄 PDF</button>
+</div>
+<div class="panel on" id="panelText"><p style="color:#6b7280;margin-top:0">Paste table text below — comma, tab, pipe (|) or semicolon separated. Example:<br><code>ಹೆಸರು, ಊರು, ಮೊತ್ತ<br>ರಾಮು, ಮಂಗಳೂರು, 1500</code></p>
+<button class="act sec" id="sample" type="button">Try sample table</button></div>
+<div class="panel" id="panelImg">
+<div id="drop" tabindex="0" role="button" aria-label="Upload image"><strong>📷 Tap to choose image</strong><br><span style="color:#6b7280">or drag &amp; drop, or paste (Ctrl+V) — JPG, PNG, WebP</span></div>
+<input type="file" id="fImg" accept="image/jpeg,image/png,image/webp,image/*" style="display:none">
+<img id="prev" alt="Uploaded image preview">
+<div class="row"><div><label for="lang">Text language</label><select id="lang"><option value="kan+eng" selected>Kannada + English (ಕನ್ನಡ)</option><option value="eng">English only</option><option value="hin+eng">Hindi + English (हिन्दी)</option><option value="kan">Kannada only</option><option value="hin">Hindi only</option></select></div>
+<div><label for="mode">Image clean-up</label><select id="mode"><option value="auto" selected>Auto enhance (blurry best)</option><option value="bw">Black &amp; white (strong)</option><option value="orig">Original image</option></select></div><div></div></div>
+<button class="act" id="goImg" type="button">🔤 Read Image to Table</button>
+</div>
+<div class="panel" id="panelPdf">
+<div id="dropPdf" tabindex="0" role="button" aria-label="Upload PDF"><strong>📄 Tap to choose PDF</strong><br><span style="color:#6b7280">or drag &amp; drop here — scanned PDF ಆದರೂ OCR ಓದುತ್ತೆ</span></div>
+<input type="file" id="fPdf" accept="application/pdf,.pdf" style="display:none">
+<button class="act" id="goPdf" type="button" style="margin-top:14px">📄 Read PDF to Table</button>
+</div>
+<div id="pwrap"><div id="bar"></div></div><div id="status" role="status"></div>
+<label for="src">Text (paste here, or it fills from image / PDF)</label>
+<textarea id="src" placeholder="ಹೆಸರು, ಊರು, ಮೊತ್ತ&#10;ರಾಮು, ಮಂಗಳೂರು, 1500&#10;ಸೀತಾ, ಬೆಂಗಳೂರು, 2300"></textarea>
+<div class="row">
+<div><label for="delim">Column separator</label><select id="delim"><option value="auto" selected>Auto detect</option><option value=",">Comma ,</option><option value="tab">Tab</option><option value="|">Pipe |</option><option value=";">Semicolon ;</option><option value="spaces">Spaces (2+)</option></select></div>
+<div><label class="chk" style="margin-top:26px"><input type="checkbox" id="header" checked> First row is header</label></div>
+<div><label class="chk" style="margin-top:26px"><input type="checkbox" id="nums" checked> Numbers as Excel numbers</label></div>
+</div>
+<button class="act" id="make" type="button">📊 Make Table</button>
+<button class="act sec" id="clear" type="button">↺ Clear</button>
+<div id="tblWrap"><table id="tbl" aria-label="Editable table"></table></div>
+<div id="tblBtns" style="display:none;margin-top:12px">
+<button class="act sec" id="addRow" type="button">+ Row</button>
+<button class="act sec" id="addCol" type="button">+ Column</button>
+<button class="act sec" id="delRow" type="button">− Row</button>
+<button class="act sec" id="delCol" type="button">− Column</button><br>
+<button class="act" id="dlXlsx" type="button">⬇ Download Excel (.xlsx)</button>
+<button class="act" id="dlCsv" type="button">⬇ Download CSV</button>
+<button class="act sec" id="copyTbl" type="button">📋 Copy Table</button>
+</div>
+<p style="color:#6b7280;font-size:14px">🔒 Privacy: your image, PDF and text are processed only in your browser and never uploaded. OCR/PDF/Excel libraries load once from CDN, then work on your device. Printed tables read best — check the grid once before downloading, every cell is editable.</p>
+</div>
+<h2>How to convert image, PDF or text to Excel</h2><ol><li>Pick a tab: <strong>Paste Text</strong>, <strong>Image</strong> or <strong>PDF</strong>.</li><li>Paste your text, or choose a photo/PDF and tap Read — Kannada, English and Hindi are supported.</li><li>Tap <strong>Make Table</strong>. Columns are detected automatically.</li><li>Edit any cell, add or remove rows/columns.</li><li>Download <strong>.xlsx</strong> for Excel, or CSV.</li></ol>
+<h2>PDF table to Excel — scanned PDF ಕೂಡ ಆಗುತ್ತಾ?</h2><p>Yes. If the PDF has selectable text, the tool reads it directly and keeps column gaps, so tables stay in columns. If it is a scanned PDF with no text layer, each page is rendered and read with Kannada + English OCR automatically (first 10 pages). Very complex merged-cell tables may need a quick edit in the grid before download.</p>
+<h2>Related free tools</h2><div class="grid"><a class="card" href="image-to-text.html"><strong>Image to Text Extractor</strong><p>Extract Kannada, English, Hindi text from a photo.</p></a><a class="card" href="pdf-to-text.html"><strong>PDF to Text</strong><p>Extract text from a PDF with OCR.</p></a><a class="card" href="text-to-pdf.html"><strong>Text to PDF Maker</strong><p>Convert text to PDF with Kannada support.</p></a><a class="card" href="word-counter.html"><strong>Word Counter</strong><p>Count words and characters.</p></a></div>
+<h2>FAQ</h2><p><strong>Can I convert a PDF table to Excel free?</strong><br>Yes. Choose the PDF tab, select your PDF and the tool reads the table text in your browser, shows an editable grid, and downloads it as XLSX or CSV. Scanned PDFs are read with OCR.</p><p><strong>Can I convert an image or photo table to Excel?</strong><br>Yes. Choose the Image tab and upload a JPG, PNG or WebP photo or screenshot. Kannada, English and Hindi OCR reads it, including blurry images after clean-up, and turns it into an editable Excel table.</p><p><strong>How do I convert pasted text to an Excel table?</strong><br>Paste lines separated by commas, tabs, pipes or semicolons, tap Make Table, edit any cell, then download XLSX or CSV. The delimiter is detected automatically.</p><p><strong>Is my file uploaded anywhere?</strong><br>No. Image OCR, PDF reading and Excel creation all run in your own browser. Your file never leaves your phone or computer.</p><p><strong>Can I edit the table before downloading?</strong><br>Yes. Every cell is editable, and you can add or remove rows and columns before downloading the Excel file.</p>
+<section class="suggestion-box" style="margin:28px auto;max-width:900px;border:1px dashed #16a34a;border-radius:16px;padding:18px 20px;background:#f0fdf4;text-align:center"><strong>💡 Suggestion / Report a mismatch</strong><p style="margin:8px 0">Found a mismatch, a bug, or want a new feature or tool? Email us — we will fix it ASAP.</p><a href="mailto:nizampj23@gmail.com?subject=Suggestion%20%2F%20Mismatch%20report%20-%20Text%20to%20Excel" style="font-weight:800;color:#15803d">✉ nizampj23@gmail.com</a></section>
+</main><footer>by avigyani · <a href="../tools.html">All free tools</a> · <a href="../privacy.html">Privacy</a> · <a href="../faq.html">FAQ</a> · <a href="../refund.html">Refund</a> · <a href="../contact.html">Contact</a></footer>
+<script>
+var s=document.getElementById('sidebar'),o2=document.getElementById('overlay');document.getElementById('menuBtn').onclick=function(){s.classList.add('open');o2.classList.add('show')};o2.onclick=function(){s.classList.remove('open');o2.classList.remove('show')};
+function $(id){return document.getElementById(id)}
+var statusEl=$('status'),bar=$('bar'),pwrap=$('pwrap'),src=$('src');
+function setStatus(t,p){statusEl.textContent=t;if(p!=null){pwrap.style.display='block';bar.style.width=Math.round(p*100)+'%'}}
+function hideBar(){setTimeout(function(){pwrap.style.display='none'},1200)}
+/* ---------- tabs ---------- */
+var tabs={Text:$('tabText'),Img:$('tabImg'),Pdf:$('tabPdf')},panels={Text:$('panelText'),Img:$('panelImg'),Pdf:$('panelPdf')};
+Object.keys(tabs).forEach(function(k){tabs[k].onclick=function(){Object.keys(tabs).forEach(function(x){tabs[x].classList.toggle('on',x===k);panels[x].classList.toggle('on',x===k)})}});
+/* ---------- table parse / grid ---------- */
+var grid=[];
+function splitLine(line,delim){
+ if(delim==='spaces')return line.trim().split(/\s{2,}|\t+/).map(function(c){return c.trim()});
+ var out=[],cur='',q=false;
+ for(var i=0;i<line.length;i++){var ch=line[i];
+  if(q){if(ch==='"'){if(line[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}
+  else if(ch==='"'&&cur.trim()===''){q=true;cur=''}
+  else if(ch===delim){out.push(cur.trim());cur=''}
+  else cur+=ch;}
+ out.push(cur.trim());return out;
+}
+function detectDelim(lines){
+ var cands=[',','\t','|',';'],best=null,bestScore=0;
+ cands.forEach(function(d){
+  var counts=lines.map(function(l){return splitLine(l,d).length});
+  var multi=counts.filter(function(c){return c>1}).length;
+  if(!multi)return;
+  var mode=counts.slice().sort(function(a,b){return counts.filter(function(c){return c===b}).length-counts.filter(function(c){return c===a}).length})[0];
+  var score=multi*10+mode-(counts.some(function(c){return c!==mode})?2:0);
+  if(score>bestScore){bestScore=score;best=d}
+ });
+ if(best)return best;
+ if(lines.some(function(l){return /\s{2,}/.test(l.trim())}))return 'spaces';
+ return null;
+}
+function parseText(text){
+ var lines=text.normalize('NFC').split(/\r?\n/).map(function(l){return l.replace(/\s+$/,'')}).filter(function(l){return l.trim()!==''});
+ if(!lines.length)return[];
+ var sel=$('delim').value,delim=sel==='auto'?detectDelim(lines):(sel==='tab'?'\t':sel);
+ var rows=lines.map(function(l){return delim?splitLine(l,delim):[l.trim()]});
+ /* OCR/PDF rows sometimes lose a column: pad to widest row */
+ var w=Math.max.apply(null,rows.map(function(r){return r.length}));
+ rows.forEach(function(r){while(r.length<w)r.push('')});
+ return rows;
+}
+function renderGrid(){
+ var tbl=$('tbl');tbl.innerHTML='';
+ grid.forEach(function(row,ri){
+  var tr=document.createElement('tr');if(ri===0&&$('header').checked)tr.className='head';
+  var rn=document.createElement('td');rn.className='rn';rn.textContent=ri+1;tr.appendChild(rn);
+  row.forEach(function(cell,ci){
+   var td=document.createElement('td'),inp=document.createElement('input');
+   inp.value=cell;inp.setAttribute('aria-label','Row '+(ri+1)+' column '+(ci+1));
+   inp.oninput=function(){grid[ri][ci]=inp.value};
+   td.appendChild(inp);tr.appendChild(td);
+  });
+  tbl.appendChild(tr);
+ });
+ $('tblWrap').style.display=grid.length?'block':'none';
+ $('tblBtns').style.display=grid.length?'block':'none';
+}
+function makeTable(){
+ grid=parseText(src.value);
+ if(!grid.length){setStatus('Paste text, or read an image / PDF first.');return}
+ renderGrid();
+ setStatus('Table ready ✓ '+grid.length+' rows × '+grid[0].length+' columns — edit any cell, then Download Excel.');
+ $('tblWrap').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('make').onclick=makeTable;
+$('header').onchange=renderGrid;
+$('sample').onclick=function(){src.value='ಹೆಸರು, ಊರು, ಮೊತ್ತ\nರಾಮು, ಮಂಗಳೂರು, 1500\nಸೀತಾ, ಬೆಂಗಳೂರು, 2300\nಅರುಣ್, ಮೈಸೂರು, 975';makeTable()};
+$('clear').onclick=function(){src.value='';grid=[];renderGrid();setStatus('')};
+$('addRow').onclick=function(){grid.push(new Array(grid[0]?grid[0].length:1).fill(''));renderGrid()};
+$('addCol').onclick=function(){grid.forEach(function(r){r.push('')});renderGrid()};
+$('delRow').onclick=function(){if(grid.length>1)grid.pop();renderGrid()};
+$('delCol').onclick=function(){if(grid[0]&&grid[0].length>1)grid.forEach(function(r){r.pop()});renderGrid()};
+function cellValue(v){
+ if(!$('nums').checked)return v;
+ var t=String(v).trim().replace(/^[₹$]\s?/,'').replace(/,/g,'');
+ if(/^-?\d+(\.\d+)?$/.test(t))return parseFloat(t);
+ if(/^-?\d+(\.\d+)?%$/.test(t))return parseFloat(t)/100;
+ return v;
+}
+function loadScript(url){return new Promise(function(res,rej){var sc=document.createElement('script');sc.src=url;sc.onload=res;sc.onerror=function(){rej(new Error('Library could not load — check internet and try again.'))};document.head.appendChild(sc)})}
+$('dlXlsx').onclick=async function(){
+ if(!grid.length)return;
+ try{
+  setStatus('Making Excel file…',0.4);
+  if(!window.XLSX)await loadScript('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js');
+  var data=grid.map(function(r){return r.map(cellValue)});
+  var ws=XLSX.utils.aoa_to_sheet(data);
+  ws['!cols']=grid[0].map(function(_,ci){var m=10;grid.forEach(function(r){m=Math.max(m,String(r[ci]||'').length+2)});return{wch:Math.min(42,m)}});
+  if($('header').checked&&grid.length>1)ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:grid.length-1,c:grid[0].length-1}})};
+  var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Table');
+  XLSX.writeFile(wb,'table.xlsx');
+  setStatus('Excel downloaded ✓ table.xlsx',1);hideBar();
+ }catch(e){setStatus('Error: '+e.message)}
+};
+$('dlCsv').onclick=function(){
+ if(!grid.length)return;
+ var csv=grid.map(function(r){return r.map(function(c){c=String(c);return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')}).join('\r\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='table.csv';a.click();
+ setStatus('CSV downloaded ✓');
+};
+$('copyTbl').onclick=async function(){
+ if(!grid.length)return;
+ var tsv=grid.map(function(r){return r.join('\t')}).join('\n');
+ try{await navigator.clipboard.writeText(tsv);setStatus('Table copied ✓ Paste into Excel / Sheets.')}
+ catch(e){src.value=tsv;src.select();document.execCommand('copy');setStatus('Table copied ✓')}
+};
+/* ---------- OCR (same clean-up as Image to Text tool) ---------- */
+var worker=null,workerLang=null;
+function preprocess(bitmap,mode){
+ var w=bitmap.width,h=bitmap.height;
+ var scale=w<1600?Math.min(2.5,2000/w):1;if(w*scale>3200)scale=3200/w;
+ var W=Math.round(w*scale),H=Math.round(h*scale);
+ var cv=document.createElement('canvas');cv.width=W;cv.height=H;
+ var ctx=cv.getContext('2d',{willReadFrequently:true});
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.drawImage(bitmap,0,0,W,H);
+ if(mode==='orig')return cv;
+ var img=ctx.getImageData(0,0,W,H),d=img.data,gray=new Uint8ClampedArray(W*H),hist=new Array(256).fill(0);
+ for(var i=0,p=0;i<d.length;i+=4,p++){var g=Math.round(.299*d[i]+.587*d[i+1]+.114*d[i+2]);gray[p]=g;hist[g]++}
+ var total=W*H,lo=0,hi=255,acc=0,v;
+ for(v=0;v<256;v++){acc+=hist[v];if(acc>total*.01){lo=v;break}}
+ acc=0;for(v=255;v>=0;v--){acc+=hist[v];if(acc>total*.01){hi=v;break}}
+ if(hi-lo<40){lo=Math.max(0,lo-20);hi=Math.min(255,hi+20)}
+ for(var p2=0;p2<gray.length;p2++)gray[p2]=Math.max(0,Math.min(255,(gray[p2]-lo)*255/(hi-lo)));
+ var sharp=new Uint8ClampedArray(gray);
+ for(var y=1;y<H-1;y++)for(var x=1;x<W-1;x++){var idx=y*W+x;var blur=(gray[idx-1]+gray[idx+1]+gray[idx-W]+gray[idx+W])/4;sharp[idx]=Math.max(0,Math.min(255,gray[idx]+0.8*(gray[idx]-blur)))}
+ gray=sharp;
+ if(mode==='bw'){
+  var win=Math.max(15,Math.round(W/60)|1),half=win>>1;
+  var integral=new Float64Array((W+1)*(H+1));
+  for(var y2=0;y2<H;y2++){var rowSum=0;for(var x2=0;x2<W;x2++){rowSum+=gray[y2*W+x2];integral[(y2+1)*(W+1)+x2+1]=integral[y2*(W+1)+x2+1]+rowSum}}
+  var bw=new Uint8ClampedArray(gray.length);
+  for(var y3=0;y3<H;y3++)for(var x3=0;x3<W;x3++){
+   var x1=Math.max(0,x3-half),x2b=Math.min(W-1,x3+half),y1=Math.max(0,y3-half),y2b=Math.min(H-1,y3+half);
+   var cnt=(x2b-x1+1)*(y2b-y1+1);
+   var sum=integral[(y2b+1)*(W+1)+x2b+1]-integral[y1*(W+1)+x2b+1]-integral[(y2b+1)*(W+1)+x1]+integral[y1*(W+1)+x1];
+   bw[y3*W+x3]=gray[y3*W+x3]<(sum/cnt)-12?0:255;
+  }
+  gray=bw;
+ }
+ for(var i2=0,p3=0;i2<d.length;i2+=4,p3++){d[i2]=d[i2+1]=d[i2+2]=gray[p3];d[i2+3]=255}
+ ctx.putImageData(img,0,0);return cv;
+}
+function scoreText(t,conf){var letters=(t.match(/[A-Za-z\u0C80-\u0CFF\u0900-\u097F0-9]/g)||[]).length;var lines=t.split(/\n+/).filter(function(x){return x.trim().length>1}).length;return(conf||0)+Math.min(45,letters/3)+lines*2}
+async function getWorker(lang){
+ if(!window.Tesseract)await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
+ if(worker&&workerLang===lang)return worker;
+ if(worker){try{await worker.terminate()}catch(e){}worker=null}
+ setStatus('Loading OCR language data (first time only)…',0.05);
+ worker=await Tesseract.createWorker(lang,1,{logger:function(m){
+  if(m.status==='recognizing text')setStatus('Reading text… '+Math.round((m.progress||0)*100)+'%',0.15+0.8*(m.progress||0));
+  else if(/loading|downloading|initializ/.test(m.status||''))setStatus('Loading OCR… '+Math.round((m.progress||0)*100)+'%',0.05+0.1*(m.progress||0));
+ }});
+ workerLang=lang;return worker;
+}
+async function ocrCanvas(canvas,lang,mode,bitmapForBw){
+ var wk=await getWorker(lang);
+ try{await wk.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'})}catch(e){}
+ var r=await wk.recognize(canvas);
+ var best=r.data.text||'',bestScore=scoreText(best,r.data.confidence),bestConf=r.data.confidence||0;
+ try{await wk.setParameters({tessedit_pageseg_mode:'11',preserve_interword_spaces:'1'})}catch(e){}
+ var r2=await wk.recognize(canvas);
+ if(scoreText(r2.data.text||'',r2.data.confidence)>bestScore+2){best=r2.data.text||'';bestScore=scoreText(best,r2.data.confidence);bestConf=r2.data.confidence||0}
+ if(mode==='auto'&&bitmapForBw&&(bestConf<55||best.trim().length<8)){
+  setStatus('Image is blurry — retrying with black & white clean-up…',0.8);
+  var r3=await wk.recognize(preprocess(bitmapForBw,'bw'));
+  if(scoreText(r3.data.text||'',r3.data.confidence)>bestScore)best=r3.data.text||'';
+ }
+ return best.normalize('NFC').replace(/\n{3,}/g,'\n\n').trim();
+}
+/* ---------- image tab ---------- */
+var imgFile=null,imgURL=null;
+function pickImg(file){
+ if(!file)return;
+ if(!/^image\//.test(file.type)){setStatus('Please choose an image file (JPG, PNG or WebP).');return}
+ imgFile=file;if(imgURL)URL.revokeObjectURL(imgURL);imgURL=URL.createObjectURL(file);
+ var prev=$('prev');prev.src=imgURL;prev.style.display='block';
+ setStatus('Image ready ✓ Now tap Read Image to Table.');
+}
+$('drop').onclick=function(){$('fImg').click()};
+$('fImg').onchange=function(){pickImg(this.files[0])};
+['dragover','dragenter'].forEach(function(e){$('drop').addEventListener(e,function(ev){ev.preventDefault();this.classList.add('over')})});
+['dragleave','drop'].forEach(function(e){$('drop').addEventListener(e,function(ev){ev.preventDefault();this.classList.remove('over')})});
+$('drop').addEventListener('drop',function(ev){pickImg(ev.dataTransfer.files[0])});
+document.addEventListener('paste',function(ev){
+ if(!$('panelImg').classList.contains('on'))return;
+ var items=(ev.clipboardData||{}).items||[];
+ for(var i=0;i<items.length;i++)if(/^image\//.test(items[i].type)){pickImg(items[i].getAsFile());break}
+});
+$('goImg').onclick=async function(){
+ if(!imgFile){setStatus('Choose an image first 📷');return}
+ this.disabled=true;
+ try{
+  setStatus('Cleaning image (upscale + sharpen)…',0.03);
+  var bitmap=await createImageBitmap(imgFile);
+  var mode=$('mode').value;
+  var text=await ocrCanvas(preprocess(bitmap,mode),$('lang').value,mode,bitmap);
+  if(!text){setStatus('No text found. Try a clearer, straight photo with bigger text.',1)}
+  else{src.value=text;makeTable()}
+ }catch(e){setStatus('Error: '+(e&&e.message?e.message:e))}
+ this.disabled=false;hideBar();
+};
+/* ---------- PDF tab ---------- */
+var pdfFile=null;
+function pickPdf(file){
+ if(!file)return;
+ if(file.type!=='application/pdf'&&!/\.pdf$/i.test(file.name)){setStatus('Please choose a PDF file.');return}
+ pdfFile=file;setStatus('PDF ready ✓ '+file.name+' — now tap Read PDF to Table.');
+}
+$('dropPdf').onclick=function(){$('fPdf').click()};
+$('fPdf').onchange=function(){pickPdf(this.files[0])};
+['dragover','dragenter'].forEach(function(e){$('dropPdf').addEventListener(e,function(ev){ev.preventDefault();this.classList.add('over')})});
+['dragleave','drop'].forEach(function(e){$('dropPdf').addEventListener(e,function(ev){ev.preventDefault();this.classList.remove('over')})});
+$('dropPdf').addEventListener('drop',function(ev){pickPdf(ev.dataTransfer.files[0])});
+function pageTableText(items){
+ var rows=[];
+ items.forEach(function(it){
+  if(!it.str)return;
+  var tr=it.transform||[1,0,0,1,0,0];
+  var fs=Math.hypot(tr[2],tr[3])||it.height||10;
+  rows.push({str:it.str,x:tr[4],y:tr[5],w:it.width||0,fs:fs});
+ });
+ rows.sort(function(a,b){return b.y-a.y||a.x-b.x});
+ var lines=[];
+ rows.forEach(function(r){
+  var line=null;
+  for(var i=lines.length-1;i>=0;i--){
+   if(Math.abs(lines[i].y-r.y)<=Math.max(2,r.fs*0.45)){line=lines[i];break}
+   if(lines[i].y-r.y>Math.max(30,r.fs*3))break;
+  }
+  if(!line){line={y:r.y,fs:r.fs,parts:[]};lines.push(line)}
+  line.parts.push(r);if(r.fs>line.fs)line.fs=r.fs;
+ });
+ lines.sort(function(a,b){return b.y-a.y});
+ var out=[];
+ lines.forEach(function(line){
+  line.parts.sort(function(a,b){return a.x-b.x});
+  var txt='';
+  line.parts.forEach(function(p,idx){
+   if(idx===0){txt+=p.str;return}
+   var prev=line.parts[idx-1],gap=p.x-(prev.x+prev.w);
+   /* big horizontal gap = next table column -> tab; small gap = space */
+   if(gap>p.fs*1.1)txt+='\t';
+   else if(gap>p.fs*0.22&&!/\s$/.test(txt)&&!/^\s/.test(p.str))txt+=' ';
+   txt+=p.str;
+  });
+  txt=txt.replace(/[ ]+/g,' ').replace(/\t+/g,'\t').trim();
+  if(txt)out.push(txt);
+ });
+ return out.join('\n');
+}
+$('goPdf').onclick=async function(){
+ if(!pdfFile){setStatus('Choose a PDF first 📄');return}
+ this.disabled=true;
+ try{
+  setStatus('Loading PDF reader…',0.05);
+  if(!window.pdfjsLib)await loadScript('https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js');
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+  var pdf=await pdfjsLib.getDocument({data:await pdfFile.arrayBuffer()}).promise;
+  var pages=[];
+  for(var i=1;i<=pdf.numPages;i++){
+   setStatus('Reading PDF page '+i+' / '+pdf.numPages+' …',0.1+0.5*i/pdf.numPages);
+   var p=await pdf.getPage(i),c=await p.getTextContent();
+   pages.push(pageTableText(c.items));
+  }
+  var text=pages.filter(Boolean).join('\n').normalize('NFC').trim();
+  var clean=text.replace(/\s/g,'');
+  var garbled=clean.length<20||(clean.match(/[\uFFFD\uE000-\uF8FF]/g)||[]).length/Math.max(1,clean.length)>0.03;
+  if(garbled){
+   /* scanned PDF: render pages and OCR (Kannada + English), first 10 pages */
+   var n=Math.min(pdf.numPages,10),ocrPages=[];
+   for(var j=1;j<=n;j++){
+    setStatus('Scanned PDF — OCR page '+j+' / '+n+' …',0.6+0.35*j/n);
+    var pg=await pdf.getPage(j),vp=pg.getViewport({scale:2});
+    var cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;
+    var ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);
+    await pg.render({canvasContext:ctx,viewport:vp}).promise;
+    var bmp=await createImageBitmap(cv);
+    ocrPages.push(await ocrCanvas(preprocess(bmp,'auto'),'kan+eng','auto',bmp));
+   }
+   text=ocrPages.filter(Boolean).join('\n').trim();
+   if(pdf.numPages>10)setStatus('Note: OCR read first 10 of '+pdf.numPages+' pages.');
+  }
+  if(!text){setStatus('No text found in this PDF.',1)}
+  else{src.value=text;makeTable()}
+ }catch(e){setStatus('Error: '+(e&&e.message?e.message:e))}
+ this.disabled=false;hideBar();
+};
+</script></body></html>
