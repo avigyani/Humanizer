@@ -102,7 +102,7 @@ function splitLine(line,delim){
  for(var i=0;i<line.length;i++){var ch=line[i];
   if(q){if(ch==='"'){if(line[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}
   else if(ch==='"'&&cur.trim()===''){q=true;cur=''}
-  else if(ch===delim){out.push(cur.trim());cur=''}
+  else if(ch===delim&&!(delim===','&&/\d/.test(line[i-1]||'')&&/\d/.test(line[i+1]||''))){out.push(cur.trim());cur=''}
   else cur+=ch;}
  out.push(cur.trim());return out;
 }
@@ -120,13 +120,90 @@ function detectDelim(lines){
  if(lines.some(function(l){return /\s{2,}/.test(l.trim())}))return 'spaces';
  return null;
 }
+/* Smart columns: "Rice 1500" / "ಹೆಸರು 500" / "Item - ₹1,500" -> text | number.
+   Each number group gets its own column, beside its label — never all downward. */
+var UNITS=/^(kg|g|gm|grams?|ml|l|litres?|liters?|pcs?|nos?|qty|rs\.?|rupees?|ರೂ\.?|ಕೆಜಿ|ಗ್ರಾಂ)$/i;
+function isNumTok(t){
+ return /^[₹$]?-?\d[\d,]*(?:\.\d+)?%?$/.test(t)
+  ||/^\d+(?:\.\d+)?(?:kg|g|gm|ml|l|pcs?|nos?|%)$/i.test(t)
+  ||/^\d[\d,]*\s*[-–]\s*\d[\d,]*$/.test(t)
+  ||/^\d+[.)]$/.test(t);
+}
+function smartSplit(line){
+ line=line.trim();if(!line)return[''];
+ var wide=line.split(/\s{2,}|\t+/).map(function(c){return c.trim()}).filter(Boolean);
+ if(wide.length>1){
+  var out=[];wide.forEach(function(c){out=out.concat(smartSplit(c))});return out;
+ }
+ var toks=line.split(/\s+/),cells=[],text=[];
+ function flushText(){
+  if(!text.length)return;
+  var t=text.join(' ').replace(/[\s:\-–—=]+$/,'').trim();
+  if(t)cells.push(t);text=[];
+ }
+ for(var i=0;i<toks.length;i++){
+  var t=toks[i];
+  if(/^(₹|rs\.?|\$)$/i.test(t)&&i+1<toks.length&&isNumTok(toks[i+1])){t=t+' '+toks[++i]}
+  if(isNumTok(t)){
+   flushText();
+   var num=t;
+   while(i+1<toks.length&&UNITS.test(toks[i+1]))num+=' '+toks[++i];
+   cells.push(num);
+  }else text.push(t);
+ }
+ flushText();
+ return cells.length?cells:[line];
+}
+function expandCells(cells){
+ var out=[];
+ cells.forEach(function(c){
+  if(/\d/.test(c)&&/[^\d\s₹$,.%\-]/.test(c))out=out.concat(smartSplit(c));
+  else out.push(c);
+ });
+ return out;
+}
+function mergeLabelNumberRows(rows){
+ if(rows.length<4||!rows.every(function(r){return r.length===1}))return rows;
+ var isNum=function(r){return isNumTok(r[0].replace(/^(₹|rs\.?)\s*/i,''))||/^[₹$]?\s*-?\d[\d,]*(\.\d+)?%?$/.test(r[0])};
+ var kinds=rows.map(function(r){return isNum(r)?'n':'t'});
+ /* alternating label / number lines (OCR reading columns downward) */
+ var alt=kinds.every(function(k,i){return k===(i%2?'n':'t')});
+ if(alt&&rows.length%2===0){
+  var paired=[];for(var i=0;i<rows.length;i+=2)paired.push([rows[i][0],rows[i+1][0]]);
+  return paired;
+ }
+ /* all labels first, then all numbers (column-wise OCR) */
+ var half=rows.length/2;
+ if(rows.length%2===0&&half>=2&&kinds.slice(0,half).every(function(k){return k==='t'})&&kinds.slice(half).every(function(k){return k==='n'})){
+  var zipped=[];for(var j=0;j<half;j++)zipped.push([rows[j][0],rows[half+j][0]]);
+  return zipped;
+ }
+ return rows;
+}
 function parseText(text){
  var lines=text.normalize('NFC').split(/\r?\n/).map(function(l){return l.replace(/\s+$/,'')}).filter(function(l){return l.trim()!==''});
  if(!lines.length)return[];
- var sel=$('delim').value,delim=sel==='auto'?detectDelim(lines):(sel==='tab'?'\t':sel);
- var rows=lines.map(function(l){return delim?splitLine(l,delim):[l.trim()]});
- /* OCR/PDF rows sometimes lose a column: pad to widest row */
+ var sel=$('delim').value,rows;
+ if(sel!=='auto'){
+  var delim=sel==='tab'?'\t':sel;
+  rows=lines.map(function(l){return splitLine(l,delim)});
+ }else{
+  var auto=detectDelim(lines);
+  rows=lines.map(function(l){
+   if(auto){var parts=splitLine(l,auto);if(parts.length>1)return expandCells(parts)}
+   return smartSplit(l);
+  });
+  rows=mergeLabelNumberRows(rows);
+ }
  var w=Math.max.apply(null,rows.map(function(r){return r.length}));
+ /* header line without numbers ("ಹೆಸರು ಮೊತ್ತ") splits to match data columns */
+ if(w>1)rows=rows.map(function(r){
+  if(r.length===1&&!/\d/.test(r[0])){
+   var words=r[0].split(/\s+/);
+   if(words.length>=w)return [words.slice(0,words.length-w+1).join(' ')].concat(words.slice(words.length-w+1));
+  }
+  return r;
+ });
  rows.forEach(function(r){while(r.length<w)r.push('')});
  return rows;
 }
@@ -155,7 +232,7 @@ function makeTable(){
 }
 $('make').onclick=makeTable;
 $('header').onchange=renderGrid;
-$('sample').onclick=function(){src.value='ಹೆಸರು, ಊರು, ಮೊತ್ತ\nರಾಮು, ಮಂಗಳೂರು, 1500\nಸೀತಾ, ಬೆಂಗಳೂರು, 2300\nಅರುಣ್, ಮೈಸೂರು, 975';makeTable()};
+$('sample').onclick=function(){src.value='ಹೆಸರು ಮೊತ್ತ\nರಾಮು 1500\nಸೀತಾ ₹2,300\nಅಕ್ಕಿ 5 kg 450\nಸಕ್ಕರೆ - 85';makeTable()};
 $('clear').onclick=function(){src.value='';grid=[];renderGrid();setStatus('')};
 $('addRow').onclick=function(){grid.push(new Array(grid[0]?grid[0].length:1).fill(''));renderGrid()};
 $('addCol').onclick=function(){grid.forEach(function(r){r.push('')});renderGrid()};
@@ -244,18 +321,55 @@ async function getWorker(lang){
  }});
  workerLang=lang;return worker;
 }
+function collectWords(data){
+ var words=[];
+ if(data.words&&data.words.length)words=data.words;
+ else if(data.blocks)data.blocks.forEach(function(b){(b.paragraphs||[]).forEach(function(pg){(pg.lines||[]).forEach(function(ln){(ln.words||[]).forEach(function(w){words.push(w)})})})});
+ return words.filter(function(w){return w.text&&w.bbox&&(w.confidence==null||w.confidence>20)});
+}
+function wordsToLines(words){
+ if(words.length<2)return'';
+ var items=words.map(function(w){return{t:w.text,x0:w.bbox.x0,x1:w.bbox.x1,y0:w.bbox.y0,y1:w.bbox.y1}});
+ items.sort(function(a,b){return ((a.y0+a.y1)-(b.y0+b.y1))/2||a.x0-b.x0});
+ var lines=[];
+ items.forEach(function(it){
+  var cy=(it.y0+it.y1)/2,h=Math.max(1,it.y1-it.y0),line=null;
+  for(var i=lines.length-1;i>=0;i--){
+   if(Math.abs(lines[i].cy-cy)<=Math.max(h,lines[i].h)*0.6){line=lines[i];break}
+   if(cy-lines[i].cy>h*3)break;
+  }
+  if(!line){line={cy:cy,h:h,parts:[]};lines.push(line)}
+  line.parts.push(it);line.h=Math.max(line.h,h);
+ });
+ lines.sort(function(a,b){return a.cy-b.cy});
+ return lines.map(function(line){
+  line.parts.sort(function(a,b){return a.x0-b.x0});
+  var txt='';
+  line.parts.forEach(function(p,idx){
+   if(idx===0){txt+=p.t;return}
+   var gap=p.x0-line.parts[idx-1].x1;
+   /* wide horizontal gap = next column (number beside its label) */
+   txt+=(gap>line.h*1.5?'\t':' ')+p.t;
+  });
+  return txt;
+ }).join('\n');
+}
+function ocrText(data){
+ var byWords=wordsToLines(collectWords(data));
+ return byWords||data.text||'';
+}
 async function ocrCanvas(canvas,lang,mode,bitmapForBw){
  var wk=await getWorker(lang);
  try{await wk.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'})}catch(e){}
- var r=await wk.recognize(canvas);
- var best=r.data.text||'',bestScore=scoreText(best,r.data.confidence),bestConf=r.data.confidence||0;
+ var r=await wk.recognize(canvas,{},{text:true,blocks:true});
+ var best=ocrText(r.data),bestScore=scoreText(best,r.data.confidence),bestConf=r.data.confidence||0;
  try{await wk.setParameters({tessedit_pageseg_mode:'11',preserve_interword_spaces:'1'})}catch(e){}
- var r2=await wk.recognize(canvas);
- if(scoreText(r2.data.text||'',r2.data.confidence)>bestScore+2){best=r2.data.text||'';bestScore=scoreText(best,r2.data.confidence);bestConf=r2.data.confidence||0}
+ var r2=await wk.recognize(canvas,{},{text:true,blocks:true});
+ if(scoreText(r2.data.text||'',r2.data.confidence)>bestScore+2){best=ocrText(r2.data);bestScore=scoreText(best,r2.data.confidence);bestConf=r2.data.confidence||0}
  if(mode==='auto'&&bitmapForBw&&(bestConf<55||best.trim().length<8)){
   setStatus('Image is blurry — retrying with black & white clean-up…',0.8);
-  var r3=await wk.recognize(preprocess(bitmapForBw,'bw'));
-  if(scoreText(r3.data.text||'',r3.data.confidence)>bestScore)best=r3.data.text||'';
+  var r3=await wk.recognize(preprocess(bitmapForBw,'bw'),{},{text:true,blocks:true});
+  if(scoreText(r3.data.text||'',r3.data.confidence)>bestScore)best=ocrText(r3.data);
  }
  return best.normalize('NFC').replace(/\n{3,}/g,'\n\n').trim();
 }
