@@ -34,13 +34,13 @@ body{overflow-x:clip}
 <input type="file" id="f" accept="image/jpeg,image/png,image/webp,image/*" style="display:none">
 <img id="prev" alt="Uploaded image preview">
 <div class="row"><div><label for="lang">Text language</label><select id="lang"><option value="kan+eng" selected>Kannada + English (ಕನ್ನಡ)</option><option value="eng">English only</option><option value="hin+eng">Hindi + English (हिन्दी)</option><option value="kan">Kannada only</option><option value="hin">Hindi only</option></select></div>
-<div><label for="mode">Image clean-up</label><select id="mode"><option value="auto" selected>Auto enhance (blurry image ಗೆ best)</option><option value="bw">Black &amp; white (strong)</option><option value="orig">Original image</option></select></div></div>
+<div><label for="mode">Image clean-up</label><select id="mode"><option value="auto" selected>Auto enhance (blurry image ಗೆ best)</option><option value="bw">Black &amp; white (strong)</option><option value="orig">Original image</option><option value="ledger">Handwritten ledger / numbers (ಕೈಬರಹ ಲೆಕ್ಕ)</option></select></div></div>
 <button class="act" id="go" type="button">🔤 Extract Text</button>
 <div id="pwrap"><div id="bar"></div></div><div id="status" role="status"></div>
 <label for="out">Extracted text</label><textarea id="out" placeholder="Extracted text will appear here…"></textarea>
 <div id="count" style="color:#6b7280;font-size:14px;margin-bottom:10px">0 words · 0 characters</div>
 <button class="act" id="copy" type="button">📋 Copy Text</button><button class="act sec" id="dl" type="button">⬇ Download .txt</button><button class="act sec" id="clear" type="button">↺ Clear</button>
-<p style="color:#6b7280;font-size:14px">🔒 Privacy: your image is processed only in your browser and is never uploaded. First use downloads the OCR language data once, then it is cached. Printed text reads best; handwriting and very small or very blurry text may have mistakes — please check before use.</p>
+<p style="color:#6b7280;font-size:14px">🔒 Privacy: your image is processed only in your browser and is never uploaded. First use downloads the OCR language data once, then it is cached. Printed text reads best. Kannada handwriting cannot be read reliably by browser OCR — for a handwritten ledger choose "Handwritten ledger / numbers" clean-up to extract dates and amounts only, then type the Kannada words yourself. Always check numbers before use.</p>
 </div>
 <h2>How to extract text from an image</h2><ol><li>Choose, drop or paste your image (JPG, PNG or WebP).</li><li>Pick the text language — Kannada + English for ಕನ್ನಡ photos.</li><li>Tap <strong>Extract Text</strong> and wait for the progress bar.</li><li>Copy the text or download it as a .txt file.</li></ol>
 <h2>Blurry image ಆದರೂ text ಬರುತ್ತಾ?</h2><p>Yes — the tool gently cleans the image (upscale + mild contrast, no harsh sharpening that breaks Kannada letters), reads it row by row, compares with the original image and keeps the cleaner result. Very small, tilted or hand-written text can still have mistakes — printed text reads best. Straight, well-lit photos with bigger text always read more accurately than tilted, dark or tiny-text photos.</p>
@@ -79,7 +79,12 @@ function preprocess(bitmap,mode){
  if(mode==='orig')return cv;
  var img=ctx.getImageData(0,0,cv.width,cv.height),d=img.data,gray=new Uint8ClampedArray(cv.width*cv.height),hist=new Array(256).fill(0);
  for(var i=0,p=0;i<d.length;i+=4,p++){var g=Math.round(.299*d[i]+.587*d[i+1]+.114*d[i+2]);gray[p]=g;hist[g]++}
- if(mode==='bw'){
+ if(mode==='ledger'){
+  /* ruled-paper line removal: white out long horizontal/vertical rules */
+  var CW2=cv.width,CH2=cv.height;
+  for(var yy=0;yy<CH2;yy++){var dark=0;for(var xx=0;xx<CW2;xx++)if(gray[yy*CW2+xx]<160)dark++;if(dark>CW2*0.45)for(var xx2=0;xx2<CW2;xx2++)gray[yy*CW2+xx2]=255}
+  for(var xx3=0;xx3<CW2;xx3++){var dark2=0;for(var yy2=0;yy2<CH2;yy2++)if(gray[yy2*CW2+xx3]<160)dark2++;if(dark2>CH2*0.45)for(var yy3=0;yy3<CH2;yy3++)gray[yy3*CW2+xx3]=255}
+ }else if(mode==='bw'){
   var win=Math.max(21,(Math.round(cv.width/50)|1)),half=win>>1,CW=cv.width,CH=cv.height;
   var integral=new Float64Array((CW+1)*(CH+1));
   for(var y=0;y<CH;y++){var rs=0;for(var x=0;x<CW;x++){rs+=gray[y*CW+x];integral[(y+1)*(CW+1)+x+1]=integral[y*(CW+1)+x+1]+rs}}
@@ -180,19 +185,19 @@ async function ocrBest(wk,bitmap,mode){
  if(mode!=='orig')tries.push([preprocess(bitmap,'orig'),'6']);
  var best=null;
  for(var i=0;i<tries.length;i++){
-  try{await wk.setParameters({tessedit_pageseg_mode:tries[i][1],preserve_interword_spaces:'1'})}catch(e){}
+  try{await wk.setParameters({tessedit_pageseg_mode:tries[i][1],preserve_interword_spaces:'1',tessedit_char_whitelist:mode==='ledger'?'0123456789/.,₹-':''})}catch(e){}
   var r=await wk.recognize(tries[i][0],{},{text:true,blocks:true});
   var q=ocrQuality(r.data);
   if(!best||q>best.q)best={data:r.data,q:q,conf:r.data.confidence||0};
   if(best.conf>=88)break;
  }
  if(best.conf<70){
-  try{await wk.setParameters({tessedit_pageseg_mode:'3',preserve_interword_spaces:'1'})}catch(e){}
+  try{await wk.setParameters({tessedit_pageseg_mode:'3',preserve_interword_spaces:'1',tessedit_char_whitelist:mode==='ledger'?'0123456789/.,₹-':''})}catch(e){}
   var r3=await wk.recognize(preprocess(bitmap,mode),{},{text:true,blocks:true});
   if(ocrQuality(r3.data)>best.q+3)best={data:r3.data,q:ocrQuality(r3.data),conf:r3.data.confidence||0};
  }
  if(mode==='auto'&&best.conf<50){
-  try{await wk.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'})}catch(e){}
+  try{await wk.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1',tessedit_char_whitelist:mode==='ledger'?'0123456789/.,₹-':''})}catch(e){}
   var rb=await wk.recognize(preprocess(bitmap,'bw'),{},{text:true,blocks:true});
   if(ocrQuality(rb.data)>best.q)best={data:rb.data,q:ocrQuality(rb.data),conf:rb.data.confidence||0};
  }
